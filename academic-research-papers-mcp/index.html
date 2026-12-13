@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Academic Research Papers MCP Server (PubMed, arXiv, OpenAlex, Crossref) | RilaFish</title>
+  <meta name="description" content="Search and deduplicate peer-reviewed scientific papers across PubMed, Europe PMC, arXiv, OpenAlex, and Crossref via MCP or Apify API. Returns full abstracts, open-access PDFs, ORCID authors, BibTeX, and RAG Markdown briefs at $0.002 per paper.">
+  <link rel="canonical" href="https://rilafish.github.io/academic-research-papers-mcp/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Academic Research Papers MCP Server (PubMed, arXiv, OpenAlex, Crossref) | RilaFish">
+  <meta property="og:description" content="Unified cross-source academic literature search with reconstructed abstracts, citations, BibTeX, and RAG briefs at $2.00 per 1,000 papers.">
+  <meta property="og:url" content="https://rilafish.github.io/academic-research-papers-mcp/">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Academic Research Papers MCP (PubMed, arXiv, OpenAlex, Crossref)",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Cloud, Linux, macOS, Windows",
+    "url": "https://rilafish.github.io/academic-research-papers-mcp/",
+    "downloadUrl": "https://apify.com/rilafish/academic-research-papers-mcp",
+    "codeRepository": "https://github.com/RilaFish/academic-research-papers-mcp",
+    "softwareVersion": "1.0.0",
+    "offers": {
+      "@type": "Offer",
+      "price": "0.002",
+      "priceCurrency": "USD",
+      "description": "Pay-per-event billing at $0.002 USD per deduplicated paper ($2.00 per 1,000 papers)."
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Which scientific databases are queried and deduplicated?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The Actor queries OpenAlex, PubMed and Europe PMC, arXiv, and Crossref in parallel, then merges duplicate records by DOI or normalized title while preserving citation counts, ORCID IDs, and open-access PDF links."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I look up specific DOIs, PMIDs, or arXiv IDs directly?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Pass any mix of DOIs, PMIDs, arXiv IDs, or OpenAlex IDs in the doisOrIds parameter to resolve structured metadata, full abstracts, APA citations, and BibTeX entries."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How many papers can I fetch with Apify's free monthly credits?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "At $0.002 USD per paper ($2.00 per 1,000 papers), Apify's $5.00 monthly free tier covers up to 2,500 enriched scientific papers every month."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0D1726"/>
+          <path d="M14 32C20 20 33 15 47 20C43 24 41 28 41 32C41 36 43 40 47 44C33 49 20 44 14 32Z" fill="#0B57D0"/>
+          <path d="M44 32L53 23V41L44 32Z" fill="#38BDF8"/>
+          <circle cx="26" cy="29" r="3" fill="#F8FAFC"/>
+        </svg>
+        <span>RilaFish</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="/#mcp-workbench">Config builder</a></li>
+          <li><a href="/#servers">All servers</a></li>
+          <li><a href="/#pricing">Pricing</a></li>
+          <li><a href="https://github.com/RilaFish/academic-research-papers-mcp" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="product-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span>/</span>
+          <span>Academic Research Papers MCP</span>
+        </nav>
+        <h1 class="product-title">Academic Research Papers MCP Server</h1>
+        <p class="product-summary">Search, merge, and deduplicate literature across OpenAlex, PubMed, Europe PMC, arXiv, and Crossref in one call. Delivers reconstructed abstracts, open-access PDFs, ORCID authors, BibTeX, APA citations, and RAG briefs at $0.002 per paper.</p>
+        <div class="product-cta-row">
+          <a class="btn-primary" href="https://apify.com/rilafish/academic-research-papers-mcp" rel="noopener">Run on Apify Store</a>
+          <div class="meta-links">
+            <a href="https://github.com/RilaFish/academic-research-papers-mcp" rel="noopener">GitHub MCP repo</a>
+            <a class="glama-badge-link" href="https://glama.ai/mcp/servers/RilaFish/academic-research-papers-mcp" rel="noopener">
+              <img src="https://glama.ai/mcp/servers/RilaFish/academic-research-papers-mcp/badges/score.svg" alt="Glama MCP score for Academic Research Papers MCP">
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-intro">
+          <h2>Built for scientific RAG pipelines and literature review agents</h2>
+          <p class="muted">Replace brittle single-source scripts with cross-indexed, citation-ready scholarly records formatted directly for LLM context windows.</p>
+        </div>
+        <div class="three-col">
+          <div class="editorial-item">
+            <h3>Cross-source deduplication</h3>
+            <p class="muted">Merge overlapping hits across OpenAlex, PubMed, arXiv, and Crossref by DOI or title so you never pay twice or feed duplicate papers into RAG indexes.</p>
+          </div>
+          <div class="editorial-item">
+            <h3>Full abstracts and OA PDFs</h3>
+            <p class="muted">Reconstruct inverted-index abstracts automatically and attach direct open-access PDF links, PMIDs, PMCIDs, and landing page URLs.</p>
+          </div>
+          <div class="editorial-item">
+            <h3>Instant BibTeX and RAG briefs</h3>
+            <p class="muted">Every record ships with ready-to-cite BibTeX, APA citations, author affiliations with ORCIDs, and compact Markdown briefs for AI agents.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-intro">
+          <h2>Connect via MCP in seconds</h2>
+          <p class="muted">Attach directly to hosted <code>mcp.apify.com</code> or run the zero-clone CLI and stdio MCP server via <code>npx</code>.</p>
+        </div>
+        <div class="two-col">
+          <div class="code-panel">
+            <div class="code-panel-bar">
+              <span>Hosted MCP (Cursor / Windsurf / mcp.apify.com)</span>
+              <button type="button" class="copy-btn" data-copy-target="academic-mcp-json">Copy</button>
+            </div>
+            <pre class="code-pre"><code id="academic-mcp-json">{
+  "mcpServers": {
+    "academic-research-papers": {
+      "url": "https://mcp.apify.com/?actors=rilafish/academic-research-papers-mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_TOKEN"
+      }
+    }
+  }
+}</code></pre>
+          </div>
+
+          <div class="code-panel">
+            <div class="code-panel-bar">
+              <span>Local stdio MCP &amp; CLI (zero clone)</span>
+              <button type="button" class="copy-btn" data-copy-target="academic-npx-cmd">Copy</button>
+            </div>
+            <pre class="code-pre"><code id="academic-npx-cmd">APIFY_TOKEN="YOUR_APIFY_TOKEN" npx -y github:RilaFish/academic-research-papers-mcp --mcp</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-intro">
+          <h2>Input parameters</h2>
+          <p class="muted">Query by single topic, multi-query batch, or exact DOI, PMID, arXiv, and OpenAlex identifiers.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Parameter</th>
+                <th>Type</th>
+                <th>Default</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>query</code></td>
+                <td>string</td>
+                <td><code>"large language model agents"</code></td>
+                <td>Single scientific search topic across selected databases.</td>
+              </tr>
+              <tr>
+                <td><code>searchQueries</code></td>
+                <td>array</td>
+                <td>none</td>
+                <td>Run multiple topic queries in one deduplicated batch.</td>
+              </tr>
+              <tr>
+                <td><code>doisOrIds</code></td>
+                <td>array</td>
+                <td>none</td>
+                <td>Direct DOIs, PMIDs, arXiv IDs, or OpenAlex IDs to resolve.</td>
+              </tr>
+              <tr>
+                <td><code>sources</code></td>
+                <td>array</td>
+                <td><code>["openalex", "pubmed", "arxiv"]</code></td>
+                <td>Choose any combination of <code>openalex</code>, <code>pubmed</code>, <code>arxiv</code>, and <code>crossref</code>.</td>
+              </tr>
+              <tr>
+                <td><code>yearFrom</code> / <code>yearTo</code></td>
+                <td>integer</td>
+                <td>none</td>
+                <td>Inclusive publication year boundaries.</td>
+              </tr>
+              <tr>
+                <td><code>openAccessOnly</code></td>
+                <td>boolean</td>
+                <td><code>false</code></td>
+                <td>Return only papers with verified open-access availability.</td>
+              </tr>
+              <tr>
+                <td><code>minCitations</code></td>
+                <td>integer</td>
+                <td><code>0</code></td>
+                <td>Minimum citation count threshold for high-impact literature screening.</td>
+              </tr>
+              <tr>
+                <td><code>sortBy</code></td>
+                <td>string</td>
+                <td><code>"relevance"</code></td>
+                <td>Order results by <code>relevance</code>, <code>citations</code>, or <code>newest</code>.</td>
+              </tr>
+              <tr>
+                <td><code>maxItems</code></td>
+                <td>integer</td>
+                <td><code>25</code></td>
+                <td>Maximum deduplicated papers to deliver and bill.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-intro">
+          <h2>Sample JSON output</h2>
+          <p class="muted">Normalized scholarly record with merged IDs, reconstructed abstract, author ORCIDs, and BibTeX.</p>
+        </div>
+        <div class="code-panel">
+          <div class="code-panel-bar">
+            <span>Deduplicated academic paper record</span>
+            <button type="button" class="copy-btn" data-copy-target="academic-sample">Copy</button>
+          </div>
+          <pre class="code-pre"><code id="academic-sample">{
+  "paperId": "10.1038/s41586-021-03819-2",
+  "source": "openalex",
+  "matchedSources": ["openalex", "crossref"],
+  "doi": "10.1038/s41586-021-03819-2",
+  "pmid": "34265844",
+  "pmcid": "PMC8371605",
+  "arxivId": null,
+  "openAlexId": "W3177828909",
+  "title": "Highly accurate protein structure prediction with AlphaFold",
+  "publicationYear": 2021,
+  "journalOrVenue": "Nature",
+  "citationCount": 51372,
+  "isOpenAccess": true,
+  "pdfUrl": "https://www.nature.com/articles/s41586-021-03819-2.pdf",
+  "landingPageUrl": "https://doi.org/10.1038/s41586-021-03819-2",
+  "authors": [
+    {
+      "name": "John Jumper",
+      "orcid": "0000-0001-6169-6580",
+      "affiliation": "DeepMind, London, UK",
+      "country": "GB"
+    }
+  ],
+  "apaCitation": "Jumper, J., et al. (2021). Highly accurate protein structure prediction with AlphaFold. Nature. https://doi.org/10.1038/s41586-021-03819-2",
+  "bibtex": "@article{jumper2021highly, title={Highly accurate protein structure prediction with AlphaFold}, journal={Nature}, year={2021}, doi={10.1038/s41586-021-03819-2}}"
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-intro">
+          <h2>Pricing math</h2>
+          <p class="muted">Event <code>paper-delivered</code> is charged at <strong>$0.002 USD</strong> ($2.00 per 1,000 deduplicated papers). Your $5.00 monthly free Apify credit covers 2,500 complete scientific papers with abstracts, BibTeX, and RAG briefs every month.</p>
+        </div>
+
+        <h2>Ready-to-run Apify public task presets</h2>
+        <p class="muted">Launch domain-specific biomedical, AI preprint, and citation-ranked presets directly in Apify Console.</p>
+        <div class="task-list">
+          <div class="task-item">
+            <div>
+              <h3>arXiv AI &amp; ML Preprints Search with Abstracts &amp; RAG Briefs</h3>
+              <p class="muted">Extract recent arXiv artificial intelligence, LLM, and machine learning preprints enriched with full abstracts, direct PDF links, citation counts, and APA or BibTeX references.</p>
+              <div class="task-slug">rilafish~arxiv-ai-machine-learning-papers-rag-search</div>
+            </div>
+            <a href="https://console.apify.com/actors/tasks/rilafish~arxiv-ai-machine-learning-papers-rag-search" rel="noopener">Open preset</a>
+          </div>
+
+          <div class="task-item">
+            <div>
+              <h3>PubMed &amp; Europe PMC Biomedical Papers, Abstracts &amp; BibTeX</h3>
+              <p class="muted">Search peer-reviewed biomedical and clinical studies across Europe PMC (PubMed + PMC) and OpenAlex, returning reconstructed full abstracts, open-access PDFs, and citations.</p>
+              <div class="task-slug">rilafish~pubmed-biomedical-clinical-papers-abstracts-bibtex</div>
+            </div>
+            <a href="https://console.apify.com/actors/tasks/rilafish~pubmed-biomedical-clinical-papers-abstracts-bibtex" rel="noopener">Open preset</a>
+          </div>
+
+          <div class="task-item">
+            <div>
+              <h3>Find Highly Cited Scientific Papers on OpenAlex &amp; Crossref</h3>
+              <p class="muted">Discover high-impact scientific papers across OpenAlex and Crossref sorted by citation count, complete with reconstructed abstracts, open-access PDFs, and author affiliations.</p>
+              <div class="task-slug">rilafish~openalex-highly-cited-scientific-literature-finder</div>
+            </div>
+            <a href="https://console.apify.com/actors/tasks/rilafish~openalex-highly-cited-scientific-literature-finder" rel="noopener">Open preset</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Frequently asked questions</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>Which scientific databases are queried and deduplicated?</h3>
+            <p>The Actor queries OpenAlex, PubMed and Europe PMC, arXiv, and Crossref in parallel, then merges duplicate records by DOI or normalized title while preserving citation counts, ORCID IDs, and open-access PDF links.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Can I look up specific DOIs, PMIDs, or arXiv IDs directly?</h3>
+            <p>Yes. Pass any mix of DOIs, PMIDs, arXiv IDs, or OpenAlex IDs in the <code>doisOrIds</code> parameter to resolve structured metadata, full abstracts, APA citations, and BibTeX entries.</p>
+          </div>
+          <div class="faq-item">
+            <h3>How many papers can I fetch with Apify's free monthly credits?</h3>
+            <p>At $0.002 USD per paper ($2.00 per 1,000 papers), Apify's $5.00 monthly free tier covers up to 2,500 enriched scientific papers every month.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>RilaFish MCP Suite</strong>
+        <p><a href="/">Back to interactive Config Builder</a></p>
+      </div>
+      <div class="footer-links">
+        <a href="/us-federal-contracts-grants-mcp/">US Federal Contracts</a>
+        <a href="/apple-podcasts-leads-mcp/">Apple Podcasts Leads</a>
+        <a href="/uk-companies-house-leads-mcp/">UK Companies House KYB</a>
+        <a href="/shopify-app-store-leads-mcp/">Shopify App Store</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>

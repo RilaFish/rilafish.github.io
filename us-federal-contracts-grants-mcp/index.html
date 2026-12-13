@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>US Federal Contracts &amp; Grants MCP Server (SAM.gov + Grants.gov) | RilaFish</title>
+  <meta name="description" content="Search active US federal solicitations on SAM.gov and research grants on Grants.gov via MCP or Apify API. Extracts contracting officer emails, NAICS codes, set-asides, deadlines, and PDF attachments at $0.0025 per opportunity.">
+  <link rel="canonical" href="https://rilafish.github.io/us-federal-contracts-grants-mcp/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="US Federal Contracts &amp; Grants MCP Server (SAM.gov + Grants.gov) | RilaFish">
+  <meta property="og:description" content="Structured SAM.gov RFPs and Grants.gov funding opportunities for AI agents at $2.50 per 1,000 delivered records.">
+  <meta property="og:url" content="https://rilafish.github.io/us-federal-contracts-grants-mcp/">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "US Federal Contracts and Grants MCP (SAM.gov + Grants.gov)",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Cloud, Linux, macOS, Windows",
+    "url": "https://rilafish.github.io/us-federal-contracts-grants-mcp/",
+    "downloadUrl": "https://apify.com/rilafish/us-federal-contracts-grants-mcp",
+    "codeRepository": "https://github.com/RilaFish/us-federal-contracts-grants-mcp",
+    "softwareVersion": "1.0.0",
+    "offers": {
+      "@type": "Offer",
+      "price": "0.0025",
+      "priceCurrency": "USD",
+      "description": "Pay-per-event billing at $0.0025 USD per delivered opportunity ($2.50 per 1,000 records). Zero monthly subscription."
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does this MCP server require a SAM.gov or Grants.gov API key?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No separate federal API key is required. You only need an Apify API token to run the Actor or connect via mcp.apify.com."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does pay-per-event billing work for federal opportunities?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "You pay $0.0025 USD per normalized SAM.gov contract or Grants.gov opportunity written to the dataset ($2.50 per 1,000 opportunities). Empty searches and skipped incremental duplicates cost $0.00."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can AI agents filter by NAICS codes and small business set-asides?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. You can filter by NAICS codes, PSC codes, SBA set-aside designations such as 8(a), SDVOSB, WOSB, and HUBZone, agency names, US states, and recent posting windows."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0D1726"/>
+          <path d="M14 32C20 20 33 15 47 20C43 24 41 28 41 32C41 36 43 40 47 44C33 49 20 44 14 32Z" fill="#0B57D0"/>
+          <path d="M44 32L53 23V41L44 32Z" fill="#38BDF8"/>
+          <circle cx="26" cy="29" r="3" fill="#F8FAFC"/>
+        </svg>
+        <span>RilaFish</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="/#mcp-workbench">Config builder</a></li>
+          <li><a href="/#servers">All servers</a></li>
+          <li><a href="/#pricing">Pricing</a></li>
+          <li><a href="https://github.com/RilaFish/us-federal-contracts-grants-mcp" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="product-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span>/</span>
+          <span>US Federal Contracts &amp; Grants MCP</span>
+        </nav>
+        <h1 class="product-title">US Federal Contracts and Grants MCP Server</h1>
+        <p class="product-summary">Stream live SAM.gov procurement solicitations and Grants.gov research funding directly into Claude, Cursor, Windsurf, or n8n. Returns contracting officer emails, NAICS codes, set-asides, deadlines, and public attachment links at $0.0025 per opportunity.</p>
+        <div class="product-cta-row">
+          <a class="btn-primary" href="https://apify.com/rilafish/us-federal-contracts-grants-mcp" rel="noopener">Run on Apify Store</a>
+          <div class="meta-links">
+            <a href="https://github.com/RilaFish/us-federal-contracts-grants-mcp" rel="noopener">GitHub MCP repo</a>
+            <a class="glama-badge-link" href="https://glama.ai/mcp/servers/RilaFish/us-federal-contracts-grants-mcp" rel="noopener">
+              <img src="https://glama.ai/mcp/servers/RilaFish/us-federal-contracts-grants-mcp/badges/score.svg" alt="Glama MCP score for US Federal Contracts and Grants MCP">
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-intro">
+          <h2>Built for government capture teams and AI procurement agents</h2>
+          <p class="muted">Unify two federal portals behind one normalized schema so capture managers, GovCon SaaS platforms, and autonomous bid-qualification agents stop wrestling with inconsistent APIs.</p>
+        </div>
+        <div class="three-col">
+          <div class="editorial-item">
+            <h3>Dual federal coverage</h3>
+            <p class="muted">Query both SAM.gov contract notices and Grants.gov posted or forecasted funding opportunities in one run with aligned deadline and agency fields.</p>
+          </div>
+          <div class="editorial-item">
+            <h3>Verified contracting contacts</h3>
+            <p class="muted">Extract primary and secondary contracting officer names, phone numbers, and official .gov or .mil emails alongside downloadable solicitation PDFs.</p>
+          </div>
+          <div class="editorial-item">
+            <h3>Incremental daily monitoring</h3>
+            <p class="muted">Filter by NAICS, PSC, SBA set-asides, and posting windows while skipping already-seen notices so automated daily alerts incur zero duplicate charges.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-intro">
+          <h2>Connect via MCP in seconds</h2>
+          <p class="muted">Use the hosted Streamable HTTP endpoint on Apify or run the zero-dependency MIT stdio bridge via <code>npx</code>.</p>
+        </div>
+        <div class="two-col">
+          <div class="code-panel">
+            <div class="code-panel-bar">
+              <span>Hosted MCP (Cursor / Windsurf / mcp.apify.com)</span>
+              <button type="button" class="copy-btn" data-copy-target="govcon-mcp-json">Copy</button>
+            </div>
+            <pre class="code-pre"><code id="govcon-mcp-json">{
+  "mcpServers": {
+    "apify-govcon": {
+      "url": "https://mcp.apify.com/?actors=rilafish/us-federal-contracts-grants-mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_TOKEN"
+      }
+    }
+  }
+}</code></pre>
+          </div>
+
+          <div class="code-panel">
+            <div class="code-panel-bar">
+              <span>Local stdio MCP &amp; CLI (zero clone)</span>
+              <button type="button" class="copy-btn" data-copy-target="govcon-npx-cmd">Copy</button>
+            </div>
+            <pre class="code-pre"><code id="govcon-npx-cmd">APIFY_TOKEN="YOUR_APIFY_TOKEN" npx -y github:RilaFish/us-federal-contracts-grants-mcp --mcp</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-intro">
+          <h2>Input parameters</h2>
+          <p class="muted">All parameters are optional and map directly to the Actor input schema and MCP tool arguments.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Parameter</th>
+                <th>Type</th>
+                <th>Default</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>sources</code></td>
+                <td>array</td>
+                <td><code>["sam.gov", "grants.gov"]</code></td>
+                <td>Federal sources to query in the same run.</td>
+              </tr>
+              <tr>
+                <td><code>keywords</code></td>
+                <td>string</td>
+                <td><code>"software AI"</code></td>
+                <td>Full-text search query across solicitation titles and descriptions.</td>
+              </tr>
+              <tr>
+                <td><code>naicsCodes</code></td>
+                <td>array</td>
+                <td><code>[]</code></td>
+                <td>6-digit NAICS industry codes for SAM.gov contracts (for example <code>541511</code>, <code>541512</code>).</td>
+              </tr>
+              <tr>
+                <td><code>setAside</code></td>
+                <td>array</td>
+                <td><code>[]</code></td>
+                <td>Small business set-aside filters such as SBA, 8(a), SDVOSB, WOSB, or HUBZone.</td>
+              </tr>
+              <tr>
+                <td><code>agency</code></td>
+                <td>string</td>
+                <td>none</td>
+                <td>Federal agency or department filter (for example Department of Defense, NIH, NSF).</td>
+              </tr>
+              <tr>
+                <td><code>grantsStatuses</code></td>
+                <td>array</td>
+                <td><code>["posted", "forecasted"]</code></td>
+                <td>Funding opportunity statuses to retrieve from Grants.gov.</td>
+              </tr>
+              <tr>
+                <td><code>activeOnly</code></td>
+                <td>boolean</td>
+                <td><code>true</code></td>
+                <td>Keep only active open solicitations on SAM.gov.</td>
+              </tr>
+              <tr>
+                <td><code>postedWithinDays</code></td>
+                <td>integer</td>
+                <td>none</td>
+                <td>Restrict output to notices posted within the last N days.</td>
+              </tr>
+              <tr>
+                <td><code>maxItems</code></td>
+                <td>integer</td>
+                <td><code>25</code></td>
+                <td>Maximum normalized opportunities to deliver and bill.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-intro">
+          <h2>Sample JSON output</h2>
+          <p class="muted">Verified output structure emitted per SAM.gov or Grants.gov record.</p>
+        </div>
+        <div class="code-panel">
+          <div class="code-panel-bar">
+            <span>Normalized opportunity record</span>
+            <button type="button" class="copy-btn" data-copy-target="govcon-sample">Copy</button>
+          </div>
+          <pre class="code-pre"><code id="govcon-sample">{
+  "source": "sam.gov",
+  "opportunityId": "37683658e45a48909b4bad6c496e28e7",
+  "solicitationNumber": "N0010427RNA95",
+  "title": "AI-Assisted Cloud Platform Modernization Services",
+  "noticeType": "Solicitation",
+  "status": "active",
+  "agency": "DEPT OF DEFENSE",
+  "subAgency": "DEPT OF THE NAVY / NAVSUP",
+  "postedDate": "2026-12-12T12:23:20.000Z",
+  "responseDeadline": "2027-01-26T04:00:00.000Z",
+  "daysUntilDeadline": 45,
+  "naicsCodes": ["541511", "541512"],
+  "pscCode": "D302",
+  "setAside": "SBA Total Small Business Set-Aside (FAR 19.5)",
+  "placeOfPerformance": {
+    "city": "Arlington",
+    "state": "VA",
+    "zip": "22201",
+    "country": "USA"
+  },
+  "contacts": [
+    {
+      "fullName": "Jane Doe",
+      "email": "jane.doe.civ@us.navy.mil",
+      "phone": "703-555-0199",
+      "title": "Contracting Officer",
+      "type": "primary"
+    }
+  ],
+  "extractedEmails": ["jane.doe.civ@us.navy.mil"],
+  "attachments": [
+    {
+      "name": "Statement_of_Work.pdf",
+      "type": "file",
+      "accessLevel": "public"
+    }
+  ]
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-intro">
+          <h2>Pricing math</h2>
+          <p class="muted">Event <code>opportunity-delivered</code> is billed strictly after a record is written to the dataset at <strong>$0.0025 USD</strong> ($2.50 per 1,000 opportunities). Your $5.00 monthly free Apify tier covers 2,000 opportunities per month. Zero results, filtered records, and failed upstream calls incur $0.00.</p>
+        </div>
+
+        <h2>Ready-to-run Apify public task presets</h2>
+        <p class="muted">Launch pre-configured federal search templates directly in Apify Console.</p>
+        <div class="task-list">
+          <div class="task-item">
+            <div>
+              <h3>US Defense &amp; Military AI Contract RFPs on SAM.gov</h3>
+              <p class="muted">Find active US Department of Defense artificial intelligence, software, and cybersecurity contract RFPs on SAM.gov with contracting officer .mil and .gov emails.</p>
+              <div class="task-slug">rilafish~us-defense-military-ai-rfps-sam-gov</div>
+            </div>
+            <a href="https://console.apify.com/actors/tasks/rilafish~us-defense-military-ai-rfps-sam-gov" rel="noopener">Open preset</a>
+          </div>
+
+          <div class="task-item">
+            <div>
+              <h3>US Small Business Set-Aside Federal IT Contracts</h3>
+              <p class="muted">Discover active US federal IT and custom software contract opportunities on SAM.gov reserved for small businesses (SBA, 8(a), SDVOSB, WOSB, HUBZone) under NAICS IT codes.</p>
+              <div class="task-slug">rilafish~small-business-set-aside-it-contracts-usa</div>
+            </div>
+            <a href="https://console.apify.com/actors/tasks/rilafish~small-business-set-aside-it-contracts-usa" rel="noopener">Open preset</a>
+          </div>
+
+          <div class="task-item">
+            <div>
+              <h3>Live NIH, NSF &amp; Federal Research Grants on Grants.gov</h3>
+              <p class="muted">Search live posted and forecasted US federal research grants from NIH, HHS, and NSF on Grants.gov with award ceilings, CFDA assistance listings, and deadlines.</p>
+              <div class="task-slug">rilafish~nih-nsf-federal-research-grants-finder</div>
+            </div>
+            <a href="https://console.apify.com/actors/tasks/rilafish~nih-nsf-federal-research-grants-finder" rel="noopener">Open preset</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Frequently asked questions</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>Does this MCP server require a SAM.gov or Grants.gov API key?</h3>
+            <p>No separate federal API key is required. You only need an Apify API token to run the Actor or connect via mcp.apify.com.</p>
+          </div>
+          <div class="faq-item">
+            <h3>How does pay-per-event billing work for federal opportunities?</h3>
+            <p>You pay $0.0025 USD per normalized SAM.gov contract or Grants.gov opportunity written to the dataset ($2.50 per 1,000 opportunities). Empty searches and skipped incremental duplicates cost $0.00.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Can AI agents filter by NAICS codes and small business set-asides?</h3>
+            <p>Yes. You can filter by NAICS codes, PSC codes, SBA set-aside designations such as 8(a), SDVOSB, WOSB, and HUBZone, agency names, US states, and recent posting windows.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>RilaFish MCP Suite</strong>
+        <p><a href="/">Back to interactive Config Builder</a></p>
+      </div>
+      <div class="footer-links">
+        <a href="/apple-podcasts-leads-mcp/">Apple Podcasts Leads</a>
+        <a href="/uk-companies-house-leads-mcp/">UK Companies House KYB</a>
+        <a href="/shopify-app-store-leads-mcp/">Shopify App Store</a>
+        <a href="/academic-research-papers-mcp/">Academic Papers</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>

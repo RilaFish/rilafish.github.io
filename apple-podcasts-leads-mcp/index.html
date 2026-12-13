@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apple Podcasts Leads &amp; Host Emails MCP Server | RilaFish</title>
+  <meta name="description" content="Find active Apple Podcasts with verified host contact emails, publishing cadence, guest-interview signals, and website social links via MCP or Apify API at $0.004 per qualified lead.">
+  <link rel="canonical" href="https://rilafish.github.io/apple-podcasts-leads-mcp/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Apple Podcasts Leads &amp; Host Emails MCP Server | RilaFish">
+  <meta property="og:description" content="Verified podcast host emails, guest booking signals, and sponsor indicators for PR and B2B outreach at $4.00 per 1,000 leads.">
+  <meta property="og:url" content="https://rilafish.github.io/apple-podcasts-leads-mcp/">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Apple Podcasts Leads and Host Emails MCP",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Cloud, Linux, macOS, Windows",
+    "url": "https://rilafish.github.io/apple-podcasts-leads-mcp/",
+    "downloadUrl": "https://apify.com/rilafish/apple-podcasts-leads-mcp",
+    "codeRepository": "https://github.com/RilaFish/apple-podcasts-leads-mcp",
+    "softwareVersion": "1.0.0",
+    "offers": {
+      "@type": "Offer",
+      "price": "0.004",
+      "priceCurrency": "USD",
+      "description": "Pay-per-event billing at $0.004 USD per delivered podcast lead ($4.00 per 1,000 leads). Filtered shows cost $0.00."
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Am I charged for podcasts that have no email or have stopped publishing?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. When onlyWithEmail and onlyActive are enabled, podcasts without a verified email or outside your active window are skipped before billing and cost $0.00."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Where do the podcast host emails and social links come from?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The Actor resolves Apple Podcasts metadata to live RSS feeds, extracts official iTunes owner and show emails, and performs a 1-hop website contact check for LinkedIn, X, and direct host contacts."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I enrich a list of known Apple Podcasts URLs or RSS feeds?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Supply applePodcastUrls or rssUrls directly in the input to enrich specific shows alongside or instead of keyword search."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0D1726"/>
+          <path d="M14 32C20 20 33 15 47 20C43 24 41 28 41 32C41 36 43 40 47 44C33 49 20 44 14 32Z" fill="#0B57D0"/>
+          <path d="M44 32L53 23V41L44 32Z" fill="#38BDF8"/>
+          <circle cx="26" cy="29" r="3" fill="#F8FAFC"/>
+        </svg>
+        <span>RilaFish</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="/#mcp-workbench">Config builder</a></li>
+          <li><a href="/#servers">All servers</a></li>
+          <li><a href="/#pricing">Pricing</a></li>
+          <li><a href="https://github.com/RilaFish/apple-podcasts-leads-mcp" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="product-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span>/</span>
+          <span>Apple Podcasts Leads &amp; Emails MCP</span>
+        </nav>
+        <h1 class="product-title">Apple Podcasts Leads and Host Emails MCP Server</h1>
+        <p class="product-summary">Discover active B2B, SaaS, e-commerce, and creator podcasts with verified RSS owner emails, guest-interview signals, sponsor detection, and 1-hop website social links at $0.004 per qualified lead.</p>
+        <div class="product-cta-row">
+          <a class="btn-primary" href="https://apify.com/rilafish/apple-podcasts-leads-mcp" rel="noopener">Run on Apify Store</a>
+          <div class="meta-links">
+            <a href="https://github.com/RilaFish/apple-podcasts-leads-mcp" rel="noopener">GitHub MCP repo</a>
+            <a class="glama-badge-link" href="https://glama.ai/mcp/servers/RilaFish/apple-podcasts-leads-mcp" rel="noopener">
+              <img src="https://glama.ai/mcp/servers/RilaFish/apple-podcasts-leads-mcp/badges/score.svg" alt="Glama MCP score for Apple Podcasts Leads MCP">
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-intro">
+          <h2>Outreach-ready podcast intelligence without podfade noise</h2>
+          <p class="muted">Built for PR agencies, founder guest-booking teams, and sponsorship buyers who need live shows and direct host contacts rather than stale directories.</p>
+        </div>
+        <div class="three-col">
+          <div class="editorial-item">
+            <h3>Verified host emails only</h3>
+            <p class="muted">Filter for shows with real RSS owner emails or direct host domains, excluding generic hosting relays when <code>preferDirectEmailOnly</code> is enabled.</p>
+          </div>
+          <div class="editorial-item">
+            <h3>Active show and guest scoring</h3>
+            <p class="muted">Automatically exclude abandoned feeds using <code>activeWithinDays</code> and detect interview formats and existing sponsor reads from recent episodes.</p>
+          </div>
+          <div class="editorial-item">
+            <h3>1-hop website enrichment</h3>
+            <p class="muted">Follow each show's official website to collect LinkedIn, X, and booking URLs alongside recent episode titles for personalized AI outreach.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-intro">
+          <h2>Connect via MCP in seconds</h2>
+          <p class="muted">Connect directly to the hosted Apify MCP endpoint or run the zero-clone Node.js stdio server.</p>
+        </div>
+        <div class="two-col">
+          <div class="code-panel">
+            <div class="code-panel-bar">
+              <span>Hosted MCP (Cursor / Windsurf / mcp.apify.com)</span>
+              <button type="button" class="copy-btn" data-copy-target="podcasts-mcp-json">Copy</button>
+            </div>
+            <pre class="code-pre"><code id="podcasts-mcp-json">{
+  "mcpServers": {
+    "apple-podcasts-leads": {
+      "url": "https://mcp.apify.com/?actors=rilafish/apple-podcasts-leads-mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_TOKEN"
+      }
+    }
+  }
+}</code></pre>
+          </div>
+
+          <div class="code-panel">
+            <div class="code-panel-bar">
+              <span>Local stdio MCP &amp; CLI (zero clone)</span>
+              <button type="button" class="copy-btn" data-copy-target="podcasts-npx-cmd">Copy</button>
+            </div>
+            <pre class="code-pre"><code id="podcasts-npx-cmd">APIFY_TOKEN="YOUR_APIFY_TOKEN" npx -y github:RilaFish/apple-podcasts-leads-mcp --mcp</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-intro">
+          <h2>Input parameters</h2>
+          <p class="muted">Search by keywords, Apple Podcast URLs, or direct RSS feed URLs and enforce strict outreach quality filters before billing.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Parameter</th>
+                <th>Type</th>
+                <th>Default</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>keywords</code></td>
+                <td>array</td>
+                <td><code>["B2B SaaS", "AI startup"]</code></td>
+                <td>Search terms queried against the Apple Podcasts catalog.</td>
+              </tr>
+              <tr>
+                <td><code>country</code></td>
+                <td>string</td>
+                <td><code>"us"</code></td>
+                <td>Two-letter Apple Store storefront country code.</td>
+              </tr>
+              <tr>
+                <td><code>applePodcastUrls</code></td>
+                <td>array</td>
+                <td>none</td>
+                <td>Direct Apple Podcasts URLs or numeric show IDs to enrich.</td>
+              </tr>
+              <tr>
+                <td><code>rssUrls</code></td>
+                <td>array</td>
+                <td>none</td>
+                <td>Direct podcast RSS feed URLs to parse and enrich.</td>
+              </tr>
+              <tr>
+                <td><code>onlyWithEmail</code></td>
+                <td>boolean</td>
+                <td><code>false</code></td>
+                <td>Keep only shows with a verified contact email address.</td>
+              </tr>
+              <tr>
+                <td><code>onlyActive</code></td>
+                <td>boolean</td>
+                <td><code>true</code></td>
+                <td>Exclude podfaded shows with no recent episode within <code>activeWithinDays</code>.</td>
+              </tr>
+              <tr>
+                <td><code>activeWithinDays</code></td>
+                <td>integer</td>
+                <td><code>90</code></td>
+                <td>Maximum days since the latest published episode.</td>
+              </tr>
+              <tr>
+                <td><code>onlyAcceptsGuests</code></td>
+                <td>boolean</td>
+                <td><code>false</code></td>
+                <td>Filter for interview-format podcasts likely to accept guest pitches.</td>
+              </tr>
+              <tr>
+                <td><code>enrichWebsiteContacts</code></td>
+                <td>boolean</td>
+                <td><code>true</code></td>
+                <td>Perform a 1-hop website crawl for social links and additional contact emails.</td>
+              </tr>
+              <tr>
+                <td><code>maxItems</code></td>
+                <td>integer</td>
+                <td><code>25</code></td>
+                <td>Maximum qualified leads to deliver and bill.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-intro">
+          <h2>Sample JSON output</h2>
+          <p class="muted">Structured outreach profile delivered for every qualifying podcast.</p>
+        </div>
+        <div class="code-panel">
+          <div class="code-panel-bar">
+            <span>Enriched podcast lead record</span>
+            <button type="button" class="copy-btn" data-copy-target="podcasts-sample">Copy</button>
+          </div>
+          <pre class="code-pre"><code id="podcasts-sample">{
+  "podcastId": "916927819",
+  "title": "The SaaS Podcast",
+  "hostOrAuthor": "Omer Khan",
+  "contactEmail": "omer@saasclub.io",
+  "isActive": true,
+  "episodeCount": 438,
+  "acceptsGuestsLikely": true,
+  "hasSponsorsDetected": false,
+  "recentEpisodeTitles": [
+    "How to Build a $10M B2B SaaS with Jane Doe",
+    "Scaling AI Onboarding with John Smith",
+    "Founder-Led Sales Playbook"
+  ],
+  "primaryGenre": "Entrepreneurship",
+  "genres": ["Entrepreneurship", "Business", "Technology"],
+  "language": "en",
+  "country": "USA",
+  "websiteUrl": "https://saasclub.io/podcast",
+  "socialLinks": {
+    "linkedin": "https://www.linkedin.com/in/omerkhan",
+    "x_twitter": "https://x.com/omerkhan"
+  },
+  "applePodcastsUrl": "https://podcasts.apple.com/us/podcast/id916927819"
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-intro">
+          <h2>Pricing math</h2>
+          <p class="muted">Event <code>podcast-lead-delivered</code> is charged at <strong>$0.004 USD</strong> ($4.00 per 1,000 qualified leads) only after a show passes all active filters. The $5.00 monthly free Apify credit covers 1,250 enriched podcast leads every month.</p>
+        </div>
+
+        <h2>Ready-to-run Apify public task presets</h2>
+        <p class="muted">Run curated outreach presets immediately in Apify Console.</p>
+        <div class="task-list">
+          <div class="task-item">
+            <div>
+              <h3>Find B2B SaaS &amp; AI Podcast Host Emails for PR</h3>
+              <p class="muted">Discover active B2B SaaS and AI startup podcasts on Apple Podcasts with verified host contact emails, publishing cadence, and guest-interview signals for founder PR.</p>
+              <div class="task-slug">rilafish~b2b-saas-ai-podcast-host-emails</div>
+            </div>
+            <a href="https://console.apify.com/actors/tasks/rilafish~b2b-saas-ai-podcast-host-emails" rel="noopener">Open preset</a>
+          </div>
+
+          <div class="task-item">
+            <div>
+              <h3>E-Commerce &amp; Marketing Podcast Sponsor Contact Emails</h3>
+              <p class="muted">Build a curated outreach list of active e-commerce, Shopify, DTC, and digital marketing podcasts with verified host emails, sponsorship detection, and recent episodes.</p>
+              <div class="task-slug">rilafish~ecommerce-marketing-podcast-sponsor-leads</div>
+            </div>
+            <a href="https://console.apify.com/actors/tasks/rilafish~ecommerce-marketing-podcast-sponsor-leads" rel="noopener">Open preset</a>
+          </div>
+
+          <div class="task-item">
+            <div>
+              <h3>Health &amp; Wellness Podcast Host Emails List</h3>
+              <p class="muted">Find active health, fitness, nutrition, and wellness podcasts on Apple Podcasts with verified host contact emails, publishing schedules, and guest-booking signals.</p>
+              <div class="task-slug">rilafish~health-wellness-podcast-host-contacts</div>
+            </div>
+            <a href="https://console.apify.com/actors/tasks/rilafish~health-wellness-podcast-host-contacts" rel="noopener">Open preset</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Frequently asked questions</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>Am I charged for podcasts that have no email or have stopped publishing?</h3>
+            <p>No. When <code>onlyWithEmail</code> and <code>onlyActive</code> are enabled, podcasts without a verified email or outside your active window are skipped before billing and cost $0.00.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Where do the podcast host emails and social links come from?</h3>
+            <p>The Actor resolves Apple Podcasts metadata to live RSS feeds, extracts official iTunes owner and show emails, and performs a 1-hop website contact check for LinkedIn, X, and direct host contacts.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Can I enrich a list of known Apple Podcasts URLs or RSS feeds?</h3>
+            <p>Yes. Supply <code>applePodcastUrls</code> or <code>rssUrls</code> directly in the input to enrich specific shows alongside or instead of keyword search.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>RilaFish MCP Suite</strong>
+        <p><a href="/">Back to interactive Config Builder</a></p>
+      </div>
+      <div class="footer-links">
+        <a href="/us-federal-contracts-grants-mcp/">US Federal Contracts</a>
+        <a href="/uk-companies-house-leads-mcp/">UK Companies House KYB</a>
+        <a href="/shopify-app-store-leads-mcp/">Shopify App Store</a>
+        <a href="/academic-research-papers-mcp/">Academic Papers</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>

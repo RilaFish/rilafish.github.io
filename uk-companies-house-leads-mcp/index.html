@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UK Companies House KYB, Directors &amp; Beneficial Owners MCP Server | RilaFish</title>
+  <meta name="description" content="Automate UK Companies House KYB checks, active director rosters, Persons with Significant Control (PSC), SIC industries, and overdue compliance flags via MCP or Apify API at $0.003 per company.">
+  <link rel="canonical" href="https://rilafish.github.io/uk-companies-house-leads-mcp/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="UK Companies House KYB, Directors &amp; Beneficial Owners MCP Server | RilaFish">
+  <meta property="og:description" content="Official UK entity verification with active directors, PSC beneficial owners, and statutory filing risk signals at $3.00 per 1,000 companies.">
+  <meta property="og:url" content="https://rilafish.github.io/uk-companies-house-leads-mcp/">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "UK Companies House KYB, Directors and Beneficial Owners MCP",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Cloud, Linux, macOS, Windows",
+    "url": "https://rilafish.github.io/uk-companies-house-leads-mcp/",
+    "downloadUrl": "https://apify.com/rilafish/uk-companies-house-leads-mcp",
+    "codeRepository": "https://github.com/RilaFish/uk-companies-house-leads-mcp",
+    "softwareVersion": "1.0.0",
+    "offers": {
+      "@type": "Offer",
+      "price": "0.003",
+      "priceCurrency": "USD",
+      "description": "Pay-per-event billing at $0.003 USD per enriched UK company ($3.00 per 1,000 companies), even when flattening multiple directors per row."
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does UK Companies House KYB MCP require a separate Companies House API key?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The Actor connects directly to official public UK Companies House registry endpoints without requiring you to register or rotate a Companies House API key."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "If I flatten output to one row per director, am I billed per director or per company?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Billing is strictly 1 event per enriched company ($0.003 USD), even when oneRowPerDirector is enabled and emits multiple flat rows for the same entity."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What beneficial ownership and compliance signals are included?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Each record includes active and resigned officers, individual and corporate Persons with Significant Control (PSC) with natures of control, SIC codes, next due dates for statutory accounts and confirmation statements, and boolean overdue flags."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0D1726"/>
+          <path d="M14 32C20 20 33 15 47 20C43 24 41 28 41 32C41 36 43 40 47 44C33 49 20 44 14 32Z" fill="#0B57D0"/>
+          <path d="M44 32L53 23V41L44 32Z" fill="#38BDF8"/>
+          <circle cx="26" cy="29" r="3" fill="#F8FAFC"/>
+        </svg>
+        <span>RilaFish</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="/#mcp-workbench">Config builder</a></li>
+          <li><a href="/#servers">All servers</a></li>
+          <li><a href="/#pricing">Pricing</a></li>
+          <li><a href="https://github.com/RilaFish/uk-companies-house-leads-mcp" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="product-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span>/</span>
+          <span>UK Companies House KYB MCP</span>
+        </nav>
+        <h1 class="product-title">UK Companies House KYB and Beneficial Owners MCP Server</h1>
+        <p class="product-summary">Verify UK limited companies, active directors, Persons with Significant Control (PSC), SIC codes, and overdue statutory filing flags directly from Claude, Cursor, Windsurf, or n8n at $0.003 per company.</p>
+        <div class="product-cta-row">
+          <a class="btn-primary" href="https://apify.com/rilafish/uk-companies-house-leads-mcp" rel="noopener">Run on Apify Store</a>
+          <div class="meta-links">
+            <a href="https://github.com/RilaFish/uk-companies-house-leads-mcp" rel="noopener">GitHub MCP repo</a>
+            <a class="glama-badge-link" href="https://glama.ai/mcp/servers/RilaFish/uk-companies-house-leads-mcp" rel="noopener">
+              <img src="https://glama.ai/mcp/servers/RilaFish/uk-companies-house-leads-mcp/badges/score.svg" alt="Glama MCP score for UK Companies House KYB MCP">
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-intro">
+          <h2>Compliance-grade UK corporate data for KYB and B2B sales</h2>
+          <p class="muted">Combine direct company-number lookup with advanced SIC, location, and company-status filtering to power fintech onboarding, accounting outreach, and AI compliance agents.</p>
+        </div>
+        <div class="three-col">
+          <div class="editorial-item">
+            <h3>Three discovery modes</h3>
+            <p class="muted">Enrich exact UK company numbers, run keyword lookups, or filter the national register by company status, incorporation date, SIC codes, and UK city.</p>
+          </div>
+          <div class="editorial-item">
+            <h3>Directors and PSC graph</h3>
+            <p class="muted">Retrieve active and resigned officer appointments alongside individual and corporate beneficial owners with exact share-control tiers.</p>
+          </div>
+          <div class="editorial-item">
+            <h3>Statutory risk signals</h3>
+            <p class="muted">Flag overdue accounts, overdue confirmation statements, insolvency history, and active status automatically in structured <code>kybSignals</code> objects.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-intro">
+          <h2>Connect via MCP in seconds</h2>
+          <p class="muted">Use the hosted Streamable HTTP endpoint or run the local MIT stdio bridge via <code>npx</code>.</p>
+        </div>
+        <div class="two-col">
+          <div class="code-panel">
+            <div class="code-panel-bar">
+              <span>Hosted MCP (Cursor / Windsurf / mcp.apify.com)</span>
+              <button type="button" class="copy-btn" data-copy-target="uk-mcp-json">Copy</button>
+            </div>
+            <pre class="code-pre"><code id="uk-mcp-json">{
+  "mcpServers": {
+    "uk-companies-house": {
+      "url": "https://mcp.apify.com/?actors=rilafish/uk-companies-house-leads-mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_TOKEN"
+      }
+    }
+  }
+}</code></pre>
+          </div>
+
+          <div class="code-panel">
+            <div class="code-panel-bar">
+              <span>Local stdio MCP &amp; CLI (zero clone)</span>
+              <button type="button" class="copy-btn" data-copy-target="uk-npx-cmd">Copy</button>
+            </div>
+            <pre class="code-pre"><code id="uk-npx-cmd">APIFY_TOKEN="YOUR_APIFY_TOKEN" npx -y github:RilaFish/uk-companies-house-leads-mcp --mcp</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-intro">
+          <h2>Input parameters</h2>
+          <p class="muted">Supports direct company-number batch verification, keyword search, and advanced register filtering.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Parameter</th>
+                <th>Type</th>
+                <th>Default</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>companyNumbers</code></td>
+                <td>array</td>
+                <td>none</td>
+                <td>Direct 8-character UK company numbers (for example <code>["08804411"]</code>) for exact KYB lookups.</td>
+              </tr>
+              <tr>
+                <td><code>searchQuery</code></td>
+                <td>string</td>
+                <td>none</td>
+                <td>Free-text UK company name search query.</td>
+              </tr>
+              <tr>
+                <td><code>companyNameIncludes</code></td>
+                <td>string</td>
+                <td><code>"fintech"</code></td>
+                <td>Advanced filter matching active register names containing this term.</td>
+              </tr>
+              <tr>
+                <td><code>companyStatus</code></td>
+                <td>array</td>
+                <td><code>["active"]</code></td>
+                <td>Filter by registry status (active, dissolved, liquidation, administration).</td>
+              </tr>
+              <tr>
+                <td><code>registeredOfficeLocation</code></td>
+                <td>string</td>
+                <td>none</td>
+                <td>Restrict matches by registered office city or county (for example <code>London</code>).</td>
+              </tr>
+              <tr>
+                <td><code>sicCodes</code></td>
+                <td>array</td>
+                <td>none</td>
+                <td>5-digit UK SIC 2007 industry codes (for example <code>62012</code>, <code>64999</code>).</td>
+              </tr>
+              <tr>
+                <td><code>oneRowPerDirector</code></td>
+                <td>boolean</td>
+                <td><code>false</code></td>
+                <td>Emit CRM-ready flat rows per active director while keeping billing at 1 event per company.</td>
+              </tr>
+              <tr>
+                <td><code>maxItems</code></td>
+                <td>integer</td>
+                <td><code>25</code></td>
+                <td>Maximum enriched UK companies to deliver.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-intro">
+          <h2>Sample JSON output</h2>
+          <p class="muted">Enriched UK Companies House entity payload with active directors, PSC ownership, and KYB risk flags.</p>
+        </div>
+        <div class="code-panel">
+          <div class="code-panel-bar">
+            <span>Enriched UK company record</span>
+            <button type="button" class="copy-btn" data-copy-target="uk-sample">Copy</button>
+          </div>
+          <pre class="code-pre"><code id="uk-sample">{
+  "companyNumber": "08804411",
+  "companyName": "REVOLUT LTD",
+  "companyStatus": "Active",
+  "companyType": "ltd",
+  "incorporationDate": "2013-12-05",
+  "registeredOfficeAddress": "7 Westferry Circus, Canary Wharf, London, England, E14 4HD",
+  "postalCode": "E14 4HD",
+  "sicCodes": [
+    { "code": "64999", "description": "Financial intermediation not elsewhere classified" }
+  ],
+  "accountsNextDue": "2026-09-30",
+  "accountsOverdue": false,
+  "confirmationStatementNextDue": "2026-12-19",
+  "confirmationStatementOverdue": false,
+  "activeDirectorCount": 4,
+  "activePscCount": 1,
+  "primaryBeneficialOwner": "Revolut Group Holdings Ltd",
+  "pscs": [
+    {
+      "name": "Revolut Group Holdings Ltd",
+      "notifiedOn": "2022-04-29",
+      "ceasedOn": null,
+      "naturesOfControl": ["Ownership of shares: 75% or more"],
+      "legalForm": "Limited Company",
+      "governingLaw": "England"
+    }
+  ],
+  "kybSignals": {
+    "isActive": true,
+    "hasOverdueAccounts": false,
+    "hasOverdueConfirmationStatement": false
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-intro">
+          <h2>Pricing math</h2>
+          <p class="muted">Event <code>company-delivered</code> costs <strong>$0.003 USD</strong> ($3.00 per 1,000 enriched UK companies) including directors, PSC beneficial owners, and KYB compliance signals. Your $5.00 free monthly Apify credit covers 1,666 full UK entity checks per month.</p>
+        </div>
+
+        <h2>Ready-to-run Apify public task presets</h2>
+        <p class="muted">Launch pre-configured UK KYB and director prospecting presets directly in Apify Console.</p>
+        <div class="task-list">
+          <div class="task-item">
+            <div>
+              <h3>Verify UK Company Beneficial Owners (PSC) &amp; Directors KYB</h3>
+              <p class="muted">Run instant UK Companies House KYB verification by company number to retrieve official status, active directors, and individual or corporate beneficial owners (PSC).</p>
+              <div class="task-slug">rilafish~uk-company-beneficial-owners-psc-kyb-check</div>
+            </div>
+            <a href="https://console.apify.com/actors/tasks/rilafish~uk-company-beneficial-owners-psc-kyb-check" rel="noopener">Open preset</a>
+          </div>
+
+          <div class="task-item">
+            <div>
+              <h3>Find Active UK Fintech &amp; Software Company Directors</h3>
+              <p class="muted">Discover active UK fintech and software companies (SIC 62012, 62020) registered in London and across the UK with verified active directors and beneficial owners.</p>
+              <div class="task-slug">rilafish~uk-active-fintech-software-directors-leads</div>
+            </div>
+            <a href="https://console.apify.com/actors/tasks/rilafish~uk-active-fintech-software-directors-leads" rel="noopener">Open preset</a>
+          </div>
+
+          <div class="task-item">
+            <div>
+              <h3>Find UK Companies with Overdue Accounts &amp; Compliance Alerts</h3>
+              <p class="muted">Scan active UK limited companies from Companies House with statutory accounts due dates, overdue accounts flags, confirmation statement status, and active directors.</p>
+              <div class="task-slug">rilafish~uk-companies-overdue-accounts-compliance-leads</div>
+            </div>
+            <a href="https://console.apify.com/actors/tasks/rilafish~uk-companies-overdue-accounts-compliance-leads" rel="noopener">Open preset</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Frequently asked questions</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>Does UK Companies House KYB MCP require a separate Companies House API key?</h3>
+            <p>No. The Actor connects directly to official public UK Companies House registry endpoints without requiring you to register or rotate a Companies House API key.</p>
+          </div>
+          <div class="faq-item">
+            <h3>If I flatten output to one row per director, am I billed per director or per company?</h3>
+            <p>Billing is strictly 1 event per enriched company ($0.003 USD), even when <code>oneRowPerDirector</code> is enabled and emits multiple flat rows for the same entity.</p>
+          </div>
+          <div class="faq-item">
+            <h3>What beneficial ownership and compliance signals are included?</h3>
+            <p>Each record includes active and resigned officers, individual and corporate Persons with Significant Control (PSC) with natures of control, SIC codes, next due dates for statutory accounts and confirmation statements, and boolean overdue flags.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>RilaFish MCP Suite</strong>
+        <p><a href="/">Back to interactive Config Builder</a></p>
+      </div>
+      <div class="footer-links">
+        <a href="/us-federal-contracts-grants-mcp/">US Federal Contracts</a>
+        <a href="/apple-podcasts-leads-mcp/">Apple Podcasts Leads</a>
+        <a href="/shopify-app-store-leads-mcp/">Shopify App Store</a>
+        <a href="/academic-research-papers-mcp/">Academic Papers</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>

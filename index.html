@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RilaFish | B2B Data and MCP Servers for AI Agents</title>
+  <meta name="description" content="Connect five pay-per-event B2B data MCP servers on Apify to Claude Desktop, Claude Code, Cursor, Windsurf, and n8n. US federal contracts, Apple Podcasts host emails, UK Companies House KYB, Shopify App Store leads, and academic papers.">
+  <link rel="canonical" href="https://rilafish.github.io/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="RilaFish | B2B Data and MCP Servers for AI Agents">
+  <meta property="og:description" content="Five hosted pay-per-event Model Context Protocol servers for AI agents and B2B revenue workflows, starting at $2.00 per 1,000 records with $5 in free monthly Apify credits.">
+  <meta property="og:url" content="https://rilafish.github.io/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="RilaFish | B2B Data and MCP Servers for AI Agents">
+  <meta name="twitter:description" content="One-click MCP setup for Claude, Cursor, Windsurf, and n8n across five structured B2B data sources.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "RilaFish B2B Data and MCP Servers",
+    "url": "https://rilafish.github.io/",
+    "description": "Hosted Pay-Per-Event Apify Actors and Model Context Protocol (MCP) servers for AI agents covering US federal procurement, Apple Podcasts host leads, UK Companies House KYB, Shopify App Store intelligence, and scientific literature.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "RilaFish",
+      "url": "https://rilafish.github.io/",
+      "sameAs": [
+        "https://github.com/RilaFish",
+        "https://apify.com/rilafish"
+      ]
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0D1726"/>
+          <path d="M14 32C20 20 33 15 47 20C43 24 41 28 41 32C41 36 43 40 47 44C33 49 20 44 14 32Z" fill="#0B57D0"/>
+          <path d="M44 32L53 23V41L44 32Z" fill="#38BDF8"/>
+          <circle cx="26" cy="29" r="3" fill="#F8FAFC"/>
+        </svg>
+        <span>RilaFish</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#mcp-workbench">Config builder</a></li>
+          <li><a href="#servers">Servers</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#registry">Registry</a></li>
+          <li><a href="https://github.com/RilaFish" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-stage">
+      <div class="container">
+        <div class="hero-header">
+          <h1 class="hero-title">B2B data servers built for AI agents</h1>
+          <p class="hero-sub">Connect five pay-per-event Apify MCP servers to Claude, Cursor, Windsurf, or n8n in one click, with zero monthly subscriptions.</p>
+        </div>
+
+        <div id="mcp-workbench" class="workbench" aria-label="Interactive MCP configuration generator">
+          <div class="workbench-bar">
+            <div class="tablist" role="tablist" aria-label="MCP client selector">
+              <button type="button" class="tab-btn" role="tab" aria-selected="true" data-client="claude-desktop">Claude Desktop</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-client="claude-code">Claude Code CLI</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-client="cursor">Cursor</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-client="windsurf">Windsurf</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-client="n8n">n8n Streamable HTTP</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-client="npx">npx CLI</button>
+            </div>
+            <div class="workbench-actions">
+              <span id="selection-status" class="selection-status">5 of 5 selected</span>
+              <button type="button" id="toggle-all-servers" class="text-action">Clear all</button>
+            </div>
+          </div>
+
+          <div class="workbench-body">
+            <div class="server-picker" role="group" aria-label="Select RilaFish MCP servers">
+              <p class="picker-heading">Choose data servers</p>
+
+              <label class="server-check is-selected">
+                <input type="checkbox" checked data-server-id="us-federal-contracts-grants-mcp">
+                <span class="server-check-meta">
+                  <span class="server-check-name">US Federal Contracts &amp; Grants</span>
+                  <span class="server-check-price">$0.0025 / opportunity</span>
+                </span>
+              </label>
+
+              <label class="server-check is-selected">
+                <input type="checkbox" checked data-server-id="apple-podcasts-leads-mcp">
+                <span class="server-check-meta">
+                  <span class="server-check-name">Apple Podcasts Leads &amp; Emails</span>
+                  <span class="server-check-price">$0.004 / lead</span>
+                </span>
+              </label>
+
+              <label class="server-check is-selected">
+                <input type="checkbox" checked data-server-id="uk-companies-house-leads-mcp">
+                <span class="server-check-meta">
+                  <span class="server-check-name">UK Companies House KYB</span>
+                  <span class="server-check-price">$0.003 / company</span>
+                </span>
+              </label>
+
+              <label class="server-check is-selected">
+                <input type="checkbox" checked data-server-id="shopify-app-store-leads-mcp">
+                <span class="server-check-meta">
+                  <span class="server-check-name">Shopify App Store Leads</span>
+                  <span class="server-check-price">$0.0035 / record</span>
+                </span>
+              </label>
+
+              <label class="server-check is-selected">
+                <input type="checkbox" checked data-server-id="academic-research-papers-mcp">
+                <span class="server-check-meta">
+                  <span class="server-check-name">Academic Research Papers</span>
+                  <span class="server-check-price">$0.002 / paper</span>
+                </span>
+              </label>
+            </div>
+
+            <div class="code-stage">
+              <div class="endpoint-strip">
+                <div class="endpoint-url-wrap">
+                  <span id="mcp-endpoint-url" class="endpoint-url">https://mcp.apify.com/?actors=rilafish/us-federal-contracts-grants-mcp,rilafish/apple-podcasts-leads-mcp,rilafish/uk-companies-house-leads-mcp,rilafish/shopify-app-store-leads-mcp,rilafish/academic-research-papers-mcp</span>
+                </div>
+                <button type="button" id="copy-url-btn" class="copy-btn">Copy URL</button>
+              </div>
+              <div class="code-header">
+                <span id="config-hint" class="code-hint">Paste into claude_desktop_config.json and replace YOUR_APIFY_TOKEN.</span>
+                <button type="button" id="copy-config-btn" class="copy-btn">Copy config</button>
+              </div>
+              <pre class="code-pre"><code id="mcp-config-output"></code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="servers" class="section">
+      <div class="container">
+        <div class="section-intro">
+          <h2>Five structured B2B data servers</h2>
+          <p class="muted">Every server runs on lightweight HTTP pipelines on Apify, returns clean JSON and token-efficient Markdown briefs, and pairs with an MIT-licensed stdio MCP wrapper on GitHub.</p>
+        </div>
+
+        <div class="server-list">
+          <article class="server-row">
+            <div>
+              <h3 class="server-row-title"><a href="/us-federal-contracts-grants-mcp/">US Federal Contracts and Grants MCP (SAM.gov + Grants.gov)</a></h3>
+              <div class="server-row-slug">rilafish/us-federal-contracts-grants-mcp</div>
+              <p class="muted">Query active US federal solicitations, RFPs, small business set-asides, and NIH or NSF research grants with contracting officer emails, NAICS codes, deadlines, and PDF attachments.</p>
+            </div>
+            <div class="server-row-meta">
+              <div class="server-row-price">$0.0025 per opportunity</div>
+              <div>$2.50 per 1,000 opportunities</div>
+            </div>
+            <div class="server-row-links">
+              <a href="/us-federal-contracts-grants-mcp/">Documentation &amp; presets</a>
+              <a href="https://apify.com/rilafish/us-federal-contracts-grants-mcp" rel="noopener">Apify Store</a>
+              <a href="https://github.com/RilaFish/us-federal-contracts-grants-mcp" rel="noopener">GitHub MCP</a>
+            </div>
+          </article>
+
+          <article class="server-row">
+            <div>
+              <h3 class="server-row-title"><a href="/apple-podcasts-leads-mcp/">Apple Podcasts Leads and Host Emails MCP</a></h3>
+              <div class="server-row-slug">rilafish/apple-podcasts-leads-mcp</div>
+              <p class="muted">Extract active podcast host contact emails, publishing cadence, guest-interview signals, sponsor indicators, and 1-hop website social links for PR and B2B outreach.</p>
+            </div>
+            <div class="server-row-meta">
+              <div class="server-row-price">$0.004 per lead</div>
+              <div>$4.00 per 1,000 verified leads</div>
+            </div>
+            <div class="server-row-links">
+              <a href="/apple-podcasts-leads-mcp/">Documentation &amp; presets</a>
+              <a href="https://apify.com/rilafish/apple-podcasts-leads-mcp" rel="noopener">Apify Store</a>
+              <a href="https://github.com/RilaFish/apple-podcasts-leads-mcp" rel="noopener">GitHub MCP</a>
+            </div>
+          </article>
+
+          <article class="server-row">
+            <div>
+              <h3 class="server-row-title"><a href="/uk-companies-house-leads-mcp/">UK Companies House KYB, Directors and Beneficial Owners MCP</a></h3>
+              <div class="server-row-slug">rilafish/uk-companies-house-leads-mcp</div>
+              <p class="muted">Run automated UK entity verification across active directors, Persons with Significant Control (PSC), SIC industries, and overdue accounts or confirmation statement alerts.</p>
+            </div>
+            <div class="server-row-meta">
+              <div class="server-row-price">$0.003 per company</div>
+              <div>$3.00 per 1,000 companies</div>
+            </div>
+            <div class="server-row-links">
+              <a href="/uk-companies-house-leads-mcp/">Documentation &amp; presets</a>
+              <a href="https://apify.com/rilafish/uk-companies-house-leads-mcp" rel="noopener">Apify Store</a>
+              <a href="https://github.com/RilaFish/uk-companies-house-leads-mcp" rel="noopener">GitHub MCP</a>
+            </div>
+          </article>
+
+          <article class="server-row">
+            <div>
+              <h3 class="server-row-title"><a href="/shopify-app-store-leads-mcp/">Shopify App Store Leads, Pricing and Churn Reviews MCP</a></h3>
+              <div class="server-row-slug">rilafish/shopify-app-store-leads-mcp</div>
+              <p class="muted">Harvest Shopify SaaS developer support emails, normalized USD pricing plans, Built for Shopify certification, and 1 to 3 star competitor churn reviews with tagged pain points.</p>
+            </div>
+            <div class="server-row-meta">
+              <div class="server-row-price">$0.0035 per record</div>
+              <div>$3.50 per 1,000 records</div>
+            </div>
+            <div class="server-row-links">
+              <a href="/shopify-app-store-leads-mcp/">Documentation &amp; presets</a>
+              <a href="https://apify.com/rilafish/shopify-app-store-leads-mcp" rel="noopener">Apify Store</a>
+              <a href="https://github.com/RilaFish/shopify-app-store-leads-mcp" rel="noopener">GitHub MCP</a>
+            </div>
+          </article>
+
+          <article class="server-row">
+            <div>
+              <h3 class="server-row-title"><a href="/academic-research-papers-mcp/">Academic Research Papers MCP (PubMed, arXiv, OpenAlex, Crossref)</a></h3>
+              <div class="server-row-slug">rilafish/academic-research-papers-mcp</div>
+              <p class="muted">Search and deduplicate peer-reviewed papers and preprints across four scholarly indexes with reconstructed abstracts, open-access PDFs, ORCID authors, BibTeX, and RAG briefs.</p>
+            </div>
+            <div class="server-row-meta">
+              <div class="server-row-price">$0.002 per paper</div>
+              <div>$2.00 per 1,000 papers</div>
+            </div>
+            <div class="server-row-links">
+              <a href="/academic-research-papers-mcp/">Documentation &amp; presets</a>
+              <a href="https://apify.com/rilafish/academic-research-papers-mcp" rel="noopener">Apify Store</a>
+              <a href="https://github.com/RilaFish/academic-research-papers-mcp" rel="noopener">GitHub MCP</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <div class="container">
+        <div class="section-intro">
+          <h2>Transparent pay-per-event pricing</h2>
+          <p class="muted">Pay $2.00 to $4.00 per 1,000 delivered records with zero monthly subscriptions. Every free Apify account includes $5.00 in monthly platform credits, enough for up to 2,500 records per month at zero cost. Filtered-out items, skipped duplicates in incremental mode, and empty searches incur $0.00.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>MCP server</th>
+                <th>Event key</th>
+                <th>Unit price</th>
+                <th>Per 1,000 records</th>
+                <th>Covered by $5 free credit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href="/us-federal-contracts-grants-mcp/">US Federal Contracts &amp; Grants</a></td>
+                <td><code>opportunity-delivered</code></td>
+                <td class="num">$0.0025</td>
+                <td class="num">$2.50</td>
+                <td class="num">2,000 opportunities</td>
+              </tr>
+              <tr>
+                <td><a href="/apple-podcasts-leads-mcp/">Apple Podcasts Leads &amp; Emails</a></td>
+                <td><code>podcast-lead-delivered</code></td>
+                <td class="num">$0.0040</td>
+                <td class="num">$4.00</td>
+                <td class="num">1,250 leads</td>
+              </tr>
+              <tr>
+                <td><a href="/uk-companies-house-leads-mcp/">UK Companies House KYB</a></td>
+                <td><code>company-delivered</code></td>
+                <td class="num">$0.0030</td>
+                <td class="num">$3.00</td>
+                <td class="num">1,666 companies</td>
+              </tr>
+              <tr>
+                <td><a href="/shopify-app-store-leads-mcp/">Shopify App Store Leads</a></td>
+                <td><code>shopify-record-delivered</code></td>
+                <td class="num">$0.0035</td>
+                <td class="num">$3.50</td>
+                <td class="num">1,428 records</td>
+              </tr>
+              <tr>
+                <td><a href="/academic-research-papers-mcp/">Academic Research Papers</a></td>
+                <td><code>paper-delivered</code></td>
+                <td class="num">$0.0020</td>
+                <td class="num">$2.00</td>
+                <td class="num">2,500 papers</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="registry" class="section">
+      <div class="container">
+        <div class="section-intro">
+          <h2>Registry listings and domain verification</h2>
+          <p class="muted">Every RilaFish MCP server is published with open-source MIT companion packages, Glama directory inspections, and cryptographic domain authentication ready for the Official MCP Registry.</p>
+        </div>
+
+        <div class="verification-strip">
+          <div class="editorial-item">
+            <h3>Official MCP Registry</h3>
+            <p class="muted">Discover verified server manifests under the <code>io.github.RilaFish/*</code> namespace and inspect standardized package metadata.</p>
+            <p><a href="https://registry.modelcontextprotocol.io/" rel="noopener">Browse registry.modelcontextprotocol.io</a></p>
+          </div>
+
+          <div class="editorial-item">
+            <h3>Glama MCP Directory</h3>
+            <p class="muted">Inspect live tool schemas, Docker container builds, security checks, and run browser-based tests using MCP Inspector.</p>
+            <p><a href="https://glama.ai/mcp/servers/RilaFish/us-federal-contracts-grants-mcp" rel="noopener">View RilaFish servers on Glama</a></p>
+          </div>
+
+          <div class="editorial-item">
+            <h3>HTTP domain proof</h3>
+            <p class="muted">Ed25519 domain authentication proof is published at the standard well-known endpoint for registry verification.</p>
+            <p><a href="/.well-known/mcp-registry-auth">/.well-known/mcp-registry-auth</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>RilaFish</strong>
+        <p>Pay-per-event B2B data Actors and Model Context Protocol servers for AI agents.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://apify.com/rilafish" rel="noopener">Apify Profile</a>
+        <a href="https://github.com/RilaFish" rel="noopener">GitHub</a>
+        <a href="https://registry.modelcontextprotocol.io/" rel="noopener">MCP Registry</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>
