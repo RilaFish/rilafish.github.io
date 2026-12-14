@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Automating Patent Prior Art &amp; Full Claims Search for AI Agents with Google Patents MCP | RilaFish</title>
+  <meta name="description" content="Wire global USPTO, EPO, WIPO/PCT, CNIPA, and JPO patent search into Claude, Cursor, or n8n. Extract separated independent claims, CPC codes, examiner-cited citations, legal expiration dates, and PDF links for $0.005 per patent.">
+  <link rel="canonical" href="https://rilafish.github.io/blog/google-patents-prior-art-ai-agent-mcp/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Automating Patent Prior Art &amp; Full Claims Search for AI Agents with Google Patents MCP">
+  <meta property="og:description" content="Give AI agents structured independent claims, CPC classifications, backward/forward examiner citations, and PDF links across 8 major patent offices at $5.00 per 1,000 patents.">
+  <meta property="og:url" content="https://rilafish.github.io/blog/google-patents-prior-art-ai-agent-mcp/">
+  <meta property="og:image" content="https://rilafish.github.io/assets/og/google-patents-prior-art-mcp-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://rilafish.github.io/assets/og/google-patents-prior-art-mcp-og.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Automating Patent Prior Art & Full Claims Search for AI Agents with Google Patents MCP",
+    "description": "Extract separated independent claims, CPC codes, backward/forward examiner citations, and expiration dates across global patent offices directly in Claude, Cursor, and n8n.",
+    "image": "https://rilafish.github.io/assets/og/google-patents-prior-art-mcp-og.png",
+    "datePublished": "2026-12-14",
+    "dateModified": "2026-12-14",
+    "author": {
+      "@type": "Organization",
+      "name": "RilaFish",
+      "url": "https://rilafish.github.io/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "RilaFish",
+      "url": "https://rilafish.github.io/"
+    },
+    "mainEntityOfPage": "https://rilafish.github.io/blog/google-patents-prior-art-ai-agent-mcp/"
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0D1726"/>
+          <path d="M14 32C20 20 33 15 47 20C43 24 41 28 41 32C41 36 43 40 47 44C33 49 20 44 14 32Z" fill="#0B57D0"/>
+          <path d="M44 32L53 23V41L44 32Z" fill="#38BDF8"/>
+          <circle cx="26" cy="29" r="3" fill="#F8FAFC"/>
+        </svg>
+        <span>RilaFish</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="/#mcp-workbench">Config builder</a></li>
+          <li><a href="/#servers">Servers</a></li>
+          <li><a href="/blog/" aria-current="page">Guides</a></li>
+          <li><a href="/google-patents-prior-art-mcp/">Patents Docs</a></li>
+          <li><a href="https://github.com/RilaFish/google-patents-prior-art-mcp" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="product-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span>/</span>
+          <a href="/blog/">Guides</a>
+          <span>/</span>
+          <span>Google Patents Prior Art MCP</span>
+        </nav>
+        <div class="blog-meta">
+          <span class="blog-tag">IP &amp; LegalTech RAG</span>
+          <time datetime="2026-12-14">December 14, 2026</time>
+          <span>9 min read</span>
+        </div>
+        <h1 class="product-title" style="max-width: 28ch;">Automating Patent Prior Art &amp; Full Claims Search for AI Agents with Google Patents MCP</h1>
+        <p class="product-summary">Generic web search fails at freedom-to-operate (FTO) and prior-art sweeps because it truncates patent claims and misses citation graphs. Here is how to stream clean independent claims, CPC codes, and examiner-cited citations directly into Claude, Cursor, and n8n at $0.005 per patent.</p>
+        <div class="product-cta-row">
+          <a class="btn-primary" href="https://apify.com/rilafish/google-patents-prior-art-mcp" rel="noopener">Open Actor on Apify Store</a>
+          <div class="meta-links">
+            <a href="https://github.com/RilaFish/google-patents-prior-art-mcp" rel="noopener">GitHub MCP repo</a>
+            <a href="/google-patents-prior-art-mcp/">Full schema &amp; presets</a>
+          </div>
+        </div>
+        <figure class="product-preview-figure">
+          <img src="/assets/previews/google-patents-prior-art-mcp-preview.png" alt="Google Patents and Prior-Art Claims MCP structured output preview" width="1280" height="720" loading="eager">
+        </figure>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container article-prose">
+        <h2>Why standard LLM web search breaks on patent prior-art workflows</h2>
+        <p>When an R&amp;D engineer or patent attorney asks an AI assistant to check prior art before filing a provisional application, standard web browsing runs into three immediate walls:</p>
+        <ol>
+          <li><strong>No independent vs. dependent claim separation:</strong> Broadest legal scope lives in independent claims (typically Claim 1, Claim 10, etc.), yet raw HTML dumps bury them inside 15,000 tokens of dependent boilerplate.</li>
+          <li><strong>Missing legal status and expiration dates:</strong> An expired 2004 patent is prior art for novelty, but irrelevant for active FTO infringement risk.</li>
+          <li><strong>Blind to citation graphs:</strong> Patents flagged as <code>examinerCited</code> in backward/forward citations are the highest-signal documents for invalidity and landscape mapping.</li>
+        </ol>
+        <p>The <a href="/google-patents-prior-art-mcp/">RilaFish Google Patents &amp; Prior-Art Claims MCP</a> solves this with a 512 MB pure-HTTP extraction pipeline covering <strong>USPTO (US), EPO (EP), WIPO/PCT (WO), CNIPA (CN), JPO (JP), KIPO (KR), DPMA (DE), and UKIPO (GB)</strong>. Each delivered patent emits separated <code>independentClaims[]</code>, full <code>claimsText</code>, CPC leaf codes, backward/forward citation arrays, direct PDF URLs, and a compact <code>priorArtBriefMarkdown</code> block ready for RAG.</p>
+
+        <div class="callout">
+          <strong>Cost transparency:</strong> At <strong>$0.005 per enriched patent</strong> ($5.00 per 1,000 patents), Apify's $5.00 monthly free tier covers <strong>1,000 complete global patents with claims and citations per month</strong>—with zero headless browser compute surcharges.
+        </div>
+
+        <h2>Step 1: Wire Google Patents MCP into Claude Desktop, Cursor, or n8n</h2>
+
+        <h3>Claude Desktop (<code>claude_desktop_config.json</code>)</h3>
+        <div class="code-panel">
+          <div class="code-panel-bar">
+            <span>Claude Desktop hosted MCP via mcp-remote</span>
+            <button type="button" class="copy-btn" data-copy-target="claude-pat-cfg">Copy</button>
+          </div>
+          <pre class="code-pre"><code id="claude-pat-cfg">{
+  "mcpServers": {
+    "rilafish-google-patents": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://mcp.apify.com/?actors=rilafish/google-patents-prior-art-mcp",
+        "--header",
+        "Authorization: Bearer YOUR_APIFY_TOKEN"
+      ]
+    }
+  }
+}</code></pre>
+        </div>
+
+        <h3>Cursor (<code>.cursor/mcp.json</code>)</h3>
+        <div class="code-panel">
+          <div class="code-panel-bar">
+            <span>Cursor Streamable HTTP MCP config</span>
+            <button type="button" class="copy-btn" data-copy-target="cursor-pat-cfg">Copy</button>
+          </div>
+          <pre class="code-pre"><code id="cursor-pat-cfg">{
+  "mcpServers": {
+    "rilafish-google-patents": {
+      "url": "https://mcp.apify.com/?actors=rilafish/google-patents-prior-art-mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_TOKEN"
+      }
+    }
+  }
+}</code></pre>
+        </div>
+
+        <h3>n8n MCP Client Tool node</h3>
+        <div class="code-panel">
+          <div class="code-panel-bar">
+            <span>n8n Streamable HTTP MCP Client Tool</span>
+            <button type="button" class="copy-btn" data-copy-target="n8n-pat-cfg">Copy</button>
+          </div>
+          <pre class="code-pre"><code id="n8n-pat-cfg">{
+  "node": "MCP Client Tool",
+  "transport": "httpStreamable",
+  "endpointUrl": "https://mcp.apify.com/?actors=rilafish/google-patents-prior-art-mcp",
+  "authentication": "headerAuth",
+  "headers": {
+    "Authorization": "Bearer YOUR_APIFY_TOKEN"
+  }
+}</code></pre>
+        </div>
+
+        <h2>Step 2: Run either keyword/CPC discovery or direct publication enrichment</h2>
+        <p>The server supports two complementary workflows in the same tool schema: broad prior-art search by keywords + CPC prefix + priority window, or exact enrichment of known publication numbers via <code>patentNumbers</code>.</p>
+
+        <div class="code-panel">
+          <div class="code-panel-bar">
+            <span>Input JSON — USPTO granted patents in solid-state electrolytes (CPC H01M10)</span>
+            <button type="button" class="copy-btn" data-copy-target="pat-input-json">Copy</button>
+          </div>
+          <pre class="code-pre"><code id="pat-input-json">{
+  "query": "solid state battery sulfide electrolyte",
+  "cpcCode": "H01M10/0562",
+  "country": "US",
+  "status": "GRANT",
+  "afterDate": "2020-01-01",
+  "sortBy": "relevance",
+  "includeFullClaims": true,
+  "includeCitations": true,
+  "maxItems": 25,
+  "onlyNew": false
+}</code></pre>
+        </div>
+
+        <p>For recurring competitor IP monitoring (for example, watching a rival assignee's newly published filings every Monday), set <code>assignee: "NVIDIA"</code>, <code>sortBy: "new"</code>, and <code>onlyNew: true</code>. Already-delivered publication numbers are skipped automatically at $0.00.</p>
+
+        <h2>Step 3: Verified structured output for claim-charting agents</h2>
+        <p>Below is a verified record returned by the Actor, showing how independent claims, legal dates, CPC codes, citation counts, and the direct Google Cloud Storage PDF link are exposed cleanly:</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Field</th>
+                <th>Verified output</th>
+                <th>Agent / RAG usage</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>patentNumber</code> / <code>status</code></td>
+                <td><code>US11234567B2</code> (<code>Active</code>)</td>
+                <td>Verifies granted B2 enforceability vs pending application.</td>
+              </tr>
+              <tr>
+                <td><code>priorityDate</code> &rarr; <code>expirationDate</code></td>
+                <td class="num">2017-09-01 &rarr; 2039-06-23</td>
+                <td>Establishes prior-art cutoff date and remaining patent term.</td>
+              </tr>
+              <tr>
+                <td><code>independentClaims[]</code></td>
+                <td>Array of independent claim strings (out of 19 total)</td>
+                <td>Feeds directly into LLM element-by-element claim-chart prompts.</td>
+              </tr>
+              <tr>
+                <td><code>cpcCodes[]</code></td>
+                <td><code>["A47L5/12", "A47L9/0027", "A47L5/30"]</code></td>
+                <td>Enables automated query expansion to adjacent CPC classes.</td>
+              </tr>
+              <tr>
+                <td><code>citedPatentsCount</code> / <code>citedByCount</code></td>
+                <td class="num">14 backward / 6 forward</td>
+                <td>Quantifies technical centrality and examiner-cited prior art.</td>
+              </tr>
+              <tr>
+                <td><code>pdfUrl</code></td>
+                <td>Direct <code>patentimages.storage.googleapis.com</code> PDF</td>
+                <td>Links drawings and full specifications for human counsel review.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="code-panel">
+          <div class="code-panel-bar">
+            <span>Verified normalized Google Patents JSON record</span>
+            <button type="button" class="copy-btn" data-copy-target="pat-out-json">Copy</button>
+          </div>
+          <pre class="code-pre"><code id="pat-out-json">{
+  "patentNumber": "US11234567B2",
+  "title": "Vacuum cleaner tool having a rotatable duct for moving between a use position and storage position on a vacuum cleaner",
+  "status": "Active",
+  "countryCode": "US",
+  "kindCode": "B2",
+  "assignees": ["SharkNinja Operating LLC"],
+  "inventors": ["Jason B. Thorne", "Alexander Calvino"],
+  "priorityDate": "2017-09-01",
+  "filingDate": "2018-08-30",
+  "publicationDate": "2022-02-01",
+  "grantDate": "2022-02-01",
+  "expirationDate": "2039-06-23",
+  "claimsCount": 19,
+  "independentClaims": [
+    "1. A vacuum cleaner tool comprising: a brush head comprising a housing..."
+  ],
+  "cpcCodes": ["A47L5/12", "A47L9/0027", "A47L5/30"],
+  "citedPatentsCount": 14,
+  "citedByCount": 6,
+  "pdfUrl": "https://patentimages.storage.googleapis.com/a2/f6/42/4893a7bda3ccad/US11234567.pdf",
+  "googlePatentsUrl": "https://patents.google.com/patent/US11234567B2/en",
+  "familyId": "65514619"
+}</code></pre>
+        </div>
+
+        <h2>Step 4: Pair with Academic Papers MCP for non-patent literature (NPL)</h2>
+        <p>True patentability searches must check <strong>non-patent literature</strong> (arXiv preprints, PubMed papers, and IEEE/Nature articles) alongside patents. Because RilaFish's hosted MCP URL accepts comma-separated actors, you can expose both tools to Claude in one line:</p>
+        <div class="code-panel">
+          <div class="code-panel-bar">
+            <span>Combined Patent + Academic NPL MCP endpoint</span>
+            <button type="button" class="copy-btn" data-copy-target="pat-npl-url">Copy</button>
+          </div>
+          <pre class="code-pre"><code id="pat-npl-url">https://mcp.apify.com/?actors=rilafish/google-patents-prior-art-mcp,rilafish/academic-research-papers-mcp</code></pre>
+        </div>
+
+        <h2>Ready-to-run Apify presets &amp; n8n template</h2>
+        <ul>
+          <li><a href="https://apify.com/rilafish/google-patents-prior-art-mcp/examples/us-patent-prior-art-claims-search" rel="noopener">US Granted Patents Prior Art &amp; Full Claims Search (Public Task)</a></li>
+          <li><a href="https://apify.com/rilafish/google-patents-prior-art-mcp/examples/ai-semiconductor-battery-patents-landscape" rel="noopener">AI &amp; Transformer Architecture Patents Landscape (Public Task)</a></li>
+          <li><a href="https://apify.com/rilafish/google-patents-prior-art-mcp/examples/competitor-patent-portfolio-citations-tracker" rel="noopener">Competitor Patent Portfolio &amp; Forward Citations Tracker (Public Task)</a></li>
+          <li><a href="https://github.com/RilaFish/n8n-mcp-data-workflows" rel="noopener">Weekly Competitor Patent Watchlist n8n JSON (<code>06-google-patents-competitor-ip-watch.json</code>)</a></li>
+        </ul>
+
+        <div class="article-cta-box">
+          <h2>Run your first AI prior-art sweep today</h2>
+          <p class="muted">1,000 enriched global patents per month covered by Apify's $5 free credit—with separated independent claims, examiner citations, and direct PDF links.</p>
+          <div class="product-cta-row">
+            <a class="btn-primary" href="https://apify.com/rilafish/google-patents-prior-art-mcp" rel="noopener">Run Google Patents MCP on Apify</a>
+            <div class="meta-links">
+              <a href="https://github.com/RilaFish/google-patents-prior-art-mcp" rel="noopener">GitHub MIT Wrapper</a>
+              <a href="/google-patents-prior-art-mcp/">Full Documentation</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>RilaFish</strong>
+        <p><a href="/blog/">All Technical Guides</a> &middot; <a href="/">Config Builder</a></p>
+      </div>
+      <div class="footer-links">
+        <a href="/sec-form-d-funding-leads-mcp/">SEC Form D MCP</a>
+        <a href="/google-patents-prior-art-mcp/">Google Patents MCP</a>
+        <a href="/shopify-app-store-leads-mcp/">Shopify App Store MCP</a>
+        <a href="/us-federal-contracts-grants-mcp/">US Federal Contracts MCP</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>

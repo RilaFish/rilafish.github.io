@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Building a Zero-Maintenance Daily SAM.gov &amp; Grants.gov Federal RFP Radar for AI Agents | RilaFish</title>
+  <meta name="description" content="Automate daily SAM.gov federal contract solicitations and Grants.gov research funding alerts with contracting officer .gov/.mil emails, NAICS codes, SBA set-asides, and Claude/Cursor/n8n MCP integration at $0.0025 per opportunity.">
+  <link rel="canonical" href="https://rilafish.github.io/blog/sam-gov-federal-contracts-ai-radar/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Building a Zero-Maintenance Daily SAM.gov &amp; Grants.gov Federal RFP Radar for AI Agents">
+  <meta property="og:description" content="Stream active SAM.gov contracts and Grants.gov opportunities with contracting officer emails, NAICS codes, and SBA set-asides into Claude, Cursor, or n8n for $2.50 per 1,000 records.">
+  <meta property="og:url" content="https://rilafish.github.io/blog/sam-gov-federal-contracts-ai-radar/">
+  <meta property="og:image" content="https://rilafish.github.io/assets/og/us-federal-contracts-grants-mcp-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://rilafish.github.io/assets/og/us-federal-contracts-grants-mcp-og.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Building a Zero-Maintenance Daily SAM.gov & Grants.gov Federal RFP Radar for AI Agents",
+    "description": "Unify SAM.gov solicitations and Grants.gov funding opportunities behind one normalized MCP schema with NAICS codes, SBA set-asides, and contracting officer emails.",
+    "image": "https://rilafish.github.io/assets/og/us-federal-contracts-grants-mcp-og.png",
+    "datePublished": "2026-12-14",
+    "dateModified": "2026-12-14",
+    "author": {
+      "@type": "Organization",
+      "name": "RilaFish",
+      "url": "https://rilafish.github.io/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "RilaFish",
+      "url": "https://rilafish.github.io/"
+    },
+    "mainEntityOfPage": "https://rilafish.github.io/blog/sam-gov-federal-contracts-ai-radar/"
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0D1726"/>
+          <path d="M14 32C20 20 33 15 47 20C43 24 41 28 41 32C41 36 43 40 47 44C33 49 20 44 14 32Z" fill="#0B57D0"/>
+          <path d="M44 32L53 23V41L44 32Z" fill="#38BDF8"/>
+          <circle cx="26" cy="29" r="3" fill="#F8FAFC"/>
+        </svg>
+        <span>RilaFish</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="/#mcp-workbench">Config builder</a></li>
+          <li><a href="/#servers">Servers</a></li>
+          <li><a href="/blog/" aria-current="page">Guides</a></li>
+          <li><a href="/us-federal-contracts-grants-mcp/">GovCon Docs</a></li>
+          <li><a href="https://github.com/RilaFish/us-federal-contracts-grants-mcp" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="product-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span>/</span>
+          <a href="/blog/">Guides</a>
+          <span>/</span>
+          <span>SAM.gov &amp; Grants.gov AI Radar</span>
+        </nav>
+        <div class="blog-meta">
+          <span class="blog-tag">GovCon &amp; Federal Grants</span>
+          <time datetime="2026-12-14">December 14, 2026</time>
+          <span>8 min read</span>
+        </div>
+        <h1 class="product-title" style="max-width: 28ch;">Building a Zero-Maintenance Daily SAM.gov &amp; Grants.gov Federal RFP Radar for AI Agents</h1>
+        <p class="product-summary">GovCon capture teams routinely spend $5,000+ per year on legacy bid-intelligence portals or fight brittle SAM.gov API keys that expire every 90 days. Here is how to unify live SAM.gov contracts and Grants.gov research grants inside Claude, Cursor, and n8n for $0.0025 per opportunity.</p>
+        <div class="product-cta-row">
+          <a class="btn-primary" href="https://apify.com/rilafish/us-federal-contracts-grants-mcp" rel="noopener">Open Actor on Apify Store</a>
+          <div class="meta-links">
+            <a href="https://github.com/RilaFish/us-federal-contracts-grants-mcp" rel="noopener">GitHub MCP repo</a>
+            <a href="/us-federal-contracts-grants-mcp/">Full schema &amp; presets</a>
+          </div>
+        </div>
+        <figure class="product-preview-figure">
+          <img src="/assets/previews/us-federal-contracts-grants-mcp-preview.png" alt="US Federal Contracts and Grants MCP structured output preview" width="1280" height="720" loading="eager">
+        </figure>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container article-prose">
+        <h2>Why unify SAM.gov and Grants.gov behind one MCP server?</h2>
+        <p>Defense tech startups, university labs, and small business contractors (8(a), SDVOSB, WOSB, HUBZone) often pursue both federal procurement contracts on <strong>SAM.gov</strong> and non-dilutive R&amp;D funding (SBIR, NIH, NSF, DOE) on <strong>Grants.gov</strong>. Maintaining two separate scrapers means juggling different authentication schemes, inconsistent date formats, and missing contracting officer email fields.</p>
+        <p>The <a href="/us-federal-contracts-grants-mcp/">RilaFish US Federal Contracts &amp; Grants MCP</a> normalizes both federal portals into one unified JSON schema—requiring <strong>zero SAM.gov or Grants.gov API keys</strong>. Every record exposes <code>daysUntilDeadline</code>, <code>naicsCodes[]</code>, <code>setAside</code>, verified <code>contacts[]</code> with <code>.gov</code>/<code>.mil</code> emails, and public attachment metadata.</p>
+
+        <div class="callout">
+          <strong>2,000 opportunities/month for $0:</strong> Event <code>opportunity-delivered</code> is priced at <strong>$0.0025 USD</strong> ($2.50 per 1,000 opportunities). Apify's free $5.00 monthly credit covers <strong>2,000 federal solicitations and grants per month</strong>, with $0.00 charged on empty searches or skipped duplicates.
+        </div>
+
+        <h2>Step 1: Connect SAM.gov + Grants.gov MCP to Claude Desktop, Cursor, or n8n</h2>
+
+        <h3>Claude Desktop (<code>claude_desktop_config.json</code>)</h3>
+        <div class="code-panel">
+          <div class="code-panel-bar">
+            <span>Claude Desktop hosted MCP via mcp-remote</span>
+            <button type="button" class="copy-btn" data-copy-target="claude-gov-cfg">Copy</button>
+          </div>
+          <pre class="code-pre"><code id="claude-gov-cfg">{
+  "mcpServers": {
+    "rilafish-govcon": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://mcp.apify.com/?actors=rilafish/us-federal-contracts-grants-mcp",
+        "--header",
+        "Authorization: Bearer YOUR_APIFY_TOKEN"
+      ]
+    }
+  }
+}</code></pre>
+        </div>
+
+        <h3>Cursor (<code>.cursor/mcp.json</code>)</h3>
+        <div class="code-panel">
+          <div class="code-panel-bar">
+            <span>Cursor native Streamable HTTP MCP</span>
+            <button type="button" class="copy-btn" data-copy-target="cursor-gov-cfg">Copy</button>
+          </div>
+          <pre class="code-pre"><code id="cursor-gov-cfg">{
+  "mcpServers": {
+    "rilafish-govcon": {
+      "url": "https://mcp.apify.com/?actors=rilafish/us-federal-contracts-grants-mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_TOKEN"
+      }
+    }
+  }
+}</code></pre>
+        </div>
+
+        <h3>n8n MCP Client Tool node</h3>
+        <div class="code-panel">
+          <div class="code-panel-bar">
+            <span>n8n Streamable HTTP MCP Client Tool</span>
+            <button type="button" class="copy-btn" data-copy-target="n8n-gov-cfg">Copy</button>
+          </div>
+          <pre class="code-pre"><code id="n8n-gov-cfg">{
+  "node": "MCP Client Tool",
+  "transport": "httpStreamable",
+  "endpointUrl": "https://mcp.apify.com/?actors=rilafish/us-federal-contracts-grants-mcp",
+  "authentication": "headerAuth",
+  "headers": {
+    "Authorization": "Bearer YOUR_APIFY_TOKEN"
+  }
+}</code></pre>
+        </div>
+
+        <h2>Step 2: Configure a daily NAICS + SBA set-aside radar payload</h2>
+        <p>Use the payload below in a daily scheduled n8n HTTP Request (or prompt Claude with these exact filters) to capture fresh IT, cloud, and AI solicitations posted within the last 2 days:</p>
+
+        <div class="code-panel">
+          <div class="code-panel-bar">
+            <span>Daily GovCon Radar input JSON (SAM.gov + Grants.gov)</span>
+            <button type="button" class="copy-btn" data-copy-target="gov-input-json">Copy</button>
+          </div>
+          <pre class="code-pre"><code id="gov-input-json">{
+  "sources": ["sam.gov", "grants.gov"],
+  "keywords": "AI software cloud cybersecurity",
+  "naicsCodes": ["541511", "541512", "541519"],
+  "setAside": ["SBA", "8(a)", "SDVOSB"],
+  "grantsStatuses": ["posted", "forecasted"],
+  "activeOnly": true,
+  "postedWithinDays": 2,
+  "maxItems": 40
+}</code></pre>
+        </div>
+
+        <h2>Step 3: Inspect the verified structured output</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Field</th>
+                <th>Verified sample value</th>
+                <th>Capture team action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>solicitationNumber</code></td>
+                <td><code>N0010427RNA95</code></td>
+                <td>Unique federal bid identifier for Bid/No-Bid tracking.</td>
+              </tr>
+              <tr>
+                <td><code>agency</code> / <code>subAgency</code></td>
+                <td><code>DEPT OF DEFENSE</code> &mdash; <code>NAVSUP</code></td>
+                <td>Routes alerts to the right account executive automatically.</td>
+              </tr>
+              <tr>
+                <td><code>daysUntilDeadline</code></td>
+                <td class="num">45 days</td>
+                <td>Prioritizes urgent proposals with enough runway to bid.</td>
+              </tr>
+              <tr>
+                <td><code>naicsCodes</code> / <code>setAside</code></td>
+                <td><code>541511, 541512</code> &mdash; <code>SBA Total Small Business</code></td>
+                <td>Matches company eligibility without manual portal filtering.</td>
+              </tr>
+              <tr>
+                <td><code>extractedEmails[]</code></td>
+                <td><code>jane.doe.civ@us.navy.mil</code></td>
+                <td>Direct contracting officer contact for RFI/sources-sought questions.</td>
+              </tr>
+              <tr>
+                <td><code>attachments[]</code></td>
+                <td><code>Statement_of_Work.pdf</code> (public)</td>
+                <td>Feeds SOW documents into downstream AI compliance matrixes.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="code-panel">
+          <div class="code-panel-bar">
+            <span>Verified normalized SAM.gov opportunity JSON</span>
+            <button type="button" class="copy-btn" data-copy-target="gov-out-json">Copy</button>
+          </div>
+          <pre class="code-pre"><code id="gov-out-json">{
+  "source": "sam.gov",
+  "opportunityId": "37683658e45a48909b4bad6c496e28e7",
+  "solicitationNumber": "N0010427RNA95",
+  "title": "AI-Assisted Cloud Platform Modernization Services",
+  "noticeType": "Solicitation",
+  "status": "active",
+  "agency": "DEPT OF DEFENSE",
+  "subAgency": "DEPT OF THE NAVY / NAVSUP",
+  "postedDate": "2026-12-12T12:23:20.000Z",
+  "responseDeadline": "2027-01-26T04:00:00.000Z",
+  "daysUntilDeadline": 45,
+  "naicsCodes": ["541511", "541512"],
+  "pscCode": "D302",
+  "setAside": "SBA Total Small Business Set-Aside (FAR 19.5)",
+  "placeOfPerformance": {
+    "city": "Arlington",
+    "state": "VA",
+    "zip": "22201",
+    "country": "USA"
+  },
+  "contacts": [
+    {
+      "fullName": "Jane Doe",
+      "email": "jane.doe.civ@us.navy.mil",
+      "phone": "703-555-0199",
+      "title": "Contracting Officer",
+      "type": "primary"
+    }
+  ],
+  "extractedEmails": ["jane.doe.civ@us.navy.mil"],
+  "attachments": [
+    {
+      "name": "Statement_of_Work.pdf",
+      "type": "file",
+      "accessLevel": "public"
+    }
+  ]
+}</code></pre>
+        </div>
+
+        <h2>Step 4: Import the daily n8n GovCon Radar &amp; launch Apify presets</h2>
+        <p>Import <code>01-sam-grants-daily-rfp-radar.json</code> from our <a href="https://github.com/RilaFish/n8n-mcp-data-workflows" rel="noopener">RilaFish n8n MCP Data Workflows repository</a> to run a weekday 07:00 EST federal sweep and post qualifying solicitations straight into Slack or Teams. Or test live queries right now using these Apify Console presets:</p>
+        <ul>
+          <li><a href="https://console.apify.com/actors/tasks/rilafish~us-defense-military-ai-rfps-sam-gov" rel="noopener">US Defense &amp; Military AI Contract RFPs on SAM.gov</a></li>
+          <li><a href="https://console.apify.com/actors/tasks/rilafish~small-business-set-aside-it-contracts-usa" rel="noopener">US Small Business Set-Aside Federal IT Contracts</a></li>
+          <li><a href="https://console.apify.com/actors/tasks/rilafish~nih-nsf-federal-research-grants-finder" rel="noopener">Live NIH, NSF &amp; Federal Research Grants on Grants.gov</a></li>
+        </ul>
+
+        <div class="article-cta-box">
+          <h2>Launch your daily federal RFP radar in minutes</h2>
+          <p class="muted">Zero federal API key rotation, unified SAM.gov + Grants.gov schema, and 2,000 free opportunities per month on Apify's free tier.</p>
+          <div class="product-cta-row">
+            <a class="btn-primary" href="https://apify.com/rilafish/us-federal-contracts-grants-mcp" rel="noopener">Run US Federal Contracts MCP</a>
+            <div class="meta-links">
+              <a href="https://github.com/RilaFish/us-federal-contracts-grants-mcp" rel="noopener">GitHub MIT Wrapper</a>
+              <a href="/#mcp-workbench">Multi-Server Config Builder</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>RilaFish</strong>
+        <p><a href="/blog/">All Technical Guides</a> &middot; <a href="/">Config Builder</a></p>
+      </div>
+      <div class="footer-links">
+        <a href="/sec-form-d-funding-leads-mcp/">SEC Form D MCP</a>
+        <a href="/google-patents-prior-art-mcp/">Google Patents MCP</a>
+        <a href="/shopify-app-store-leads-mcp/">Shopify App Store MCP</a>
+        <a href="/us-federal-contracts-grants-mcp/">US Federal Contracts MCP</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>

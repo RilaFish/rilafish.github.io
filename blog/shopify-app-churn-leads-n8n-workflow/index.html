@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Finding Churning Shopify Merchants &amp; App Developer Emails Automatically with n8n + MCP | RilaFish</title>
+  <meta name="description" content="Automate Shopify App Store competitor churn monitoring and verified app developer email extraction with n8n, Claude Desktop, and Cursor. Pure HTTP at $0.0035 per record ($3.50 per 1,000 records).">
+  <link rel="canonical" href="https://rilafish.github.io/blog/shopify-app-churn-leads-n8n-workflow/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Finding Churning Shopify Merchants &amp; App Developer Emails Automatically with n8n + MCP">
+  <meta property="og:description" content="Detect 1 to 3 star competitor churn reviews tagged for pricing hikes, bugs, and switching intent alongside verified Shopify app developer emails in n8n and MCP.">
+  <meta property="og:url" content="https://rilafish.github.io/blog/shopify-app-churn-leads-n8n-workflow/">
+  <meta property="og:image" content="https://rilafish.github.io/assets/og/shopify-app-store-leads-mcp-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://rilafish.github.io/assets/og/shopify-app-store-leads-mcp-og.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Finding Churning Shopify Merchants & App Developer Emails Automatically with n8n + MCP",
+    "description": "Build a scheduled n8n workflow and MCP setup that monitors 1 to 3 star Shopify competitor churn reviews and harvests verified Shopify app developer emails.",
+    "image": "https://rilafish.github.io/assets/og/shopify-app-store-leads-mcp-og.png",
+    "datePublished": "2026-12-14",
+    "dateModified": "2026-12-14",
+    "author": {
+      "@type": "Organization",
+      "name": "RilaFish",
+      "url": "https://rilafish.github.io/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "RilaFish",
+      "url": "https://rilafish.github.io/"
+    },
+    "mainEntityOfPage": "https://rilafish.github.io/blog/shopify-app-churn-leads-n8n-workflow/"
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0D1726"/>
+          <path d="M14 32C20 20 33 15 47 20C43 24 41 28 41 32C41 36 43 40 47 44C33 49 20 44 14 32Z" fill="#0B57D0"/>
+          <path d="M44 32L53 23V41L44 32Z" fill="#38BDF8"/>
+          <circle cx="26" cy="29" r="3" fill="#F8FAFC"/>
+        </svg>
+        <span>RilaFish</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="/#mcp-workbench">Config builder</a></li>
+          <li><a href="/#servers">Servers</a></li>
+          <li><a href="/blog/" aria-current="page">Guides</a></li>
+          <li><a href="/shopify-app-store-leads-mcp/">Shopify Docs</a></li>
+          <li><a href="https://github.com/RilaFish/shopify-app-store-leads-mcp" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="product-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span>/</span>
+          <a href="/blog/">Guides</a>
+          <span>/</span>
+          <span>Shopify Churn &amp; n8n Workflow</span>
+        </nav>
+        <div class="blog-meta">
+          <span class="blog-tag">SaaS Growth &amp; n8n</span>
+          <time datetime="2026-12-14">December 14, 2026</time>
+          <span>8 min read</span>
+        </div>
+        <h1 class="product-title" style="max-width: 28ch;">Finding Churning Shopify Merchants &amp; App Developer Emails Automatically with n8n + MCP</h1>
+        <p class="product-summary">The highest-converting buyers in the Shopify ecosystem are merchants publicly leaving 1 to 2 star reviews on your competitor's app over a pricing hike or broken sync. Here is how to automate both competitor churn capture and Shopify SaaS partner prospecting using n8n and MCP.</p>
+        <div class="product-cta-row">
+          <a class="btn-primary" href="https://apify.com/rilafish/shopify-app-store-leads-mcp" rel="noopener">Open Actor on Apify Store</a>
+          <div class="meta-links">
+            <a href="https://github.com/RilaFish/shopify-app-store-leads-mcp" rel="noopener">GitHub MCP repo</a>
+            <a href="/shopify-app-store-leads-mcp/">Full schema &amp; presets</a>
+          </div>
+        </div>
+        <figure class="product-preview-figure">
+          <img src="/assets/previews/shopify-app-store-leads-mcp-preview.png" alt="Shopify App Store Leads, Pricing and Churn Reviews MCP structured output preview" width="1280" height="720" loading="eager">
+        </figure>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container article-prose">
+        <h2>Two high-intent workflows powered by one dual-mode MCP server</h2>
+        <p>Most Shopify App Store scrapers burn memory launching headless Chrome just to parse basic star ratings. The <a href="/shopify-app-store-leads-mcp/">RilaFish Shopify App Store Leads, Pricing &amp; Churn Reviews MCP</a> runs pure HTTP on Node 22 at 512 MB RAM—extracting server-rendered listings and Hotwire Turbo frames in seconds across two dedicated modes:</p>
+        <ul>
+          <li><strong><code>mode: "reviews"</code> (Competitor Churn Radar):</strong> Pulls recent 1 to 3 star reviews for specific competitor app handles, capturing merchant store name, country, tenure using the app, developer reply status, and automatic churn tags: <code>pricing_hike</code>, <code>support_delay</code>, <code>bug_broken</code>, <code>billing_dispute</code>, and <code>switching_away</code>.</li>
+          <li><strong><code>mode: "apps"</code> (Partner &amp; SaaS Prospecting):</strong> Discovers Shopify app developers by category or keyword with verified <code>supportEmail</code> addresses, developer websites, <code>builtForShopify</code> certification, and normalized monthly USD pricing tiers.</li>
+        </ul>
+
+        <div class="callout">
+          <strong>Pay-per-event unit economics:</strong> At <strong>$0.0035 per delivered record</strong> ($3.50 per 1,000 app profiles or churn reviews), Apify's $5.00 monthly free tier gives you <strong>1,428 enriched Shopify records every month</strong>. Filtered listings without a support email (when <code>requireSupportEmail: true</code>) cost <strong>$0.00</strong>.
+        </div>
+
+        <h2>Step 1: Build the scheduled n8n Competitor Churn Pipeline</h2>
+        <p>In n8n, you can automate daily competitor review tracking in four nodes without writing custom scraping scripts:</p>
+        <ol>
+          <li><strong>Schedule Trigger:</strong> Runs every morning at 09:00 UTC.</li>
+          <li><strong>HTTP Request (Apify Synchronous Run):</strong> POSTs to <code>https://api.apify.com/v2/acts/rilafish~shopify-app-store-leads-mcp/run-sync-get-dataset-items</code> using Header Auth <code>Authorization: Bearer {{$env.APIFY_TOKEN}}</code>.</li>
+          <li><strong>IF Node (High-Intent Churn Gate):</strong> Filters records where <code>rating &lt;= 2</code> or <code>churnSignals</code> contains <code>pricing_hike</code> / <code>switching_away</code>.</li>
+          <li><strong>Slack / HubSpot Webhook:</strong> Alerts your sales team with the merchant store name, country, review text, and competitor handle within hours of posting.</li>
+        </ol>
+
+        <div class="code-panel">
+          <div class="code-panel-bar">
+            <span>n8n HTTP Request JSON body — Competitor 1–2 star churn radar</span>
+            <button type="button" class="copy-btn" data-copy-target="shopify-reviews-input">Copy</button>
+          </div>
+          <pre class="code-pre"><code id="shopify-reviews-input">{
+  "mode": "reviews",
+  "appHandlesOrUrls": [
+    "klaviyo-email-marketing",
+    "privy",
+    "omnisend"
+  ],
+  "reviewRatings": [1, 2],
+  "reviewSortBy": "newest",
+  "maxItems": 30
+}</code></pre>
+        </div>
+
+        <p>You can import the complete, pre-wired n8n workflow file <code>04-shopify-competitor-churn-alerts.json</code> directly from <a href="https://github.com/RilaFish/n8n-mcp-data-workflows" rel="noopener">github.com/RilaFish/n8n-mcp-data-workflows</a>.</p>
+
+        <h2>Step 2: Harvest verified Shopify app developer emails &amp; USD pricing</h2>
+        <p>If you sell developer infrastructure, agencies, M&amp;A advisory, or partnership integrations to Shopify app studios, switch to <code>mode: "apps"</code> with <code>requireSupportEmail: true</code> and <code>includeNegativeReviewSamples: true</code>:</p>
+
+        <div class="code-panel">
+          <div class="code-panel-bar">
+            <span>Apps mode input — Built for Shopify apps with verified emails</span>
+            <button type="button" class="copy-btn" data-copy-target="shopify-apps-input">Copy</button>
+          </div>
+          <pre class="code-pre"><code id="shopify-apps-input">{
+  "mode": "apps",
+  "searchQueries": ["email marketing", "loyalty rewards", "upsell"],
+  "builtForShopifyOnly": true,
+  "requireSupportEmail": true,
+  "includeNegativeReviewSamples": true,
+  "maxItems": 50
+}</code></pre>
+        </div>
+
+        <h2>Step 3: Inspect the verified structured output</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Field</th>
+                <th>Verified sample value</th>
+                <th>Workflow value</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>appHandle</code> / <code>rating</code></td>
+                <td><code>acme-timer-pro</code> (4.9 / 412 reviews)</td>
+                <td>Unique handle and traction benchmark across categories.</td>
+              </tr>
+              <tr>
+                <td><code>builtForShopify</code></td>
+                <td><code>true</code></td>
+                <td>Identifies high-revenue, Shopify-vetted SaaS teams.</td>
+              </tr>
+              <tr>
+                <td><code>pricingPlans[]</code></td>
+                <td><code>Free ($0)</code>, <code>Growth ($9.99/mo)</code></td>
+                <td>Normalized USD numbers for instant SaaS pricing matrixes.</td>
+              </tr>
+              <tr>
+                <td><code>supportEmail</code></td>
+                <td><code>support@acmecommerce.example</code></td>
+                <td>Verified contact extracted directly from the SSR listing.</td>
+              </tr>
+              <tr>
+                <td><code>worksWith[]</code></td>
+                <td><code>["Shopify Admin", "Klaviyo", "PageFly"]</code></td>
+                <td>Reveals partner ecosystem overlap for co-marketing outreach.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="code-panel">
+          <div class="code-panel-bar">
+            <span>Verified normalized Shopify app profile JSON</span>
+            <button type="button" class="copy-btn" data-copy-target="shopify-out-json">Copy</button>
+          </div>
+          <pre class="code-pre"><code id="shopify-out-json">{
+  "recordType": "app",
+  "appHandle": "acme-timer-pro",
+  "appName": "Acme Timer Pro",
+  "rating": 4.9,
+  "reviewCount": 412,
+  "builtForShopify": true,
+  "hasFreePlan": true,
+  "freeTrialDays": 14,
+  "pricingSummary": "Free plan available. Paid plans from $9.99/month.",
+  "pricingPlans": [
+    { "name": "Free", "monthlyUsd": 0, "priceText": "Free" },
+    { "name": "Growth", "monthlyUsd": 9.99, "priceText": "$9.99/month" }
+  ],
+  "developerName": "Acme Commerce Labs",
+  "supportEmail": "support@acmecommerce.example",
+  "developerWebsite": "https://acmecommerce.example",
+  "categories": ["Countdown timer", "Banners"],
+  "worksWith": ["Shopify Admin", "Klaviyo", "PageFly"],
+  "appUrl": "https://apps.shopify.com/acme-timer-pro"
+}</code></pre>
+        </div>
+
+        <h2>Step 4: Connect to Claude Desktop, Cursor, or n8n AI Agent via MCP</h2>
+        <p>For ad-hoc competitive analysis ("Compare pricing tiers and top complaints across the top 15 Shopify subscription apps"), wire the hosted Streamable HTTP MCP endpoint straight into Claude Desktop, Cursor, or n8n's MCP Client Tool:</p>
+
+        <div class="two-col">
+          <div class="code-panel">
+            <div class="code-panel-bar">
+              <span>Claude Desktop (<code>claude_desktop_config.json</code>)</span>
+              <button type="button" class="copy-btn" data-copy-target="claude-shop-cfg">Copy</button>
+            </div>
+            <pre class="code-pre"><code id="claude-shop-cfg">{
+  "mcpServers": {
+    "rilafish-shopify-apps": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://mcp.apify.com/?actors=rilafish/shopify-app-store-leads-mcp",
+        "--header",
+        "Authorization: Bearer YOUR_APIFY_TOKEN"
+      ]
+    }
+  }
+}</code></pre>
+          </div>
+
+          <div class="code-panel">
+            <div class="code-panel-bar">
+              <span>Cursor (<code>.cursor/mcp.json</code>)</span>
+              <button type="button" class="copy-btn" data-copy-target="cursor-shop-cfg">Copy</button>
+            </div>
+            <pre class="code-pre"><code id="cursor-shop-cfg">{
+  "mcpServers": {
+    "rilafish-shopify-apps": {
+      "url": "https://mcp.apify.com/?actors=rilafish/shopify-app-store-leads-mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_TOKEN"
+      }
+    }
+  }
+}</code></pre>
+          </div>
+        </div>
+
+        <h2>Ready-to-run Apify Console presets</h2>
+        <ul>
+          <li><a href="https://console.apify.com/actors/tasks/rilafish~shopify-competitor-app-negative-reviews-churn-leads" rel="noopener">Extract Competitor Shopify App 1-Star Churn Reviews &amp; Leads</a></li>
+          <li><a href="https://console.apify.com/actors/tasks/rilafish~shopify-app-developer-emails-pricing-leads" rel="noopener">Find Shopify App Developer Support Emails &amp; Pricing Plans</a></li>
+          <li><a href="https://console.apify.com/actors/tasks/rilafish~built-for-shopify-apps-market-research" rel="noopener">Track Built for Shopify Apps, Ratings &amp; Pricing Tiers</a></li>
+        </ul>
+
+        <div class="article-cta-box">
+          <h2>Turn competitor 1-star reviews into warm pipeline</h2>
+          <p class="muted">1,428 enriched Shopify app profiles or churn reviews every month inside Apify's free $5 tier—no headless browser latency and zero subscriptions.</p>
+          <div class="product-cta-row">
+            <a class="btn-primary" href="https://apify.com/rilafish/shopify-app-store-leads-mcp" rel="noopener">Run Shopify App Store MCP</a>
+            <div class="meta-links">
+              <a href="https://github.com/RilaFish/n8n-mcp-data-workflows" rel="noopener">Download n8n JSON Workflow</a>
+              <a href="https://github.com/RilaFish/shopify-app-store-leads-mcp" rel="noopener">GitHub MIT Wrapper</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>RilaFish</strong>
+        <p><a href="/blog/">All Technical Guides</a> &middot; <a href="/">Config Builder</a></p>
+      </div>
+      <div class="footer-links">
+        <a href="/sec-form-d-funding-leads-mcp/">SEC Form D MCP</a>
+        <a href="/google-patents-prior-art-mcp/">Google Patents MCP</a>
+        <a href="/shopify-app-store-leads-mcp/">Shopify App Store MCP</a>
+        <a href="/us-federal-contracts-grants-mcp/">US Federal Contracts MCP</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>
