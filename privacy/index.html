@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy | RilaFish B2B Data &amp; MCP Servers</title>
+  <meta name="description" content="Privacy Policy for RilaFish hosted B2B data Apify Actors, Model Context Protocol (MCP) servers, and remote MCP gateway. Zero prompt storage, zero credential logging, public business and government datasets only.">
+  <link rel="canonical" href="https://rilafish.github.io/privacy/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Privacy Policy | RilaFish">
+  <meta property="og:description" content="RilaFish processes only public business, government, and academic datasets, stores zero user prompts or query history, and forwards bearer Apify API tokens over TLS without logging or persisting credentials.">
+  <meta property="og:url" content="https://rilafish.github.io/privacy/">
+  <meta property="og:image" content="https://rilafish.github.io/assets/og/home-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://rilafish.github.io/assets/og/home-og.png">
+  <meta name="twitter:title" content="Privacy Policy | RilaFish">
+  <meta name="twitter:description" content="Zero prompt retention, zero token logging, public B2B and government data sources only.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy Policy | RilaFish",
+    "url": "https://rilafish.github.io/privacy/",
+    "description": "Privacy Policy for RilaFish B2B Data and Model Context Protocol (MCP) servers.",
+    "dateModified": "2026-12-15",
+    "publisher": {
+      "@type": "Organization",
+      "name": "RilaFish",
+      "url": "https://rilafish.github.io/",
+      "email": "rilafishdata@proton.me"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0D1726"/>
+          <path d="M14 32C20 20 33 15 47 20C43 24 41 28 41 32C41 36 43 40 47 44C33 49 20 44 14 32Z" fill="#0B57D0"/>
+          <path d="M44 32L53 23V41L44 32Z" fill="#38BDF8"/>
+          <circle cx="26" cy="29" r="3" fill="#F8FAFC"/>
+        </svg>
+        <span>RilaFish</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="/#mcp-workbench">Config builder</a></li>
+          <li><a href="/#servers">Servers</a></li>
+          <li><a href="/blog/">Guides</a></li>
+          <li><a href="/privacy/" aria-current="page">Privacy</a></li>
+          <li><a href="/terms/">Terms</a></li>
+          <li><a href="https://github.com/RilaFish" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="product-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span>/</span>
+          <span>Privacy Policy</span>
+        </nav>
+        <div class="blog-meta">
+          <span class="blog-tag">Legal &amp; Compliance</span>
+          <span>Effective Date: <time datetime="2026-12-15">December 15, 2026</time></span>
+        </div>
+        <h1 class="product-title" style="max-width: 24ch;">Privacy Policy</h1>
+        <p class="product-summary">RilaFish builds stateless, read-only Model Context Protocol (MCP) servers and Apify Actors over public business, government, and academic datasets. We store zero user prompts, zero query history, and never log or persist your API tokens.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container article-prose">
+        <div class="callout">
+          <strong>Core Privacy Guarantee:</strong> RilaFish only processes publicly available business, government, and academic datasets. We do <strong>not</strong> store user prompts, conversation transcripts, or MCP query history, and we forward bearer Apify API tokens directly over TLS to Apify without logging or persisting credentials.
+        </div>
+
+        <h2>1. Scope of This Policy</h2>
+        <p>This Privacy Policy explains how RilaFish (&ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;us&rdquo;) handles information across our static documentation portal, our seven hosted Apify Actors and Model Context Protocol (MCP) servers, and our stateless remote MCP gateway (collectively, the &ldquo;Services&rdquo;). This policy applies when you connect RilaFish MCP servers to AI assistants and agent platforms including Claude, ChatGPT, Grok, Meta Muse, Cursor, Windsurf, or n8n.</p>
+
+        <h2>2. Data Sources We Process</h2>
+        <p>Every RilaFish MCP server operates strictly in read-only mode against authoritative, publicly accessible business, government, and scholarly sources:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>RilaFish MCP Server</th>
+                <th>Public Upstream Sources</th>
+                <th>Data Category</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>rilafish/us-federal-contracts-grants-mcp</code></td>
+                <td>SAM.gov &amp; Grants.gov</td>
+                <td>US federal solicitations, grants, and public agency contracting contacts</td>
+              </tr>
+              <tr>
+                <td><code>rilafish/apple-podcasts-leads-mcp</code></td>
+                <td>Apple Podcasts directory &amp; public podcast RSS feeds</td>
+                <td>Published show metadata and creator-published RSS contact addresses</td>
+              </tr>
+              <tr>
+                <td><code>rilafish/uk-companies-house-leads-mcp</code></td>
+                <td>UK Companies House public register</td>
+                <td>Public UK corporate filings, SIC codes, and statutory company officers</td>
+              </tr>
+              <tr>
+                <td><code>rilafish/shopify-app-store-leads-mcp</code></td>
+                <td>Public Shopify App Store listings</td>
+                <td>Public app directory listings, pricing tiers, and merchant reviews</td>
+              </tr>
+              <tr>
+                <td><code>rilafish/academic-research-papers-mcp</code></td>
+                <td>OpenAlex, PubMed, arXiv, &amp; Crossref</td>
+                <td>Public scientific papers, abstracts, citations, and ORCID author metadata</td>
+              </tr>
+              <tr>
+                <td><code>rilafish/google-patents-prior-art-mcp</code></td>
+                <td>Google Patents (USPTO, EPO, WIPO/PCT, CNIPA, JPO, KIPO, DPMA, UKIPO)</td>
+                <td>Public patent publications, claims, CPC codes, and citation graphs</td>
+              </tr>
+              <tr>
+                <td><code>rilafish/sec-form-d-funding-leads-mcp</code></td>
+                <td>US SEC EDGAR Form D XML filings</td>
+                <td>Public Regulation D securities filings and statutory issuer disclosures</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>We do not scrape behind authentication walls, paywalls, or private accounts, and we do not collect sensitive consumer personal data.</p>
+
+        <h2>3. Zero Prompt Storage &amp; Zero Query History</h2>
+        <p>RilaFish operates no user database, no analytics warehouse, and no session-recording infrastructure:</p>
+        <ul>
+          <li><strong>No prompt or query retention:</strong> Tool call parameters sent by your AI client (such as search keywords, NAICS codes, CIK numbers, or date filters) are relayed in-memory solely to execute the requested Apify Actor run and return the JSON response. RilaFish does not store prompts, query histories, or returned datasets on RilaFish-controlled servers.</li>
+          <li><strong>No tracking cookies or ad pixels:</strong> Our documentation portal sets no advertising cookies, no third-party behavioral trackers, and no cross-site fingerprinting scripts.</li>
+          <li><strong>Read-only tool annotations:</strong> All seven MCP tools are declared read-only (<code>readOnlyHint: true</code>, <code>destructiveHint: false</code>) and never write to or modify your local files or external accounts.</li>
+        </ul>
+
+        <h2>4. Credential &amp; OAuth Token Handling</h2>
+        <p>To execute pay-per-event data queries, clients authenticate with an Apify API token (either passed directly via <code>Authorization: Bearer &lt;APIFY_TOKEN&gt;</code> or connected through our stateless OAuth 2.1 + PKCE authorization flow):</p>
+        <ul>
+          <li><strong>Direct TLS passthrough:</strong> Bearer Apify API tokens are forwarded directly over encrypted TLS connections to Apify (<code>https://api.apify.com</code> or <code>https://mcp.apify.com</code>) on your behalf.</li>
+          <li><strong>Zero credential logging or persistence:</strong> RilaFish never writes your Apify API token to logs, databases, KV stores, or disk.</li>
+          <li><strong>Stateless OAuth 2.1 + PKCE:</strong> When connecting via OAuth (for example from Claude Connectors, ChatGPT Apps, or Meta Muse), the temporary authorization code is encrypted in-flight using Web Crypto AES-256-GCM, verified with S256 PKCE, and expires automatically within five (5) minutes without any server-side token storage.</li>
+          <li><strong>Revocation at any time:</strong> Because RilaFish never stores your credentials, you can revoke access immediately from your <a href="https://console.apify.com/settings/integrations" rel="noopener">Apify Console Integrations</a> page.</li>
+        </ul>
+
+        <h2>5. Third-Party Infrastructure &amp; Sub-Processors</h2>
+        <p>When you use RilaFish Services, requests transit standard cloud infrastructure providers under their respective privacy policies:</p>
+        <ul>
+          <li><strong>Apify Technologies s.r.o. (Apify):</strong> Executes Actor runs under your own Apify account, stores run outputs according to your own Apify account retention settings, and handles all pay-per-event billing.</li>
+          <li><strong>Cloudflare, Inc.:</strong> Provides TLS termination and stateless edge routing for the remote MCP gateway without persisting request bodies or tokens.</li>
+          <li><strong>GitHub, Inc. (GitHub Pages):</strong> Serves this static HTML documentation website.</li>
+        </ul>
+
+        <h2>6. Public Record Inquiries &amp; Data Rights</h2>
+        <p>Because RilaFish does not maintain a proprietary database of personal profiles and queries authoritative public government, academic, and business registries live on demand, corrections to source records should be made directly at the originating public registry (such as SEC EDGAR, UK Companies House, SAM.gov, or the originating podcast RSS feed). If you have privacy questions, GDPR/CCPA inquiries, or wish to report an issue regarding a RilaFish MCP server, contact us directly and we will respond promptly.</p>
+
+        <h2>7. Policy Updates &amp; Contact Information</h2>
+        <p>We may update this Privacy Policy periodically to reflect improvements to our MCP servers or regulatory requirements. The effective date at the top of this page indicates the latest revision.</p>
+        <div class="article-cta-box">
+          <h2>Privacy &amp; Compliance Contact</h2>
+          <p class="muted">For privacy inquiries, security disclosures, or platform directory verification, reach the RilaFish maintainer directly:</p>
+          <p><strong>Email:</strong> <a href="mailto:rilafishdata@proton.me">rilafishdata@proton.me</a><br>
+          <strong>Publisher:</strong> RilaFish (<a href="https://github.com/RilaFish" rel="noopener">github.com/RilaFish</a>)<br>
+          <strong>Effective Date:</strong> December 15, 2026</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>RilaFish</strong>
+        <p>Pay-per-event B2B data Actors and Model Context Protocol servers for AI agents.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/blog/">Guides</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="https://apify.com/rilafish" rel="noopener">Apify Profile</a>
+        <a href="https://github.com/RilaFish" rel="noopener">GitHub</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>

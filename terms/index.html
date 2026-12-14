@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terms of Service | RilaFish B2B Data &amp; MCP Servers</title>
+  <meta name="description" content="Terms of Service for RilaFish hosted B2B data Apify Actors, Model Context Protocol (MCP) servers, and remote MCP gateway. Transparent pay-per-event pricing, public data sources, and acceptable use.">
+  <link rel="canonical" href="https://rilafish.github.io/terms/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Terms of Service | RilaFish">
+  <meta property="og:description" content="Terms governing use of RilaFish pay-per-event B2B data Apify Actors and Model Context Protocol (MCP) servers for AI agents.">
+  <meta property="og:url" content="https://rilafish.github.io/terms/">
+  <meta property="og:image" content="https://rilafish.github.io/assets/og/home-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://rilafish.github.io/assets/og/home-og.png">
+  <meta name="twitter:title" content="Terms of Service | RilaFish">
+  <meta name="twitter:description" content="Transparent pay-per-event terms for RilaFish hosted B2B data MCP servers.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms of Service | RilaFish",
+    "url": "https://rilafish.github.io/terms/",
+    "description": "Terms of Service for RilaFish B2B Data and Model Context Protocol (MCP) servers.",
+    "dateModified": "2026-12-15",
+    "publisher": {
+      "@type": "Organization",
+      "name": "RilaFish",
+      "url": "https://rilafish.github.io/",
+      "email": "rilafishdata@proton.me"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0D1726"/>
+          <path d="M14 32C20 20 33 15 47 20C43 24 41 28 41 32C41 36 43 40 47 44C33 49 20 44 14 32Z" fill="#0B57D0"/>
+          <path d="M44 32L53 23V41L44 32Z" fill="#38BDF8"/>
+          <circle cx="26" cy="29" r="3" fill="#F8FAFC"/>
+        </svg>
+        <span>RilaFish</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="/#mcp-workbench">Config builder</a></li>
+          <li><a href="/#servers">Servers</a></li>
+          <li><a href="/blog/">Guides</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+          <li><a href="/terms/" aria-current="page">Terms</a></li>
+          <li><a href="https://github.com/RilaFish" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="product-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span>/</span>
+          <span>Terms of Service</span>
+        </nav>
+        <div class="blog-meta">
+          <span class="blog-tag">Legal &amp; Compliance</span>
+          <span>Effective Date: <time datetime="2026-12-15">December 15, 2026</time></span>
+        </div>
+        <h1 class="product-title" style="max-width: 24ch;">Terms of Service</h1>
+        <p class="product-summary">These Terms of Service govern your use of RilaFish&rsquo;s seven hosted B2B data Apify Actors, Model Context Protocol (MCP) servers, stateless remote MCP gateway, and documentation portal.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container article-prose">
+        <div class="callout">
+          <strong>Summary:</strong> RilaFish provides read-only MCP connectors over public government, business, and academic datasets with transparent pay-per-event billing handled exclusively through your Apify account. We store zero user prompts and forward Apify API tokens directly over TLS without logging credentials.
+        </div>
+
+        <h2>1. Acceptance of Terms</h2>
+        <p>By accessing this documentation portal, invoking any RilaFish Apify Actor, or connecting to a RilaFish Model Context Protocol (MCP) endpoint through an AI client (including Claude, ChatGPT, Grok, Meta Muse, Cursor, Windsurf, or n8n), you agree to be bound by these Terms of Service and our <a href="/privacy/">Privacy Policy</a>. If you use the Services on behalf of an organization, you represent that you have authority to bind that organization to these Terms.</p>
+
+        <h2>2. Description of the Services</h2>
+        <p>RilaFish publishes and maintains seven read-only B2B data extraction Actors on the Apify platform and exposes them via the Model Context Protocol:</p>
+        <ul>
+          <li><code>rilafish/us-federal-contracts-grants-mcp</code> &mdash; SAM.gov &amp; Grants.gov opportunities ($0.0025/opportunity)</li>
+          <li><code>rilafish/apple-podcasts-leads-mcp</code> &mdash; Apple Podcasts &amp; public RSS host leads ($0.004/podcast-lead)</li>
+          <li><code>rilafish/uk-companies-house-leads-mcp</code> &mdash; UK Companies House corporate &amp; officer filings ($0.003/company)</li>
+          <li><code>rilafish/shopify-app-store-leads-mcp</code> &mdash; Shopify App Store listings &amp; reviews ($0.0035/record)</li>
+          <li><code>rilafish/academic-research-papers-mcp</code> &mdash; OpenAlex, PubMed, arXiv, &amp; Crossref papers ($0.002/paper)</li>
+          <li><code>rilafish/google-patents-prior-art-mcp</code> &mdash; Google Patents global patent filings &amp; claims ($0.005/patent)</li>
+          <li><code>rilafish/sec-form-d-funding-leads-mcp</code> &mdash; SEC EDGAR Form D private placement filings ($0.004/filing)</li>
+        </ul>
+        <p>All Services query publicly accessible sources only and require you to authenticate with your own Apify API token.</p>
+
+        <h2>3. Credentials, Billing &amp; Pay-Per-Event Pricing</h2>
+        <ul>
+          <li><strong>Bring Your Own Apify Account:</strong> All execution and pay-per-event billing occurs strictly inside your Apify account under Apify&rsquo;s Terms of Service. RilaFish charges zero recurring subscription fees.</li>
+          <li><strong>Free Tier &amp; Zero-Result Protection:</strong> Apify provides $5.00 in free monthly credits to free accounts (subject to Apify&rsquo;s terms). Filtered-out records, skipped incremental duplicates, and empty searches incur $0.00 in RilaFish event fees.</li>
+          <li><strong>Credential Security:</strong> You are responsible for safeguarding your Apify API token. RilaFish forwards bearer tokens directly to Apify over TLS without logging or storing them, and you may revoke your token at any time in your Apify Console.</li>
+        </ul>
+
+        <h2>4. Acceptable Use &amp; Legal Compliance</h2>
+        <p>You agree to use RilaFish Services and all returned public datasets lawfully and responsibly. Specifically, you agree that you will:</p>
+        <ul>
+          <li>Comply with all applicable data-protection, privacy, anti-spam, and commercial communications laws (including CAN-SPAM, GDPR, UK GDPR, PECR, and CCPA) when using publicly published business contact details.</li>
+          <li>Respect the terms, attribution rules, and rate limits of upstream public registries (including SAM.gov, Grants.gov, SEC EDGAR, UK Companies House, OpenAlex, PubMed, arXiv, and Google Patents).</li>
+          <li>Not attempt to abuse, overload, disrupt, reverse-engineer, or bypass safeguards, rate caps, or OAuth protections on any RilaFish MCP endpoint or gateway.</li>
+          <li>Not use the Services for unlawful surveillance, harassment, fraud, or unauthorized access to non-public systems.</li>
+        </ul>
+
+        <h2>5. Intellectual Property &amp; Open-Source Components</h2>
+        <p>RilaFish does not claim ownership over underlying public government records, SEC filings, patent publications, or third-party scholarly articles returned by our Services. RilaFish&rsquo;s open-source client configurations, companion MCP repositories, and gateway templates are licensed under the terms stated in their respective GitHub repositories (typically MIT License).</p>
+
+        <h2>6. Disclaimer of Warranties</h2>
+        <p>THE SERVICES AND ALL RETURNED DATA ARE PROVIDED &ldquo;AS IS&rdquo; AND &ldquo;AS AVAILABLE&rdquo; WITHOUT WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, COMPLETENESS, OR NON-INFRINGEMENT. PUBLIC GOVERNMENT, CORPORATE, ACADEMIC, AND PATENT SOURCES MAY CHANGE FORMAT, EXPERIENCE DOWNTIME, OR CONTAIN UPSTREAM ERRORS. DATA RETURNED BY RILAFISH MCP SERVERS DOES NOT CONSTITUTE LEGAL, PATENT, COMPLIANCE, TAX, OR INVESTMENT ADVICE; YOU MUST INDEPENDENTLY VERIFY CRITICAL FILINGS BEFORE RELYING ON THEM.</p>
+
+        <h2>7. Limitation of Liability</h2>
+        <p>TO THE MAXIMUM EXTENT PERMITTED BY LAW, RILAFISH AND ITS MAINTAINERS SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR ANY LOSS OF PROFITS, REVENUE, DATA, OR BUSINESS OPPORTUNITY ARISING FROM YOUR USE OF OR INABILITY TO USE THE SERVICES. IN NO EVENT SHALL RILAFISH&rsquo;S AGGREGATE LIABILITY EXCEED THE TOTAL PAY-PER-EVENT FEES ACTUALLY RECEIVED BY RILAFISH FROM YOUR USE OF THE SERVICES DURING THE TWELVE (12) MONTHS PRECEDING THE CLAIM.</p>
+
+        <h2>8. Service Changes &amp; Termination</h2>
+        <p>We may update, enhance, rate-limit, or discontinue individual MCP endpoints or schema fields to maintain compatibility with upstream public data sources or MCP protocol versions. We may update these Terms from time to time by posting a revised version with a new effective date.</p>
+
+        <h2>9. Contact Information</h2>
+        <div class="article-cta-box">
+          <h2>Questions About These Terms</h2>
+          <p class="muted">For commercial inquiries, legal notices, or platform review questions, contact RilaFish:</p>
+          <p><strong>Email:</strong> <a href="mailto:rilafishdata@proton.me">rilafishdata@proton.me</a><br>
+          <strong>Publisher:</strong> RilaFish (<a href="https://github.com/RilaFish" rel="noopener">github.com/RilaFish</a>)<br>
+          <strong>Effective Date:</strong> December 15, 2026</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>RilaFish</strong>
+        <p>Pay-per-event B2B data Actors and Model Context Protocol servers for AI agents.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/blog/">Guides</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="https://apify.com/rilafish" rel="noopener">Apify Profile</a>
+        <a href="https://github.com/RilaFish" rel="noopener">GitHub</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>

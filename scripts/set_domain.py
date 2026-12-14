@@ -3,6 +3,7 @@
 
 Example:
     python scripts/set_domain.py rilafish.dev
+    python scripts/set_domain.py rilafish.dev --dry-run
     python scripts/set_domain.py rilafish.github.io --remove-cname
 """
 
@@ -14,18 +15,22 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-TARGET_FILES = [
-    ROOT / "index.html",
-    ROOT / "robots.txt",
-    ROOT / "sitemap.xml",
-    ROOT / "us-federal-contracts-grants-mcp" / "index.html",
-    ROOT / "apple-podcasts-leads-mcp" / "index.html",
-    ROOT / "uk-companies-house-leads-mcp" / "index.html",
-    ROOT / "shopify-app-store-leads-mcp" / "index.html",
-    ROOT / "academic-research-papers-mcp" / "index.html",
-]
+SKIP_DIRS = {".git", ".github", "node_modules", "__pycache__"}
 
 HOST_RE = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$")
+
+
+def discover_target_files() -> list[Path]:
+    """Return every HTML page in the portal plus robots.txt and sitemap.xml."""
+    targets: list[Path] = []
+    for path in sorted(ROOT.rglob("*.html")):
+        if any(part in SKIP_DIRS for part in path.relative_to(ROOT).parts):
+            continue
+        targets.append(path)
+    for extra in (ROOT / "robots.txt", ROOT / "sitemap.xml"):
+        if extra.exists():
+            targets.append(extra)
+    return targets
 
 
 def detect_current_origin(index_text: str) -> str:
@@ -57,16 +62,14 @@ def main() -> int:
     old_origin = detect_current_origin((ROOT / "index.html").read_text(encoding="utf-8"))
 
     changed = 0
-    for path in TARGET_FILES:
-        if not path.exists():
-            continue
+    for path in discover_target_files():
         original = path.read_text(encoding="utf-8")
         updated = original.replace(old_origin, new_origin)
         if updated != original:
             changed += 1
             if not args.dry_run:
                 path.write_text(updated, encoding="utf-8", newline="\n")
-            print(f"Updated: {path.relative_to(ROOT)} ({old_origin} -> {new_origin})")
+            print(f"Updated: {path.relative_to(ROOT).as_posix()} ({old_origin} -> {new_origin})")
 
     cname_path = ROOT / "CNAME"
     if args.remove_cname or domain.endswith(".github.io"):
