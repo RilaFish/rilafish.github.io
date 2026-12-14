@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Google Patents &amp; Prior-Art Claims MCP Server | RilaFish</title>
+  <meta name="description" content="Search global patents and prior art across USPTO, EPO, WIPO/PCT, CNIPA, JPO, KIPO, DPMA, and UKIPO via MCP or Apify API. Extracts abstracts, independent and full claims, CPC codes, backward/forward citations, expiration dates, PDFs, and RAG Markdown briefs at $0.005 per patent.">
+  <link rel="canonical" href="https://rilafish.github.io/google-patents-prior-art-mcp/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Google Patents &amp; Prior-Art Claims MCP Server | RilaFish">
+  <meta property="og:description" content="Global Google Patents prior-art search with separated independent claims, CPC codes, citations, legal status, PDFs, and RAG briefs at $5.00 per 1,000 patents.">
+  <meta property="og:url" content="https://rilafish.github.io/google-patents-prior-art-mcp/">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Google Patents & Prior-Art Claims MCP",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Cloud, Linux, macOS, Windows",
+    "url": "https://rilafish.github.io/google-patents-prior-art-mcp/",
+    "downloadUrl": "https://apify.com/rilafish/google-patents-prior-art-mcp",
+    "codeRepository": "https://github.com/RilaFish/google-patents-prior-art-mcp",
+    "softwareVersion": "1.0.0",
+    "offers": {
+      "@type": "Offer",
+      "price": "0.005",
+      "priceCurrency": "USD",
+      "description": "Pay-per-event billing at $0.005 USD per enriched patent ($5.00 per 1,000 patents)."
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Which patent offices and jurisdictions are supported?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The Actor searches worldwide across Google Patents (ALL) or filters specifically to USPTO (US), EPO (EP), WIPO/PCT (WO), CNIPA (CN), JPO (JP), KIPO (KR), DPMA (DE), and UKIPO (GB) for both granted patents and published applications."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does each record separate independent claims from dependent claims?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Every patent record separates broadest-scope independentClaims[] from dependent claims, alongside full normalized claimsText, claimsCount, CPC codes, and backward/forward citations with examinerCited flags."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How many enriched patents are covered by Apify's free monthly credit?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "At $0.005 USD per patent ($5.00 per 1,000 patents), Apify's $5.00 monthly free tier covers up to 1,000 fully enriched patents with claims, citations, PDFs, and RAG briefs every month."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0D1726"/>
+          <path d="M14 32C20 20 33 15 47 20C43 24 41 28 41 32C41 36 43 40 47 44C33 49 20 44 14 32Z" fill="#0B57D0"/>
+          <path d="M44 32L53 23V41L44 32Z" fill="#38BDF8"/>
+          <circle cx="26" cy="29" r="3" fill="#F8FAFC"/>
+        </svg>
+        <span>RilaFish</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="/#mcp-workbench">Config builder</a></li>
+          <li><a href="/#servers">All servers</a></li>
+          <li><a href="/#pricing">Pricing</a></li>
+          <li><a href="https://github.com/RilaFish/google-patents-prior-art-mcp" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="product-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span>/</span>
+          <span>Google Patents &amp; Prior-Art Claims MCP</span>
+        </nav>
+        <h1 class="product-title">Google Patents &amp; Prior-Art Claims MCP Server</h1>
+        <p class="product-summary">Search global patents and prior art across USPTO, EPO, WIPO/PCT, CNIPA, JPO, KIPO, DPMA, and UKIPO in one pure-HTTP call. Extracts clean abstracts, separated independent &amp; full claims, CPC codes, backward/forward citations, expiration dates, direct PDF links, and AI RAG prior-art briefs at $0.005 per patent.</p>
+        <div class="product-cta-row">
+          <a class="btn-primary" href="https://apify.com/rilafish/google-patents-prior-art-mcp" rel="noopener">Run on Apify Store</a>
+          <div class="meta-links">
+            <a href="https://github.com/RilaFish/google-patents-prior-art-mcp" rel="noopener">GitHub MCP repo</a>
+            <a class="glama-badge-link" href="https://glama.ai/mcp/servers/RilaFish/google-patents-prior-art-mcp" rel="noopener">
+              <img src="https://glama.ai/mcp/servers/RilaFish/google-patents-prior-art-mcp/badges/score.svg" alt="Glama MCP score for Google Patents &amp; Prior-Art Claims MCP">
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-intro">
+          <h2>Built for AI prior-art agents, FTO checks, and IP competitive intelligence</h2>
+          <p class="muted">Run lightweight 512 MB pure-HTTP patent sweeps with zero headless browser overhead and structured legal metadata ready for LLM context windows.</p>
+        </div>
+        <div class="three-col">
+          <div class="editorial-item">
+            <h3>Separated independent claims</h3>
+            <p class="muted">Automatically isolates broadest-scope <code>independentClaims[]</code> from dependent claims alongside complete normalized <code>claimsText</code> and <code>claimsCount</code>.</p>
+          </div>
+          <div class="editorial-item">
+            <h3>Citation graphs &amp; legal dates</h3>
+            <p class="muted">Capture <code>backwardCitations[]</code> and <code>forwardCitations[]</code> (with <code>examinerCited</code> flags), CPC leaf codes, legal status, priority/grant/expiration dates, and direct PDFs.</p>
+          </div>
+          <div class="editorial-item">
+            <h3>Direct lookup &amp; RAG briefs</h3>
+            <p class="muted">Pass exact publication numbers via <code>patentNumbers</code> or schedule incremental <code>onlyNew: true</code> competitor watchlists with token-efficient <code>priorArtBriefMarkdown</code>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-intro">
+          <h2>Connect via MCP in seconds</h2>
+          <p class="muted">Attach directly to hosted <code>mcp.apify.com</code> or run the zero-clone CLI and stdio MCP server via <code>npx</code>.</p>
+        </div>
+        <div class="two-col">
+          <div class="code-panel">
+            <div class="code-panel-bar">
+              <span>Hosted MCP (Cursor / Windsurf / mcp.apify.com)</span>
+              <button type="button" class="copy-btn" data-copy-target="patents-mcp-json">Copy</button>
+            </div>
+            <pre class="code-pre"><code id="patents-mcp-json">{
+  "mcpServers": {
+    "google-patents-prior-art": {
+      "url": "https://mcp.apify.com/?actors=rilafish/google-patents-prior-art-mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_TOKEN"
+      }
+    }
+  }
+}</code></pre>
+          </div>
+
+          <div class="code-panel">
+            <div class="code-panel-bar">
+              <span>Local stdio MCP &amp; CLI (zero clone)</span>
+              <button type="button" class="copy-btn" data-copy-target="patents-npx-cmd">Copy</button>
+            </div>
+            <pre class="code-pre"><code id="patents-npx-cmd">APIFY_TOKEN="YOUR_APIFY_TOKEN" npx -y github:RilaFish/google-patents-prior-art-mcp --mcp</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-intro">
+          <h2>Input parameters</h2>
+          <p class="muted">Search globally by technical keywords, assignee, inventor, CPC code, and priority dates, or enrich exact patent publication numbers directly.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Parameter</th>
+                <th>Type</th>
+                <th>Default</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>query</code></td>
+                <td>string</td>
+                <td><code>"solid state battery electrolyte"</code></td>
+                <td>Keywords, technical phrases, or Boolean patent search expression.</td>
+              </tr>
+              <tr>
+                <td><code>patentNumbers</code></td>
+                <td>array</td>
+                <td>none</td>
+                <td>Direct publication numbers (e.g. <code>["US11234567B2", "EP3800547A1"]</code>) to enrich directly.</td>
+              </tr>
+              <tr>
+                <td><code>assignee</code> / <code>inventor</code></td>
+                <td>string</td>
+                <td>none</td>
+                <td>Filter by assignee company (e.g. <code>NVIDIA</code>, <code>Toyota</code>) or named inventor.</td>
+              </tr>
+              <tr>
+                <td><code>cpcCode</code></td>
+                <td>string</td>
+                <td>none</td>
+                <td>Cooperative Patent Classification prefix (e.g. <code>G06N</code>, <code>H01M10/0562</code>).</td>
+              </tr>
+              <tr>
+                <td><code>country</code></td>
+                <td>string</td>
+                <td><code>"ALL"</code></td>
+                <td>Jurisdiction filter: <code>ALL</code>, <code>US</code>, <code>EP</code>, <code>WO</code>, <code>CN</code>, <code>JP</code>, <code>KR</code>, <code>DE</code>, or <code>GB</code>.</td>
+              </tr>
+              <tr>
+                <td><code>status</code></td>
+                <td>string</td>
+                <td><code>"ALL"</code></td>
+                <td>Restrict to <code>GRANT</code> (granted patents), <code>APPLICATION</code>, or <code>ALL</code>.</td>
+              </tr>
+              <tr>
+                <td><code>afterDate</code> / <code>beforeDate</code></td>
+                <td>string</td>
+                <td>none</td>
+                <td>Priority date boundaries in <code>YYYY-MM-DD</code> format.</td>
+              </tr>
+              <tr>
+                <td><code>sortBy</code></td>
+                <td>string</td>
+                <td><code>"relevance"</code></td>
+                <td>Order results by <code>relevance</code>, <code>new</code>, or <code>old</code>.</td>
+              </tr>
+              <tr>
+                <td><code>includeFullClaims</code> / <code>includeCitations</code></td>
+                <td>boolean</td>
+                <td><code>true</code></td>
+                <td>Toggle full claims text and backward/forward citation arrays.</td>
+              </tr>
+              <tr>
+                <td><code>maxItems</code></td>
+                <td>integer</td>
+                <td><code>20</code></td>
+                <td>Maximum enriched patents to deliver and bill (1–500).</td>
+              </tr>
+              <tr>
+                <td><code>onlyNew</code></td>
+                <td>boolean</td>
+                <td><code>false</code></td>
+                <td>Skip previously delivered patent numbers in persistent KV state at $0.00 cost.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-intro">
+          <h2>Sample JSON output</h2>
+          <p class="muted">Enriched patent record with legal dates, independent claims, CPC codes, citation counts, direct PDF URL, and RAG Markdown brief.</p>
+        </div>
+        <div class="code-panel">
+          <div class="code-panel-bar">
+            <span>Normalized Google Patents record</span>
+            <button type="button" class="copy-btn" data-copy-target="patents-sample">Copy</button>
+          </div>
+          <pre class="code-pre"><code id="patents-sample">{
+  "patentNumber": "US11234567B2",
+  "title": "Vacuum cleaner tool having a rotatable duct for moving between a use position and storage position on a vacuum cleaner",
+  "status": "Active",
+  "countryCode": "US",
+  "kindCode": "B2",
+  "assignees": ["SharkNinja Operating LLC"],
+  "inventors": ["Jason B. Thorne", "Alexander Calvino"],
+  "priorityDate": "2017-09-01",
+  "filingDate": "2018-08-30",
+  "publicationDate": "2022-02-01",
+  "grantDate": "2022-02-01",
+  "expirationDate": "2039-06-23",
+  "claimsCount": 19,
+  "independentClaims": [
+    "1. A vacuum cleaner tool comprising: a brush head comprising a housing..."
+  ],
+  "cpcCodes": ["A47L5/12", "A47L9/0027", "A47L5/30"],
+  "citedPatentsCount": 14,
+  "citedByCount": 6,
+  "pdfUrl": "https://patentimages.storage.googleapis.com/a2/f6/42/4893a7bda3ccad/US11234567.pdf",
+  "googlePatentsUrl": "https://patents.google.com/patent/US11234567B2/en",
+  "familyId": "65514619"
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-intro">
+          <h2>Pricing math</h2>
+          <p class="muted">Event <code>patent-delivered</code> is charged at <strong>$0.005 USD</strong> ($5.00 per 1,000 enriched patents). Your $5.00 monthly free Apify credit covers 1,000 complete patent records with independent claims, citations, PDFs, and RAG briefs every month.</p>
+        </div>
+
+        <h2>Ready-to-run Apify public task presets</h2>
+        <p class="muted">Launch pre-configured USPTO prior-art, AI architecture landscape, and competitor citation-tracking presets directly on Apify Store.</p>
+        <div class="task-list">
+          <div class="task-item">
+            <div>
+              <h3>US Granted Patents Prior Art &amp; Full Claims Search</h3>
+              <p class="muted">Search granted USPTO patents by technical keywords to extract abstracts, separated independent claims, full claims text, CPC codes, expiration dates, PDFs, and AI RAG briefs.</p>
+              <div class="task-slug">rilafish/google-patents-prior-art-mcp/examples/us-patent-prior-art-claims-search</div>
+            </div>
+            <a href="https://apify.com/rilafish/google-patents-prior-art-mcp/examples/us-patent-prior-art-claims-search" rel="noopener">Open preset</a>
+          </div>
+
+          <div class="task-item">
+            <div>
+              <h3>AI &amp; Transformer Architecture Patents Landscape</h3>
+              <p class="muted">Map global AI, transformer neural network, semiconductor, and deep-tech patent landscapes with assignees, inventors, CPC classifications, independent claims, and citation graphs.</p>
+              <div class="task-slug">rilafish/google-patents-prior-art-mcp/examples/ai-semiconductor-battery-patents-landscape</div>
+            </div>
+            <a href="https://apify.com/rilafish/google-patents-prior-art-mcp/examples/ai-semiconductor-battery-patents-landscape" rel="noopener">Open preset</a>
+          </div>
+
+          <div class="task-item">
+            <div>
+              <h3>Competitor Patent Portfolio &amp; Forward Citations Tracker</h3>
+              <p class="muted">Track competitor patent filings, backward prior-art citations, forward citing patents with examiner-cited flags, family IDs, and independent claim scope across autonomous systems and LiDAR.</p>
+              <div class="task-slug">rilafish/google-patents-prior-art-mcp/examples/competitor-patent-portfolio-citations-tracker</div>
+            </div>
+            <a href="https://apify.com/rilafish/google-patents-prior-art-mcp/examples/competitor-patent-portfolio-citations-tracker" rel="noopener">Open preset</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Frequently asked questions</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>Which patent offices and jurisdictions are supported?</h3>
+            <p>The Actor searches worldwide across Google Patents (<code>ALL</code>) or filters specifically to USPTO (<code>US</code>), EPO (<code>EP</code>), WIPO/PCT (<code>WO</code>), CNIPA (<code>CN</code>), JPO (<code>JP</code>), KIPO (<code>KR</code>), DPMA (<code>DE</code>), and UKIPO (<code>GB</code>) for both granted patents and published applications.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Does each record separate independent claims from dependent claims?</h3>
+            <p>Yes. Every patent record separates broadest-scope <code>independentClaims[]</code> from dependent claims, alongside full normalized <code>claimsText</code>, <code>claimsCount</code>, CPC codes, and backward/forward citations with <code>examinerCited</code> flags.</p>
+          </div>
+          <div class="faq-item">
+            <h3>How many enriched patents are covered by Apify's free monthly credit?</h3>
+            <p>At $0.005 USD per patent ($5.00 per 1,000 patents), Apify's $5.00 monthly free tier covers up to 1,000 fully enriched patents with claims, citations, PDFs, and RAG briefs every month.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>RilaFish MCP Suite</strong>
+        <p><a href="/">Back to interactive Config Builder</a></p>
+      </div>
+      <div class="footer-links">
+        <a href="/us-federal-contracts-grants-mcp/">US Federal Contracts</a>
+        <a href="/apple-podcasts-leads-mcp/">Apple Podcasts Leads</a>
+        <a href="/uk-companies-house-leads-mcp/">UK Companies House KYB</a>
+        <a href="/shopify-app-store-leads-mcp/">Shopify App Store</a>
+        <a href="/academic-research-papers-mcp/">Academic Papers</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>

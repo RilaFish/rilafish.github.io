@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>RilaFish | B2B Data and MCP Servers for AI Agents</title>
-  <meta name="description" content="Connect five pay-per-event B2B data MCP servers on Apify to Claude Desktop, Claude Code, Cursor, Windsurf, and n8n. US federal contracts, Apple Podcasts host emails, UK Companies House KYB, Shopify App Store leads, and academic papers.">
+  <meta name="description" content="Connect six pay-per-event B2B data MCP servers on Apify to Claude Desktop, Claude Code, Cursor, Windsurf, and n8n. US federal contracts, Apple Podcasts host emails, UK Companies House KYB, Shopify App Store leads, academic papers, and Google Patents prior art.">
   <link rel="canonical" href="https://rilafish.github.io/">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <meta property="og:type" content="website">
   <meta property="og:title" content="RilaFish | B2B Data and MCP Servers for AI Agents">
-  <meta property="og:description" content="Five hosted pay-per-event Model Context Protocol servers for AI agents and B2B revenue workflows, starting at $2.00 per 1,000 records with $5 in free monthly Apify credits.">
+  <meta property="og:description" content="Six hosted pay-per-event Model Context Protocol servers for AI agents and B2B revenue workflows, starting at $2.00 per 1,000 records with $5 in free monthly Apify credits.">
   <meta property="og:url" content="https://rilafish.github.io/">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="RilaFish | B2B Data and MCP Servers for AI Agents">
-  <meta name="twitter:description" content="One-click MCP setup for Claude, Cursor, Windsurf, and n8n across five structured B2B data sources.">
+  <meta name="twitter:description" content="One-click MCP setup for Claude, Cursor, Windsurf, and n8n across six structured B2B data sources.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -24,7 +24,7 @@
     "@type": "WebSite",
     "name": "RilaFish B2B Data and MCP Servers",
     "url": "https://rilafish.github.io/",
-    "description": "Hosted Pay-Per-Event Apify Actors and Model Context Protocol (MCP) servers for AI agents covering US federal procurement, Apple Podcasts host leads, UK Companies House KYB, Shopify App Store intelligence, and scientific literature.",
+    "description": "Hosted Pay-Per-Event Apify Actors and Model Context Protocol (MCP) servers for AI agents covering US federal procurement, Apple Podcasts host leads, UK Companies House KYB, Shopify App Store intelligence, scientific literature, and Google Patents prior-art claims.",
     "publisher": {
       "@type": "Organization",
       "name": "RilaFish",
@@ -66,7 +66,7 @@
       <div class="container">
         <div class="hero-header">
           <h1 class="hero-title">B2B data servers built for AI agents</h1>
-          <p class="hero-sub">Connect five pay-per-event Apify MCP servers to Claude, Cursor, Windsurf, or n8n in one click, with zero monthly subscriptions.</p>
+          <p class="hero-sub">Connect six pay-per-event Apify MCP servers to Claude, Cursor, Windsurf, or n8n in one click, with zero monthly subscriptions.</p>
         </div>
 
         <div id="mcp-workbench" class="workbench" aria-label="Interactive MCP configuration generator">
@@ -80,7 +80,7 @@
               <button type="button" class="tab-btn" role="tab" aria-selected="false" data-client="npx">npx CLI</button>
             </div>
             <div class="workbench-actions">
-              <span id="selection-status" class="selection-status">5 of 5 selected</span>
+              <span id="selection-status" class="selection-status">6 of 6 selected</span>
               <button type="button" id="toggle-all-servers" class="text-action">Clear all</button>
             </div>
           </div>
@@ -128,12 +128,20 @@
                   <span class="server-check-price">$0.002 / paper</span>
                 </span>
               </label>
+
+              <label class="server-check is-selected">
+                <input type="checkbox" checked data-server-id="google-patents-prior-art-mcp">
+                <span class="server-check-meta">
+                  <span class="server-check-name">Google Patents &amp; Prior Art</span>
+                  <span class="server-check-price">$0.005 / patent</span>
+                </span>
+              </label>
             </div>
 
             <div class="code-stage">
               <div class="endpoint-strip">
                 <div class="endpoint-url-wrap">
-                  <span id="mcp-endpoint-url" class="endpoint-url">https://mcp.apify.com/?actors=rilafish/us-federal-contracts-grants-mcp,rilafish/apple-podcasts-leads-mcp,rilafish/uk-companies-house-leads-mcp,rilafish/shopify-app-store-leads-mcp,rilafish/academic-research-papers-mcp</span>
+                  <span id="mcp-endpoint-url" class="endpoint-url">https://mcp.apify.com/?actors=rilafish/us-federal-contracts-grants-mcp,rilafish/apple-podcasts-leads-mcp,rilafish/uk-companies-house-leads-mcp,rilafish/shopify-app-store-leads-mcp,rilafish/academic-research-papers-mcp,rilafish/google-patents-prior-art-mcp</span>
                 </div>
                 <button type="button" id="copy-url-btn" class="copy-btn">Copy URL</button>
               </div>
@@ -151,7 +159,7 @@
     <section id="servers" class="section">
       <div class="container">
         <div class="section-intro">
-          <h2>Five structured B2B data servers</h2>
+          <h2>Six structured B2B data servers</h2>
           <p class="muted">Every server runs on lightweight HTTP pipelines on Apify, returns clean JSON and token-efficient Markdown briefs, and pairs with an MIT-licensed stdio MCP wrapper on GitHub.</p>
         </div>
 
@@ -240,6 +248,23 @@
               <a href="https://github.com/RilaFish/academic-research-papers-mcp" rel="noopener">GitHub MCP</a>
             </div>
           </article>
+
+          <article class="server-row">
+            <div>
+              <h3 class="server-row-title"><a href="/google-patents-prior-art-mcp/">Google Patents &amp; Prior-Art Claims MCP</a></h3>
+              <div class="server-row-slug">rilafish/google-patents-prior-art-mcp</div>
+              <p class="muted">Search global patents across USPTO, EPO, WIPO/PCT, CNIPA, JPO, KIPO, DPMA, and UKIPO with separated independent &amp; full claims, CPC codes, citations, legal status, PDFs, and RAG briefs.</p>
+            </div>
+            <div class="server-row-meta">
+              <div class="server-row-price">$0.005 per patent</div>
+              <div>$5.00 per 1,000 patents</div>
+            </div>
+            <div class="server-row-links">
+              <a href="/google-patents-prior-art-mcp/">Documentation &amp; presets</a>
+              <a href="https://apify.com/rilafish/google-patents-prior-art-mcp" rel="noopener">Apify Store</a>
+              <a href="https://github.com/RilaFish/google-patents-prior-art-mcp" rel="noopener">GitHub MCP</a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -248,7 +273,7 @@
       <div class="container">
         <div class="section-intro">
           <h2>Transparent pay-per-event pricing</h2>
-          <p class="muted">Pay $2.00 to $4.00 per 1,000 delivered records with zero monthly subscriptions. Every free Apify account includes $5.00 in monthly platform credits, enough for up to 2,500 records per month at zero cost. Filtered-out items, skipped duplicates in incremental mode, and empty searches incur $0.00.</p>
+          <p class="muted">Pay $2.00 to $5.00 per 1,000 delivered records with zero monthly subscriptions. Every free Apify account includes $5.00 in monthly platform credits, enough for up to 2,500 records per month at zero cost. Filtered-out items, skipped duplicates in incremental mode, and empty searches incur $0.00.</p>
         </div>
 
         <div class="table-wrap">
@@ -297,6 +322,13 @@
                 <td class="num">$0.0020</td>
                 <td class="num">$2.00</td>
                 <td class="num">2,500 papers</td>
+              </tr>
+              <tr>
+                <td><a href="/google-patents-prior-art-mcp/">Google Patents &amp; Prior Art</a></td>
+                <td><code>patent-delivered</code></td>
+                <td class="num">$0.0050</td>
+                <td class="num">$5.00</td>
+                <td class="num">1,000 patents</td>
               </tr>
             </tbody>
           </table>

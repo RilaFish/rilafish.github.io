@@ -42,6 +42,14 @@
       name: "Academic Research Papers",
       price: "$0.002 / paper",
     },
+    {
+      id: "google-patents-prior-art-mcp",
+      actor: "rilafish/google-patents-prior-art-mcp",
+      repo: "RilaFish/google-patents-prior-art-mcp",
+      key: "rilafish-google-patents",
+      name: "Google Patents & Prior Art",
+      price: "$0.005 / patent",
+    },
   ];
 
   // Header scroll elevation
