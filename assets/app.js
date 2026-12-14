@@ -50,6 +50,14 @@
       name: "Google Patents & Prior Art",
       price: "$0.005 / patent",
     },
+    {
+      id: "sec-form-d-funding-leads-mcp",
+      actor: "rilafish/sec-form-d-funding-leads-mcp",
+      repo: "RilaFish/sec-form-d-funding-leads-mcp",
+      key: "rilafish-sec-form-d",
+      name: "SEC Form D Funding Leads",
+      price: "$0.004 / filing",
+    },
   ];
 
   // Header scroll elevation
