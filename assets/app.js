@@ -58,14 +58,6 @@
       name: "SEC Form D Funding Leads",
       price: "$0.004 / filing",
     },
-    {
-      id: "ats-hiring-intent-enricher-mcp",
-      actor: "rilafish/ats-hiring-intent-enricher-mcp",
-      repo: "RilaFish/ats-hiring-intent-enricher-mcp",
-      key: "rilafish-ats-hiring-intent",
-      name: "ABM Hiring-Intent & ATS Signals",
-      price: "$0.025 / company",
-    },
   ];
 
   // Header scroll elevation
