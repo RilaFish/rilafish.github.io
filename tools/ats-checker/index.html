@@ -1,0 +1,1382 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Company ATS Checker &amp; Hiring Intent API (Greenhouse, Ashby, Lever) | RilaFish</title>
+  <meta name="description" content="Zero-auth company ATS checker and B2B hiring intent analyzer. Detect Greenhouse, Ashby, Lever, SmartRecruiters, and Workable career page APIs, extract tech stack, department split, USD salary ranges, and copy Clay or n8n HTTP enrichment setups instantly.">
+  <link rel="canonical" href="https://rilafish.dev/tools/ats-checker/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free Company ATS Checker &amp; Hiring Intent API | RilaFish">
+  <meta property="og:description" content="Check any company's Greenhouse, Ashby, Lever, SmartRecruiters, or Workable job board API in one click. Extract ABM hiring triggers, tech stack, salary ranges, and copy Clay/n8n configs.">
+  <meta property="og:url" content="https://rilafish.dev/tools/ats-checker/">
+  <meta property="og:image" content="https://rilafish.dev/assets/og/home-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free Company ATS Checker &amp; Hiring Intent API | RilaFish">
+  <meta name="twitter:description" content="Zero-login ATS detector for Greenhouse, Ashby, Lever, SmartRecruiters, and Workable with live ABM buying-intent signals for Clay and n8n.">
+  <meta name="twitter:image" content="https://rilafish.dev/assets/og/home-og.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "RilaFish Company ATS Checker & Hiring Intent Analyzer",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "url": "https://rilafish.dev/tools/ats-checker/",
+    "description": "Zero-authentication interactive B2B RevOps tool to detect company ATS platforms (Greenhouse, Ashby, Lever, SmartRecruiters, Workable) and extract hiring intent triggers, department splits, tech stack signals, salary bands, and Clay/n8n HTTP enrichment templates.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "RilaFish",
+      "url": "https://rilafish.dev/",
+      "sameAs": [
+        "https://github.com/RilaFish",
+        "https://apify.com/rilafish"
+      ]
+    }
+  }
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #070d19;
+      --surface: #0d1628;
+      --surface-2: #121f38;
+      --surface-3: #172744;
+      --border: #223252;
+      --border-strong: #324974;
+      --ink: #f1f5f9;
+      --ink-muted: #94a3b8;
+      --ink-soft: #cbd5e1;
+      --accent: #38bdf8;
+      --accent-strong: #0ea5e9;
+      --primary-btn: #0b57d0;
+      --primary-btn-hover: #1d6ef2;
+      --emerald: #34d399;
+      --emerald-bg: rgba(16, 185, 129, 0.14);
+      --amber: #fbbf24;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --danger: #f87171;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --container: 1120px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { overflow-x: clip; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background:
+        radial-gradient(960px 440px at 50% -120px, rgba(14, 165, 233, 0.16), transparent 68%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    code, pre { font-family: var(--font-mono); }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(7, 13, 25, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .brand:hover { text-decoration: none; color: var(--ink); }
+    .brand svg { width: 28px; height: 28px; flex-shrink: 0; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      overflow-x: auto;
+    }
+    .nav-links a {
+      color: var(--ink-muted);
+      font-size: 0.875rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .nav-links a:hover,
+    .nav-links a[aria-current="page"] { color: var(--ink); text-decoration: none; }
+
+    /* Hero + Search */
+    .hero {
+      padding: 52px 0 36px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #7dd3fc;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.9rem, 4.2vw, 3rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.032em;
+      max-width: 24ch;
+      text-wrap: balance;
+    }
+    .hero-sub {
+      margin: 0 0 28px;
+      max-width: 66ch;
+      color: var(--ink-muted);
+      font-size: 1.02rem;
+    }
+
+    .search-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: 0 24px 54px -32px rgba(0, 0, 0, 0.75);
+    }
+    .search-form {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .search-input-wrap {
+      flex: 1 1 280px;
+      position: relative;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .search-input {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.96rem;
+    }
+    .search-input::placeholder { color: #64748b; }
+    .search-input:focus {
+      border-color: var(--accent);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+    }
+    .btn-primary {
+      appearance: none;
+      min-height: 48px;
+      padding: 0 22px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: var(--primary-btn);
+      color: #ffffff;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 150ms ease, transform 120ms ease;
+    }
+    .btn-primary:hover { background: var(--primary-btn-hover); text-decoration: none; color: #fff; }
+    .btn-primary:disabled { opacity: 0.65; cursor: wait; }
+
+    .preset-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .preset-label {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-right: 4px;
+    }
+    .preset-chip {
+      appearance: none;
+      min-height: 30px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--ink-soft);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+    }
+    .preset-chip:hover {
+      border-color: var(--accent);
+      color: #ffffff;
+      background: var(--surface-3);
+    }
+
+    /* Status / Error */
+    .status-banner {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.9rem;
+      display: none;
+    }
+    .status-banner.is-visible { display: block; }
+    .status-banner.is-loading {
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #bae6fd;
+    }
+    .status-banner.is-error {
+      background: var(--danger-bg);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      color: #fecaca;
+    }
+
+    /* Results Stage */
+    .results-section {
+      padding: 10px 0 40px;
+      display: none;
+    }
+    .results-section.is-visible { display: block; }
+
+    .result-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+      padding: 18px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+    }
+    .result-title-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .result-company {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .ats-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--emerald-bg);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: var(--emerald);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .meta-sub {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 820px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+    }
+    .kpi-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+    .kpi-value {
+      font-size: 1.55rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .kpi-note {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    .signals-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 860px) {
+      .signals-grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+    .card h3 {
+      margin: 0 0 14px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    /* Dept bars */
+    .dept-list { display: grid; gap: 10px; }
+    .dept-row { display: grid; gap: 5px; }
+    .dept-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+      font-variant-numeric: tabular-nums;
+    }
+    .dept-track {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface-3);
+      overflow: hidden;
+    }
+    .dept-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary-btn), var(--accent));
+    }
+
+    /* Pills & chips */
+    .pill-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .intent-pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--amber-bg);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: #fde68a;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 500;
+    }
+    .tech-chip {
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: #bae6fd;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+    .empty-note {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    /* Sample roles */
+    .roles-list {
+      display: grid;
+      gap: 10px;
+    }
+    .role-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .role-title {
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+    .role-meta {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+    .role-remote {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--emerald-bg);
+      color: var(--emerald);
+      font-size: 0.72rem;
+      font-weight: 600;
+      margin-left: 6px;
+    }
+
+    /* Export / Copy toolbar (Modern Web Guidance copy-button pattern) */
+    .export-card {
+      margin-top: 18px;
+    }
+    .export-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .copy {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .copy-button {
+      appearance: none;
+      min-inline-size: 36px;
+      min-block-size: 36px;
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+    .copy-button:hover { border-color: var(--accent); background: var(--surface-3); }
+    .copy-button[data-copied] { border-color: var(--emerald); color: var(--emerald); }
+    .copy-button[data-failed] { border-color: var(--danger); color: var(--danger); }
+    .copy .tip {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--emerald);
+      opacity: 0;
+      transition: opacity 150ms ease;
+      pointer-events: none;
+    }
+    .copy-button[data-copied] + .tip { opacity: 1; color: var(--emerald); }
+    .copy-button[data-failed] + .tip { opacity: 1; color: var(--danger); }
+    @media (prefers-reduced-motion: reduce) {
+      .copy .tip { transition: none; }
+    }
+
+    .code-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .code-tab {
+      appearance: none;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .code-tab[aria-selected="true"] {
+      background: var(--surface-3);
+      border-color: var(--accent);
+      color: var(--ink);
+    }
+    .code-block {
+      margin: 0;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: #050a14;
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      font-size: 0.8rem;
+      line-height: 1.55;
+      overflow-x: auto;
+      max-height: 360px;
+    }
+    .hidden-snippet {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      white-space: pre;
+    }
+
+    /* Batch CTA banner */
+    .cta-banner {
+      margin-top: 22px;
+      padding: 24px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, rgba(11, 87, 208, 0.24), rgba(14, 165, 233, 0.12));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .cta-banner h3 { margin: 0 0 6px; font-size: 1.15rem; font-weight: 800; }
+    .cta-banner p { margin: 0; color: var(--ink-soft); font-size: 0.92rem; max-width: 60ch; }
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+    .btn-ghost {
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-soft);
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: #fff; text-decoration: none; }
+
+    /* GEO Comparison Table (Modern Web Guidance responsive-table pattern) */
+    .guide-section {
+      padding: 36px 0 64px;
+      border-top: 1px solid var(--border);
+    }
+    .guide-section h2 {
+      margin: 0 0 10px;
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+    .guide-intro {
+      margin: 0 0 24px;
+      max-width: 72ch;
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+    }
+
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      container-type: inline-size;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+    }
+    .ats-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.87rem;
+      --label-1: "ATS Provider";
+      --label-2: "Public API Endpoint";
+      --label-3: "Auth Required";
+      --label-4: "Salary & Remote Data";
+      --label-5: "Best ABM Signal Use Case";
+    }
+    .ats-table caption {
+      text-align: left;
+      padding: 14px 18px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+    }
+    .ats-table thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+      background: var(--surface-2);
+    }
+    .ats-table th,
+    .ats-table td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    .ats-table thead th {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+    }
+    .ats-table tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      background: var(--surface);
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .ats-table tbody tr:last-child th,
+    .ats-table tbody tr:last-child td { border-bottom: 0; }
+    .ats-table code {
+      font-size: 0.78rem;
+      color: #7dd3fc;
+      word-break: break-all;
+    }
+
+    @container (width < 680px) {
+      .ats-table, .ats-table thead, .ats-table tbody, .ats-table tr, .ats-table th, .ats-table td {
+        display: block;
+      }
+      .ats-table thead { display: none; }
+      .ats-table tbody tr {
+        margin: 12px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+      }
+      .ats-table tbody th {
+        position: static;
+        background: var(--surface-2);
+        border-bottom: 1px solid var(--border);
+      }
+      .ats-table td {
+        border-bottom: 1px solid rgba(34, 50, 82, 0.55);
+      }
+      .ats-table td::before {
+        display: block;
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--ink-muted);
+        margin-bottom: 3px;
+      }
+      .ats-table td:nth-child(2)::before { content: var(--label-2); }
+      .ats-table td:nth-child(3)::before { content: var(--label-3); }
+      .ats-table td:nth-child(4)::before { content: var(--label-4); }
+      .ats-table td:nth-child(5)::before { content: var(--label-5); }
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      color: var(--ink-muted);
+      font-size: 0.87rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0D1726"/>
+          <path d="M14 32C20 20 33 15 47 20C43 24 41 28 41 32C41 36 43 40 47 44C33 49 20 44 14 32Z" fill="#0B57D0"/>
+          <path d="M44 32L53 23V41L44 32Z" fill="#38BDF8"/>
+          <circle cx="26" cy="29" r="3" fill="#F8FAFC"/>
+        </svg>
+        <span>RilaFish</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="/">MCP Hub</a></li>
+          <li><a href="/tools/ats-checker/" aria-current="page">ATS Checker</a></li>
+          <li><a href="/blog/">Guides</a></li>
+          <li><a href="https://apify.com/rilafish" rel="noopener">Apify Store</a></li>
+          <li><a href="https://github.com/RilaFish" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">Zero-Auth RevOps Tool &middot; Live ATS API</div>
+        <h1>Company ATS Checker &amp; B2B Hiring Intent Analyzer</h1>
+        <p class="hero-sub">Enter any company domain or board slug to detect its public Greenhouse, Ashby, Lever, SmartRecruiters, or Workable job board API. Extract live department ratios, buying-intent triggers, tech stack signals, USD salary bands, and 1-click Clay or n8n enrichment configs &mdash; no login or API key required.</p>
+
+        <div class="search-panel">
+          <form id="ats-form" class="search-form" novalidate>
+            <div class="search-input-wrap">
+              <label class="sr-only" for="company-input">Company domain or ATS slug</label>
+              <input
+                id="company-input"
+                name="company"
+                type="search"
+                class="search-input"
+                placeholder="e.g. stripe.com, openai.com, linear.app, figma"
+                autocomplete="off"
+                spellcheck="false"
+                required
+              >
+            </div>
+            <button id="check-btn" type="submit" class="btn-primary">Check ATS &amp; Signals</button>
+          </form>
+
+          <div class="preset-row" role="group" aria-label="Try live example companies">
+            <span class="preset-label">Try live:</span>
+            <button type="button" class="preset-chip" data-company="stripe.com">stripe.com</button>
+            <button type="button" class="preset-chip" data-company="openai.com">openai.com</button>
+            <button type="button" class="preset-chip" data-company="figma.com">figma.com</button>
+            <button type="button" class="preset-chip" data-company="linear.app">linear.app</button>
+            <button type="button" class="preset-chip" data-company="anthropic.com">anthropic.com</button>
+          </div>
+
+          <div id="status-banner" class="status-banner" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="results-section" class="results-section" aria-label="ATS inspection results">
+      <div class="container">
+        <div class="result-header">
+          <div>
+            <div class="result-title-group">
+              <h2 id="res-company" class="result-company">—</h2>
+              <span id="res-ats-badge" class="ats-badge">—</span>
+            </div>
+            <div class="meta-sub">
+              Matched slug: <code id="res-slug">—</code> &middot;
+              <a id="res-board-link" href="#" target="_blank" rel="noopener">Open live career board &rarr;</a>
+            </div>
+          </div>
+          <div class="meta-sub" id="res-checked-at"></div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Open Roles</div>
+            <div id="kpi-roles" class="kpi-value">—</div>
+            <div id="kpi-roles-note" class="kpi-note"></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Eng / GTM Ratio</div>
+            <div id="kpi-ratio" class="kpi-value">—</div>
+            <div class="kpi-note">Engineering + AI vs Sales + Mktg</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Remote Share</div>
+            <div id="kpi-remote" class="kpi-value">—</div>
+            <div class="kpi-note">Roles tagged remote/distributed</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Salary Range (USD)</div>
+            <div id="kpi-salary" class="kpi-value">—</div>
+            <div id="kpi-salary-note" class="kpi-note"></div>
+          </div>
+        </div>
+
+        <div class="signals-grid">
+          <div class="card">
+            <h3>Department Hiring Split</h3>
+            <div id="dept-bars" class="dept-list"></div>
+          </div>
+          <div class="card">
+            <h3>Buying-Intent Triggers</h3>
+            <div id="intent-pills" class="pill-wrap"></div>
+            <h3>Detected Tech Stack</h3>
+            <div id="tech-chips" class="pill-wrap"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Top 5 Live Open Roles</h3>
+          <div id="sample-roles" class="roles-list"></div>
+        </div>
+
+        <div class="card export-card">
+          <h3>Export &amp; Workflow Setup (Clay / n8n / JSON)</h3>
+          <div class="export-toolbar">
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="snippet-json">Copy JSON</button>
+              <span class="tip" role="status"></span>
+            </span>
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="snippet-clay">Copy Clay HTTP Enrichment Setup</button>
+              <span class="tip" role="status"></span>
+            </span>
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="snippet-n8n">Copy n8n HTTP Request JSON</button>
+              <span class="tip" role="status"></span>
+            </span>
+          </div>
+
+          <div class="code-tabs" role="tablist" aria-label="Preview export format">
+            <button type="button" class="code-tab" role="tab" aria-selected="true" data-preview="json">Live JSON</button>
+            <button type="button" class="code-tab" role="tab" aria-selected="false" data-preview="clay">Clay HTTP Setup</button>
+            <button type="button" class="code-tab" role="tab" aria-selected="false" data-preview="n8n">n8n Node JSON</button>
+          </div>
+
+          <pre class="code-block" tabindex="0"><code id="code-preview"></code></pre>
+          <pre id="snippet-json" class="hidden-snippet"></pre>
+          <pre id="snippet-clay" class="hidden-snippet"></pre>
+          <pre id="snippet-n8n" class="hidden-snippet"></pre>
+        </div>
+
+        <div class="cta-banner">
+          <div>
+            <h3>Need to enrich 500+ target accounts in one batch?</h3>
+            <p>Run bulk multi-ATS detection, full job board extraction (uncapped), buying-intent scoring, and tech stack enrichment on Apify Pay-Per-Event — starts with $5/month in free Apify credits plus Bronze, Silver, and Gold volume discounts.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn-primary" href="https://apify.com/rilafish/ats-hiring-intent-enricher-mcp" target="_blank" rel="noopener">Run 500+ Companies in Batch on Apify &rarr;</a>
+            <a class="btn-ghost" href="https://apify.com/rilafish" target="_blank" rel="noopener">Browse All RilaFish Actors</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-section" id="ats-api-comparison">
+      <div class="container">
+        <h2>Public ATS Career Page API Reference (Greenhouse, Ashby, Lever, SmartRecruiters &amp; Workable)</h2>
+        <p class="guide-intro">Modern B2B RevOps and outbound engineering teams use public Applicant Tracking System (ATS) JSON endpoints to detect buying intent before prospects publish RFPs. Below is a side-by-side reference of the five major zero-auth career page APIs queried by this tool.</p>
+
+        <div tabindex="0" role="region" aria-labelledby="ats-table-caption" class="table-wrapper">
+          <table class="ats-table">
+            <caption id="ats-table-caption">Comparison of five public ATS job board APIs for Clay, n8n, and ABM hiring-signal enrichment</caption>
+            <thead>
+              <tr>
+                <th scope="col">ATS Provider</th>
+                <th scope="col">Public API Endpoint</th>
+                <th scope="col">Auth Required</th>
+                <th scope="col">Salary &amp; Remote Data</th>
+                <th scope="col">Best ABM Signal Use Case</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Greenhouse</th>
+                <td><code>GET https://boards-api.greenhouse.io/v1/boards/{slug}/jobs?content=true</code></td>
+                <td>None (public board token)</td>
+                <td>Location &amp; full HTML description (regex USD ranges)</td>
+                <td>High-growth SaaS &amp; late-stage tech (Stripe, Figma, Anthropic); rich full-text tech stack &amp; department trees</td>
+              </tr>
+              <tr>
+                <th scope="row">Ashby</th>
+                <td><code>GET https://api.ashbyhq.com/posting-api/job-board/{slug}?includeCompensation=true</code></td>
+                <td>None (public board slug)</td>
+                <td>Structured compensation tiers, <code>isRemote</code> &amp; <code>workplaceType</code></td>
+                <td>AI-native startups &amp; developer tools (OpenAI, Linear); cleanest structured compensation &amp; team metadata</td>
+              </tr>
+              <tr>
+                <th scope="row">Lever</th>
+                <td><code>GET https://api.lever.co/v0/postings/{slug}?mode=json</code></td>
+                <td>None (public site slug)</td>
+                <td>Optional <code>salaryRange</code> object &amp; <code>workplaceType</code></td>
+                <td>Mid-market B2B SaaS; clean JSON array with separate requirements lists for tech-stack detection</td>
+              </tr>
+              <tr>
+                <th scope="row">SmartRecruiters</th>
+                <td><code>GET https://api.smartrecruiters.com/v1/companies/{slug}/postings?limit=50</code></td>
+                <td>None (company identifier)</td>
+                <td>Boolean <code>location.remote</code> &amp; <code>totalFound</code> count</td>
+                <td>Global enterprise &amp; international expansion signals across EMEA, APAC, and multi-region hiring waves</td>
+              </tr>
+              <tr>
+                <th scope="row">Workable</th>
+                <td><code>POST https://apply.workable.com/api/v3/accounts/{slug}/jobs</code></td>
+                <td>None (public account slug)</td>
+                <td>Boolean <code>remote</code>, <code>workplace</code> &amp; <code>total</code> count</td>
+                <td>SMB &amp; Series A/B European and US startups scaling first RevOps, Security, or Enterprise sales teams</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>RilaFish</strong> &mdash; Zero-auth RevOps tools &amp; Pay-Per-Event B2B MCP servers on Apify.
+      </div>
+      <div class="footer-links">
+        <a href="/">MCP Hub</a>
+        <a href="/blog/">Guides</a>
+        <a href="https://apify.com/rilafish" rel="noopener">Apify Profile</a>
+        <a href="https://github.com/RilaFish" rel="noopener">GitHub</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const API_BASE = "https://mcp.rilafish.dev/api/ats-check";
+      const form = document.getElementById("ats-form");
+      const inputEl = document.getElementById("company-input");
+      const checkBtn = document.getElementById("check-btn");
+      const statusBanner = document.getElementById("status-banner");
+      const resultsSection = document.getElementById("results-section");
+      const codePreview = document.getElementById("code-preview");
+      const snippetJson = document.getElementById("snippet-json");
+      const snippetClay = document.getElementById("snippet-clay");
+      const snippetN8n = document.getElementById("snippet-n8n");
+      const codeTabs = Array.from(document.querySelectorAll(".code-tab"));
+
+      let activePreviewKey = "json";
+      let lastData = null;
+
+      function setStatus(type, msg) {
+        statusBanner.className = "status-banner";
+        if (!msg) {
+          statusBanner.textContent = "";
+          return;
+        }
+        statusBanner.textContent = msg;
+        statusBanner.classList.add("is-visible", type === "error" ? "is-error" : "is-loading");
+      }
+
+      function formatTrigger(code) {
+        return String(code || "")
+          .toLowerCase()
+          .replace(/_/g, " ")
+          .replace(/\b\w/g, (c) => c.toUpperCase());
+      }
+
+      function formatUsd(n) {
+        if (!Number.isFinite(n)) return "—";
+        return "$" + Math.round(n / 1000) + "k";
+      }
+
+      function buildClayConfig(data) {
+        const companySample = data?.companyInput || "stripe.com";
+        return JSON.stringify(
+          {
+            clayEnrichmentType: "HTTP API",
+            method: "GET",
+            endpoint: `${API_BASE}?company={{Company Domain}}`,
+            exampleTestedUrl: `${API_BASE}?company=${encodeURIComponent(companySample)}`,
+            headers: { Accept: "application/json" },
+            fieldMappings: {
+              "ATS Provider": "atsProvider",
+              "Total Open Roles": "totalOpenRoles",
+              "Eng to GTM Ratio": "engToGtmRatio",
+              "Buying Intent Triggers": "intentTriggers",
+              "Detected Tech Stack": "techStack",
+              "Remote Share %": "remoteSharePct",
+              "Salary Min USD": "salaryRangeUsd.min",
+              "Salary Max USD": "salaryRangeUsd.max"
+            },
+            bulkBatchAlternative: "https://apify.com/rilafish/ats-hiring-intent-enricher-mcp"
+          },
+          null,
+          2
+        );
+      }
+
+      function buildN8nNodeJson(data) {
+        const companySample = data?.companyInput || "stripe.com";
+        return JSON.stringify(
+          {
+            name: "Check Company ATS & Hiring Signals",
+            type: "n8n-nodes-base.httpRequest",
+            typeVersion: 4.2,
+            position: [480, 300],
+            parameters: {
+              method: "GET",
+              url: API_BASE,
+              sendQuery: true,
+              queryParameters: {
+                parameters: [
+                  {
+                    name: "company",
+                    value: `={{ $json.domain || "${companySample}" }}`
+                  }
+                ]
+              },
+              options: {
+                response: {
+                  response: {
+                    responseFormat: "json"
+                  }
+                }
+              }
+            }
+          },
+          null,
+          2
+        );
+      }
+
+      function updatePreviewCode() {
+        if (activePreviewKey === "clay") {
+          codePreview.textContent = snippetClay.textContent;
+        } else if (activePreviewKey === "n8n") {
+          codePreview.textContent = snippetN8n.textContent;
+        } else {
+          codePreview.textContent = snippetJson.textContent;
+        }
+      }
+
+      function renderResults(data) {
+        lastData = data;
+        document.getElementById("res-company").textContent = data.companyInput || data.matchedSlug;
+        document.getElementById("res-ats-badge").textContent = data.atsProvider;
+        document.getElementById("res-slug").textContent = data.matchedSlug;
+        const boardLink = document.getElementById("res-board-link");
+        boardLink.href = data.boardUrl || "#";
+        document.getElementById("res-checked-at").textContent = data.checkedAt
+          ? "Checked " + new Date(data.checkedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })
+          : "";
+
+        document.getElementById("kpi-roles").textContent = data.isSampled
+          ? `${data.totalOpenRoles}+`
+          : String(data.totalOpenRoles ?? 0);
+        document.getElementById("kpi-roles-note").textContent = data.isSampled
+          ? `Fast-sampled first ${data.sampledRolesCount} roles`
+          : "Full public board analyzed";
+
+        document.getElementById("kpi-ratio").textContent =
+          typeof data.engToGtmRatio === "number" ? `${data.engToGtmRatio}x` : "—";
+        document.getElementById("kpi-remote").textContent = `${data.remoteSharePct ?? 0}%`;
+
+        if (data.salaryRangeUsd && data.salaryRangeUsd.min && data.salaryRangeUsd.max) {
+          document.getElementById("kpi-salary").textContent = `${formatUsd(data.salaryRangeUsd.min)} – ${formatUsd(data.salaryRangeUsd.max)}`;
+          document.getElementById("kpi-salary-note").textContent = `${data.salaryRangeUsd.sampleCount} salary disclosures`;
+        } else {
+          document.getElementById("kpi-salary").textContent = "Not listed";
+          document.getElementById("kpi-salary-note").textContent = "No USD bands in sampled posts";
+        }
+
+        // Department bars
+        const deptEl = document.getElementById("dept-bars");
+        deptEl.textContent = "";
+        const entries = Object.entries(data.departmentCounts || {}).sort((a, b) => b[1] - a[1]);
+        const maxDept = entries.length > 0 ? entries[0][1] : 1;
+        if (entries.length === 0) {
+          const p = document.createElement("p");
+          p.className = "empty-note";
+          p.textContent = "No department breakdown available.";
+          deptEl.append(p);
+        } else {
+          for (const [deptName, count] of entries) {
+            const row = document.createElement("div");
+            row.className = "dept-row";
+            const meta = document.createElement("div");
+            meta.className = "dept-meta";
+            const labelSpan = document.createElement("span");
+            labelSpan.textContent = deptName;
+            const countSpan = document.createElement("span");
+            countSpan.textContent = String(count);
+            meta.append(labelSpan, countSpan);
+
+            const track = document.createElement("div");
+            track.className = "dept-track";
+            const fill = document.createElement("div");
+            fill.className = "dept-fill";
+            fill.style.width = `${Math.max(6, Math.round((count / maxDept) * 100))}%`;
+            track.append(fill);
+
+            row.append(meta, track);
+            deptEl.append(row);
+          }
+        }
+
+        // Buying-intent triggers
+        const intentEl = document.getElementById("intent-pills");
+        intentEl.textContent = "";
+        const triggers = Array.isArray(data.intentTriggers) ? data.intentTriggers : [];
+        if (triggers.length === 0) {
+          const p = document.createElement("p");
+          p.className = "empty-note";
+          p.textContent = "No specialized buying-intent trigger keywords matched in sampled roles.";
+          intentEl.append(p);
+        } else {
+          for (const code of triggers) {
+            const span = document.createElement("span");
+            span.className = "intent-pill";
+            span.textContent = formatTrigger(code);
+            span.title = code;
+            intentEl.append(span);
+          }
+        }
+
+        // Tech stack chips
+        const techEl = document.getElementById("tech-chips");
+        techEl.textContent = "";
+        const tech = Array.isArray(data.techStack) ? data.techStack : [];
+        if (tech.length === 0) {
+          const p = document.createElement("p");
+          p.className = "empty-note";
+          p.textContent = "No explicit stack keywords detected in sampled job snippets.";
+          techEl.append(p);
+        } else {
+          for (const item of tech) {
+            const span = document.createElement("span");
+            span.className = "tech-chip";
+            span.textContent = item;
+            techEl.append(span);
+          }
+        }
+
+        // Sample roles
+        const rolesEl = document.getElementById("sample-roles");
+        rolesEl.textContent = "";
+        const roles = Array.isArray(data.sampleRoles) ? data.sampleRoles : [];
+        for (const role of roles) {
+          const item = document.createElement("div");
+          item.className = "role-item";
+
+          const left = document.createElement("div");
+          const titleEl = document.createElement("div");
+          titleEl.className = "role-title";
+          titleEl.textContent = role.title;
+          if (role.remote) {
+            const badge = document.createElement("span");
+            badge.className = "role-remote";
+            badge.textContent = "Remote";
+            titleEl.append(badge);
+          }
+          const metaEl = document.createElement("div");
+          metaEl.className = "role-meta";
+          metaEl.textContent = `${role.department || "General"} · ${role.location || "Unspecified"}`;
+          left.append(titleEl, metaEl);
+
+          const link = document.createElement("a");
+          link.href = role.url || data.boardUrl || "#";
+          link.target = "_blank";
+          link.rel = "noopener";
+          link.textContent = "View role →";
+          link.style.fontSize = "0.84rem";
+          link.style.fontWeight = "600";
+
+          item.append(left, link);
+          rolesEl.append(item);
+        }
+
+        // Populate export snippets
+        snippetJson.textContent = JSON.stringify(data, null, 2);
+        snippetClay.textContent = buildClayConfig(data);
+        snippetN8n.textContent = buildN8nNodeJson(data);
+        updatePreviewCode();
+
+        resultsSection.classList.add("is-visible");
+      }
+
+      async function runLookup(companyRaw) {
+        const company = String(companyRaw || "").trim();
+        if (!company) {
+          setStatus("error", "Enter a company domain or ATS slug (e.g. stripe.com, openai.com, linear.app).");
+          inputEl.focus();
+          return;
+        }
+
+        inputEl.value = company;
+        checkBtn.disabled = true;
+        setStatus("loading", `Probing Greenhouse, Ashby, Lever, SmartRecruiters & Workable APIs for "${company}"...`);
+
+        try {
+          const res = await fetch(`${API_BASE}?company=${encodeURIComponent(company)}`, {
+            headers: { Accept: "application/json" }
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            resultsSection.classList.remove("is-visible");
+            setStatus("error", data.error || `Request failed with HTTP ${res.status}.`);
+            return;
+          }
+          setStatus("", "");
+          renderResults(data);
+
+          // Update URL query string cleanly for shareability
+          const nextUrl = new URL(window.location.href);
+          nextUrl.searchParams.set("company", company);
+          window.history.replaceState({}, "", nextUrl.toString());
+        } catch {
+          setStatus("error", "Network error reaching the RilaFish ATS Checker API. Please retry.");
+        } finally {
+          checkBtn.disabled = false;
+        }
+      }
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        runLookup(inputEl.value);
+      });
+
+      document.querySelectorAll(".preset-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          runLookup(chip.getAttribute("data-company"));
+        });
+      });
+
+      codeTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          activePreviewKey = tab.getAttribute("data-preview") || "json";
+          codeTabs.forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
+          updatePreviewCode();
+        });
+      });
+
+      // Accessible copy button with Invoker Commands + click fallback (Modern Web Guidance)
+      const timers = new WeakMap();
+      let lastMessage = "";
+
+      function reportCopy(button, ok) {
+        const tip = button.nextElementSibling;
+        clearTimeout(timers.get(button));
+        button.removeAttribute("data-copied");
+        button.removeAttribute("data-failed");
+        let message = ok ? "Copied" : "Copy failed";
+        if (message === lastMessage) message += "\u00A0";
+        lastMessage = message;
+        if (tip) tip.textContent = "";
+        void button.offsetWidth;
+        button.setAttribute(ok ? "data-copied" : "data-failed", "");
+        requestAnimationFrame(() => {
+          if (tip) tip.textContent = message;
+        });
+        timers.set(
+          button,
+          setTimeout(() => {
+            button.removeAttribute("data-copied");
+            button.removeAttribute("data-failed");
+            if (tip) tip.textContent = "";
+          }, 2000)
+        );
+      }
+
+      async function copyTarget(button, target) {
+        const text = target ? target.textContent.trim() : "";
+        if (!text) return;
+        try {
+          await navigator.clipboard.writeText(text);
+          reportCopy(button, true);
+        } catch {
+          reportCopy(button, false);
+        }
+      }
+
+      if ("CommandEvent" in window) {
+        document.addEventListener(
+          "command",
+          (event) => {
+            if (event.command === "--copy") {
+              copyTarget(event.source, event.target);
+            }
+          },
+          true
+        );
+      } else {
+        document.addEventListener("click", (event) => {
+          if (event.defaultPrevented) return;
+          const button = event.target.closest('button[command="--copy"]');
+          if (!button) return;
+          const target = document.getElementById(button.getAttribute("commandfor"));
+          if (target) copyTarget(button, target);
+        });
+      }
+
+      // Auto-run if `?company=` is present in URL, otherwise preload stripe.com on first click or URL
+      const initialCompany = new URLSearchParams(window.location.search).get("company");
+      if (initialCompany) {
+        runLookup(initialCompany);
+      } else {
+        runLookup("stripe.com");
+      }
+    })();
+  </script>
+</body>
+</html>
