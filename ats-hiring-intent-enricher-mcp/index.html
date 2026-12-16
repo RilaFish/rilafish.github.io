@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ABM Hiring-Intent &amp; ATS Signal Enricher MCP Server | RilaFish</title>
+  <meta name="description" content="Enrich target B2B accounts with live hiring velocity, department headcount mix, buying-intent triggers, tech stack keywords, USD salary bands, remote policy, and optional SEC Form D funding crosswalk from Greenhouse, Lever, Ashby, SmartRecruiters, and Workable.">
+  <link rel="canonical" href="https://rilafish.dev/ats-hiring-intent-enricher-mcp/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ABM Hiring-Intent &amp; ATS Signal Enricher MCP Server | RilaFish">
+  <meta property="og:description" content="Turn target B2B domains into 1 Clay-ready hiring-intent row per company across 5 direct ATS APIs. Tiered PPE pricing from $0.015 to $0.025 per matched company ($0.00 for misses).">
+  <meta property="og:url" content="https://rilafish.dev/ats-hiring-intent-enricher-mcp/">
+  <meta property="og:image" content="https://rilafish.dev/assets/og/ats-hiring-intent-enricher-mcp-og.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://rilafish.dev/assets/og/ats-hiring-intent-enricher-mcp-og.png">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ABM Hiring-Intent & ATS Signal Enricher MCP",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Cloud, Linux, macOS, Windows",
+    "url": "https://rilafish.dev/ats-hiring-intent-enricher-mcp/",
+    "downloadUrl": "https://apify.com/rilafish/ats-hiring-intent-enricher-mcp",
+    "codeRepository": "https://github.com/RilaFish/ats-hiring-intent-enricher-mcp",
+    "softwareVersion": "1.0.0",
+    "offers": {
+      "@type": "Offer",
+      "price": "0.025",
+      "priceCurrency": "USD",
+      "description": "Tiered pay-per-event billing: $0.025 Bronze/Free, $0.020 Silver, $0.015 Gold per matched company ($0.00 for unmatched companies)."
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Which ATS career board APIs are supported?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The Actor directly queries five official public ATS career portal APIs: Greenhouse, Lever, Ashby, SmartRecruiters, and Workable, with optional SSRF-safe career page discovery when direct slug probes miss."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I pay when a company does not match a supported ATS?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Unmatched companies incur $0.00. You are billed only once per matched company via the company-enriched event ($0.025 Bronze/Free, $0.020 Silver, $0.015 Gold)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does the optional SEC Form D funding crosswalk work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "When includeFormDFunding is enabled, the Actor cross-checks SEC EDGAR Form D filings for operating companies (strictly excluding pooled investment funds, real estate vehicles, SPVs, and syndicates) and bills form-d-funding-check ($0.010/$0.008/$0.006) only when a verified or probable match is found."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0D1726"/>
+          <path d="M14 32C20 20 33 15 47 20C43 24 41 28 41 32C41 36 43 40 47 44C33 49 20 44 14 32Z" fill="#0B57D0"/>
+          <path d="M44 32L53 23V41L44 32Z" fill="#38BDF8"/>
+          <circle cx="26" cy="29" r="3" fill="#F8FAFC"/>
+        </svg>
+        <span>RilaFish</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="/#mcp-workbench">Config builder</a></li>
+          <li><a href="/#servers">All servers</a></li>
+          <li><a href="/tools/ats-checker/">Free ATS Checker</a></li>
+          <li><a href="/#pricing">Pricing</a></li>
+          <li><a href="https://github.com/RilaFish/ats-hiring-intent-enricher-mcp" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="product-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span>/</span>
+          <span>ABM Hiring-Intent &amp; ATS Signal Enricher MCP</span>
+        </nav>
+        <div class="product-title-row">
+          <img class="product-hero-icon" src="/assets/icons/ats-hiring-intent-enricher-mcp.png" alt="ABM Hiring-Intent and ATS Signal Enricher MCP icon" width="68" height="68">
+          <h1 class="product-title">ABM Hiring-Intent &amp; ATS Signal Enricher MCP Server</h1>
+        </div>
+        <p class="product-summary">Turn any target B2B domain list into 1 Clay-ready hiring-intent row per company across Greenhouse, Lever, Ashby, SmartRecruiters, and Workable — extracting department splits, Eng-to-GTM ratio, buying triggers, tech stack keywords, USD salary bands, remote policy, and optional SEC Form D funding crosswalk. Pay $0.00 for misses.</p>
+        <div class="product-cta-row">
+          <a class="btn-primary" href="https://apify.com/rilafish/ats-hiring-intent-enricher-mcp" rel="noopener">Run on Apify Store</a>
+          <div class="meta-links">
+            <a href="/tools/ats-checker/">Try 1-company zero-auth preview &rarr;</a>
+            <a href="https://github.com/RilaFish/ats-hiring-intent-enricher-mcp" rel="noopener">GitHub MCP repo</a>
+          </div>
+        </div>
+        <figure class="product-preview-figure">
+          <img src="/assets/previews/ats-hiring-intent-enricher-mcp-preview.png" alt="ABM Hiring-Intent and ATS Signal Enricher structured output preview" width="1280" height="720" loading="eager">
+        </figure>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-intro">
+          <h2>Built for RevOps, Clay tables, n8n workflows, and AI outbound agents</h2>
+          <p class="muted">Pure-HTTP Node 22 architecture (~91 MB peak RAM, sub-5-second runs, zero headless browsers, zero proxies required) returning one normalized ABM row per target account.</p>
+        </div>
+        <div class="three-col">
+          <div class="editorial-item">
+            <h3>5 direct ATS career APIs</h3>
+            <p class="muted">Probes Greenhouse, Lever, Ashby, SmartRecruiters, and Workable directly, with optional SSRF-safe career page discovery when slug probes miss.</p>
+          </div>
+          <div class="editorial-item">
+            <h3>Buying triggers &amp; tech stack</h3>
+            <p class="muted">Detects active SOC 2 compliance pushes, AI infrastructure buildouts, enterprise upmarket expansion, RevOps scaling, USD salary bands, and stack keywords.</p>
+          </div>
+          <div class="editorial-item">
+            <h3>Optional SEC Form D crosswalk</h3>
+            <p class="muted">Enable <code>includeFormDFunding: true</code> to attach operating-company SEC EDGAR funding rounds (pooled funds excluded) only when verified.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-intro">
+          <h2>Connect via MCP in seconds</h2>
+          <p class="muted">Attach directly to hosted <code>mcp.apify.com</code> or run the zero-dependency MIT stdio MCP server via <code>npx</code>.</p>
+        </div>
+        <div class="two-col">
+          <div class="code-panel">
+            <div class="code-panel-bar">
+              <span>Hosted MCP (Cursor / Windsurf / mcp.apify.com)</span>
+              <button type="button" class="copy-btn" data-copy-target="ats-mcp-json">Copy</button>
+            </div>
+            <pre class="code-pre"><code id="ats-mcp-json">{
+  "mcpServers": {
+    "ats-hiring-intent": {
+      "url": "https://mcp.apify.com/?tools=rilafish/ats-hiring-intent-enricher-mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_TOKEN"
+      }
+    }
+  }
+}</code></pre>
+          </div>
+
+          <div class="code-panel">
+            <div class="code-panel-bar">
+              <span>Local stdio MCP &amp; CLI (zero clone)</span>
+              <button type="button" class="copy-btn" data-copy-target="ats-npx-cmd">Copy</button>
+            </div>
+            <pre class="code-pre"><code id="ats-npx-cmd">APIFY_TOKEN="YOUR_APIFY_TOKEN" npx -y github:RilaFish/ats-hiring-intent-enricher-mcp --mcp</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-intro">
+          <h2>Input parameters</h2>
+          <p class="muted">Pass target domains, company names, or direct ATS board URLs to receive 1 enriched ABM row per matched company.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Parameter</th>
+                <th>Type</th>
+                <th>Default</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>companies</code></td>
+                <td>array</td>
+                <td><code>["stripe.com","openai.com","figma.com"]</code></td>
+                <td>Target domains, company names, or direct Greenhouse/Lever/Ashby/SmartRecruiters/Workable board URLs.</td>
+              </tr>
+              <tr>
+                <td><code>atsProviders</code></td>
+                <td>array</td>
+                <td>All 5 ATS</td>
+                <td>Subset of <code>greenhouse</code>, <code>lever</code>, <code>ashby</code>, <code>smartrecruiters</code>, <code>workable</code> to probe.</td>
+              </tr>
+              <tr>
+                <td><code>discoverFromCareerPage</code></td>
+                <td>boolean</td>
+                <td><code>true</code></td>
+                <td>When direct slug probes miss, perform 1 SSRF-safe GET on <code>/careers</code> and homepage to detect embedded ATS links.</td>
+              </tr>
+              <tr>
+                <td><code>includeSampleJobs</code></td>
+                <td>boolean</td>
+                <td><code>true</code></td>
+                <td>Embed highest-signal open roles (ranked by buying triggers, seniority, salary, recency) inside each company row.</td>
+              </tr>
+              <tr>
+                <td><code>maxSampleJobsPerCompany</code></td>
+                <td>integer</td>
+                <td><code>8</code></td>
+                <td>Maximum sample roles embedded per company (1–25).</td>
+              </tr>
+              <tr>
+                <td><code>includeFormDFunding</code></td>
+                <td>boolean</td>
+                <td><code>false</code></td>
+                <td>Optional operating-company SEC EDGAR Form D funding crosswalk (pooled funds excluded).</td>
+              </tr>
+              <tr>
+                <td><code>maxCompanies</code></td>
+                <td>integer</td>
+                <td><code>50</code></td>
+                <td>Upper limit on target companies per run (1–500; Apify Free-plan preview runs cap at 10 companies).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-intro">
+          <h2>Pricing math &amp; volume tiers</h2>
+          <p class="muted">Event <code>company-enriched</code> is tiered: <strong>$0.025</strong> (Free/Bronze), <strong>$0.020</strong> (Silver), and <strong>$0.015</strong> (Gold) per matched company. Unmatched companies incur <strong>$0.00</strong>. Optional <code>form-d-funding-check</code> is <strong>$0.010 / $0.008 / $0.006</strong> only when an operating-company match is verified.</p>
+        </div>
+
+        <h2>Ready-to-run Apify public task presets</h2>
+        <p class="muted">Launch pre-configured SaaS GTM, Security/SOC 2 compliance, and Eng-vs-Sales ratio benchmarks directly on Apify Store.</p>
+        <div class="task-list">
+          <div class="task-item">
+            <div>
+              <h3>SaaS GTM &amp; AI Hiring-Intent Signals (Stripe, OpenAI, Figma)</h3>
+              <p class="muted">Enrich flagship SaaS and AI leaders across Greenhouse and Ashby to benchmark hiring velocity, buying triggers, tech stack keywords, and USD salary ranges.</p>
+              <div class="task-slug">rilafish/ats-hiring-intent-enricher-mcp/examples/saas-gtm-hiring-signals</div>
+            </div>
+            <a href="https://apify.com/rilafish/ats-hiring-intent-enricher-mcp/examples/saas-gtm-hiring-signals" rel="noopener">Open preset</a>
+          </div>
+
+          <div class="task-item">
+            <div>
+              <h3>Security &amp; SOC 2 Compliance Hiring Signals Enricher</h3>
+              <p class="muted">Detect active security, GRC, trust, and infrastructure hiring triggers across target enterprise SaaS accounts directly from public ATS boards.</p>
+              <div class="task-slug">rilafish/ats-hiring-intent-enricher-mcp/examples/security-soc2-hiring-signals</div>
+            </div>
+            <a href="https://apify.com/rilafish/ats-hiring-intent-enricher-mcp/examples/security-soc2-hiring-signals" rel="noopener">Open preset</a>
+          </div>
+
+          <div class="task-item">
+            <div>
+              <h3>Tech Startup Engineering vs Sales Ratio Enricher</h3>
+              <p class="muted">Compare Engineering and AI headcount demand versus Sales and GTM hiring across high-growth software startups in one Clay-ready dataset.</p>
+              <div class="task-slug">rilafish/ats-hiring-intent-enricher-mcp/examples/startup-eng-vs-sales-ratio</div>
+            </div>
+            <a href="https://apify.com/rilafish/ats-hiring-intent-enricher-mcp/examples/startup-eng-vs-sales-ratio" rel="noopener">Open preset</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>RilaFish MCP Suite</strong>
+        <p><a href="/">Back to interactive Config Builder</a></p>
+      </div>
+      <div class="footer-links">
+        <a href="/tools/ats-checker/">Free ATS Checker</a>
+        <a href="/us-federal-contracts-grants-mcp/">US Federal Contracts</a>
+        <a href="/apple-podcasts-leads-mcp/">Apple Podcasts Leads</a>
+        <a href="/uk-companies-house-leads-mcp/">UK Companies House KYB</a>
+        <a href="/shopify-app-store-leads-mcp/">Shopify App Store</a>
+        <a href="/academic-research-papers-mcp/">Academic Papers</a>
+        <a href="/sec-form-d-funding-leads-mcp/">SEC Form D Funding</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>

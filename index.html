@@ -72,7 +72,7 @@
       <div class="container">
         <div class="hero-header">
           <h1 class="hero-title">B2B data servers built for AI agents</h1>
-          <p class="hero-sub">Connect seven pay-per-event Apify MCP servers to Claude, Cursor, Windsurf, or n8n in one click, with zero monthly subscriptions. <a href="/tools/ats-checker/">Try the free zero-auth Company ATS Checker &rarr;</a></p>
+          <p class="hero-sub">Connect eight pay-per-event Apify MCP servers to Claude, Cursor, Windsurf, or n8n in one click, with zero monthly subscriptions. <a href="/tools/ats-checker/">Try the free zero-auth Company ATS Checker &rarr;</a></p>
         </div>
 
         <div id="mcp-workbench" class="workbench" aria-label="Interactive MCP configuration generator">
@@ -86,7 +86,7 @@
               <button type="button" class="tab-btn" role="tab" aria-selected="false" data-client="npx">npx CLI</button>
             </div>
             <div class="workbench-actions">
-              <span id="selection-status" class="selection-status">7 of 7 selected</span>
+              <span id="selection-status" class="selection-status">8 of 8 selected</span>
               <button type="button" id="toggle-all-servers" class="text-action">Clear all</button>
             </div>
           </div>
@@ -150,12 +150,20 @@
                   <span class="server-check-price">$0.004 / filing</span>
                 </span>
               </label>
+
+              <label class="server-check is-selected">
+                <input type="checkbox" checked data-server-id="ats-hiring-intent-enricher-mcp">
+                <span class="server-check-meta">
+                  <span class="server-check-name">ABM Hiring-Intent &amp; ATS Signals</span>
+                  <span class="server-check-price">$0.025 / company</span>
+                </span>
+              </label>
             </div>
 
             <div class="code-stage">
               <div class="endpoint-strip">
                 <div class="endpoint-url-wrap">
-                  <span id="mcp-endpoint-url" class="endpoint-url">https://mcp.apify.com/?actors=rilafish/us-federal-contracts-grants-mcp,rilafish/apple-podcasts-leads-mcp,rilafish/uk-companies-house-leads-mcp,rilafish/shopify-app-store-leads-mcp,rilafish/academic-research-papers-mcp,rilafish/google-patents-prior-art-mcp,rilafish/sec-form-d-funding-leads-mcp</span>
+                  <span id="mcp-endpoint-url" class="endpoint-url">https://mcp.apify.com/?actors=rilafish/us-federal-contracts-grants-mcp,rilafish/apple-podcasts-leads-mcp,rilafish/uk-companies-house-leads-mcp,rilafish/shopify-app-store-leads-mcp,rilafish/academic-research-papers-mcp,rilafish/google-patents-prior-art-mcp,rilafish/sec-form-d-funding-leads-mcp,rilafish/ats-hiring-intent-enricher-mcp</span>
                 </div>
                 <button type="button" id="copy-url-btn" class="copy-btn">Copy URL</button>
               </div>
@@ -173,7 +181,7 @@
     <section id="servers" class="section">
       <div class="container">
         <div class="section-intro">
-          <h2>Seven structured B2B data servers</h2>
+          <h2>Eight structured B2B data servers</h2>
           <p class="muted">Every server runs on lightweight HTTP pipelines on Apify, returns clean JSON and token-efficient Markdown briefs, and pairs with an MIT-licensed stdio MCP wrapper on GitHub.</p>
         </div>
 
@@ -317,6 +325,26 @@
               <a href="https://github.com/RilaFish/sec-form-d-funding-leads-mcp" rel="noopener">GitHub MCP</a>
             </div>
           </article>
+
+          <article class="server-row">
+            <div class="server-row-lead">
+              <img class="server-row-icon" src="/assets/icons/ats-hiring-intent-enricher-mcp.png" alt="ABM Hiring-Intent and ATS Signal Enricher MCP icon" width="52" height="52" loading="lazy">
+              <div>
+              <h3 class="server-row-title"><a href="/ats-hiring-intent-enricher-mcp/">ABM Hiring-Intent &amp; ATS Signal Enricher MCP</a></h3>
+              <div class="server-row-slug">rilafish/ats-hiring-intent-enricher-mcp</div>
+              <p class="muted">Enrich target B2B accounts with hiring velocity, Eng-to-GTM ratio, buying triggers, tech stack keywords, USD salary bands, remote policy, and optional SEC Form D funding crosswalk from Greenhouse, Lever, Ashby, SmartRecruiters, and Workable.</p>
+            </div>
+            </div>
+            <div class="server-row-meta">
+              <div class="server-row-price">$0.025 per company</div>
+              <div>$0.015 Gold tier · $0 for misses</div>
+            </div>
+            <div class="server-row-links">
+              <a href="/ats-hiring-intent-enricher-mcp/">Documentation &amp; presets</a>
+              <a href="https://apify.com/rilafish/ats-hiring-intent-enricher-mcp" rel="noopener">Apify Store</a>
+              <a href="https://github.com/RilaFish/ats-hiring-intent-enricher-mcp" rel="noopener">GitHub MCP</a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -388,6 +416,13 @@
                 <td class="num">$0.0040</td>
                 <td class="num">$4.00</td>
                 <td class="num">1,250 filings</td>
+              </tr>
+              <tr>
+                <td><a href="/ats-hiring-intent-enricher-mcp/">ABM Hiring-Intent &amp; ATS Signals</a></td>
+                <td><code>company-enriched</code></td>
+                <td class="num">$0.0250</td>
+                <td class="num">$25.00</td>
+                <td class="num">200 companies</td>
               </tr>
             </tbody>
           </table>
