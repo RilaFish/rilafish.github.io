@@ -627,6 +627,133 @@
     }
     .btn-ghost:hover { border-color: var(--accent); color: #fff; text-decoration: none; }
 
+    /* Pro n8n Engine Contextual Upgrade Card (always visible) */
+    .pro-upgrade-section {
+      padding: 12px 0 40px;
+      scroll-margin-top: 80px;
+    }
+    .pro-upgrade-card code {
+      background: rgba(148, 163, 184, 0.14);
+      color: var(--emerald);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 0.85em;
+      overflow-wrap: anywhere;
+    }
+    .pro-upgrade-card {
+      background:
+        radial-gradient(640px 260px at 100% 0%, rgba(16, 185, 129, 0.16), transparent 70%),
+        var(--surface);
+      border: 1px solid rgba(52, 211, 153, 0.36);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: 0 24px 54px -34px rgba(0, 0, 0, 0.8);
+    }
+    .pro-upgrade-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--emerald-bg);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: var(--emerald);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .pro-upgrade-card h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.28rem, 2.4vw, 1.65rem);
+      font-weight: 800;
+      line-height: 1.22;
+      letter-spacing: -0.022em;
+      color: var(--ink);
+    }
+    .pro-upgrade-sub {
+      margin: 0 0 18px;
+      color: var(--ink-soft);
+      font-size: 0.94rem;
+      max-width: 74ch;
+    }
+    .pro-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 780px) {
+      .pro-preview-grid { grid-template-columns: 1fr; }
+    }
+    .pro-preview-frame {
+      margin: 0;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: #050a14;
+    }
+    .pro-preview-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+    .pro-preview-frame figcaption {
+      padding: 8px 12px;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      background: var(--surface-2);
+      border-top: 1px solid var(--border);
+    }
+    .pro-bullets {
+      list-style: none;
+      margin: 0 0 22px;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 18px;
+      font-size: 0.87rem;
+      color: var(--ink-soft);
+    }
+    @media (max-width: 700px) {
+      .pro-bullets { grid-template-columns: 1fr; }
+    }
+    .pro-bullets li {
+      position: relative;
+      padding-left: 16px;
+    }
+    .pro-bullets li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.6em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--emerald);
+    }
+    .btn-emerald {
+      appearance: none;
+      min-height: 46px;
+      padding: 0 22px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(110, 231, 183, 0.4);
+      background: #059669;
+      color: #ffffff;
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 150ms ease;
+    }
+    .btn-emerald:hover { background: #047857; color: #ffffff; text-decoration: none; }
+
     /* GEO Comparison Table (Modern Web Guidance responsive-table pattern) */
     .guide-section {
       padding: 36px 0 64px;
@@ -927,6 +1054,42 @@
       </div>
     </section>
 
+    <section class="pro-upgrade-section" id="pro-n8n-engine" aria-labelledby="pro-upgrade-heading">
+      <div class="container">
+        <div class="pro-upgrade-card">
+          <div class="pro-upgrade-badge">Pro n8n Production Bundle &middot; Built by n8n Verified Creator @rilafish</div>
+          <h2 id="pro-upgrade-heading">Want to run this automatically on 100s of target domains + draft 3-touch AI cold emails?</h2>
+          <p class="pro-upgrade-sub">Skip building multi-branch batch loops, cooldown deduplication, and outreach prompts from scratch. Import the complete 34-node <strong>B2B Lead Research &amp; AI Cold Email Engine</strong> into n8n in 5 minutes.</p>
+
+          <div class="pro-preview-grid">
+            <figure class="pro-preview-frame">
+              <img src="/assets/pro-b2b-engine/payhip-preview-workflow-1600x900.png" alt="34-node B2B Lead Research and AI Cold Email Engine n8n workflow canvas preview" width="1600" height="900" loading="lazy">
+              <figcaption>34-node n8n canvas: DNC suppression, 14-day cooldown, dual live enrichment, 0&ndash;100 ICP scoring &amp; 3-way routing</figcaption>
+            </figure>
+            <figure class="pro-preview-frame">
+              <img src="/assets/pro-b2b-engine/payhip-preview-output-1600x900.png" alt="Live-captured 0-100 ICP scores and personalized 3-touch Gmail Draft output preview" width="1600" height="900" loading="lazy">
+              <figcaption>Real output: signal-anchored 3-touch Gmail Drafts + Executive HTML digest ready for rep review</figcaption>
+            </figure>
+          </div>
+
+          <ul class="pro-bullets">
+            <li>Only 3 credentials required: Google Sheets + OpenAI (<code>gpt-4o-mini</code>) + Gmail</li>
+            <li>$0/mo live website fetch + multi-ATS hiring enrichment via <code>mcp.rilafish.dev/api/ats-check</code></li>
+            <li>Built-in Do-Not-Contact suppression, 14-day cooldown, and error recovery logging</li>
+            <li>Safe human-in-the-loop Gmail Drafts (3-touch sequence) + Executive run digest</li>
+            <li>Instant ZIP download: 34-node JSON + 6 Google Sheets CSVs + 5-min Quickstart PDF</li>
+            <li>One-time $29 payment with single-team commercial license &mdash; zero subscriptions</li>
+          </ul>
+
+          <div class="cta-actions">
+            <a class="btn-emerald" href="https://payhip.com/b/9IDJl" target="_blank" rel="noopener">Get the 34-Node n8n Engine &mdash; $29 &rarr;</a>
+            <a class="btn-ghost" href="https://payhip.com/RilaFish" target="_blank" rel="noopener">RilaFish Store</a>
+            <a class="btn-ghost" href="https://n8n.io/creators/rilafish/" target="_blank" rel="noopener">3 Free Verified Templates</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="guide-section" id="ats-api-comparison">
       <div class="container">
         <h2>Public ATS Career Page API Reference (Greenhouse, Ashby, Lever, SmartRecruiters &amp; Workable)</h2>
@@ -994,6 +1157,8 @@
       </div>
       <div class="footer-links">
         <a href="/">MCP Hub</a>
+        <a href="https://payhip.com/RilaFish" target="_blank" rel="noopener">RilaFish Store</a>
+        <a href="https://n8n.io/creators/rilafish/" target="_blank" rel="noopener">n8n Verified Creator</a>
         <a href="/blog/">Guides</a>
         <a href="https://apify.com/rilafish" rel="noopener">Apify Profile</a>
         <a href="https://github.com/RilaFish" rel="noopener">GitHub</a>
