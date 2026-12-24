@@ -1,0 +1,283 @@
+# RilaFish B2B Data & MCP Suite — Extended Reference (llms-full.txt)
+
+> Comprehensive machine-readable technical reference for RilaFish's Remote MCP Gateway (`https://mcp.rilafish.dev/mcp`), Free Company ATS Checker (`https://rilafish.dev/tools/ats-checker/`), 7 public Apify Pay-Per-Event MCP Data Actors, 3 official free n8n Verified Creator templates, and the $29 Pro Production n8n B2B Lead Research & AI Cold Email Engine.
+
+- Canonical Site: https://rilafish.dev/
+- Compact Index: https://rilafish.dev/llms.txt
+- Remote MCP Gateway: https://mcp.rilafish.dev/mcp
+- Remote MCP Discovery: https://mcp.rilafish.dev/.well-known/mcp.json
+- OpenAPI Specification: https://mcp.rilafish.dev/openapi.json
+- OAuth Protected Resource: https://mcp.rilafish.dev/.well-known/oauth-protected-resource
+- Apify Portfolio (7 Public Actors): https://apify.com/rilafish
+- GitHub Organization: https://github.com/RilaFish
+- n8n Verified Creator Profile: https://n8n.io/creators/rilafish/
+- Pro n8n Bundle ($29 One-Time): https://payhip.com/b/9IDJl
+- Contact: hello@rilafish.dev
+
+---
+
+## 1. Quickstart MCP Client Configurations
+
+### Option A — RilaFish Remote MCP Gateway (Streamable HTTP + OAuth 2.1 PKCE)
+
+Connect all 8 tools (including the zero-key `enrich_company_hiring_intent` direct-edge ATS tool) through a single hosted endpoint:
+
+#### Cursor (`.cursor/mcp.json` or `~/.cursor/mcp.json`)
+```json
+{
+  "mcpServers": {
+    "rilafish-b2b-data": {
+      "url": "https://mcp.rilafish.dev/mcp"
+    }
+  }
+}
+```
+
+#### Windsurf (`~/.codeium/windsurf/mcp_config.json`)
+```json
+{
+  "mcpServers": {
+    "rilafish-b2b-data": {
+      "serverUrl": "https://mcp.rilafish.dev/mcp"
+    }
+  }
+}
+```
+
+#### Claude Desktop (`claude_desktop_config.json`)
+```json
+{
+  "mcpServers": {
+    "rilafish-b2b-data": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://mcp.rilafish.dev/mcp"
+      ]
+    }
+  }
+}
+```
+
+#### Claude Code CLI
+```bash
+claude mcp add --transport http rilafish-b2b-data "https://mcp.rilafish.dev/mcp"
+```
+
+### Option B — Direct Apify Hosted Streamable HTTP (Bearer Token, 7 Public PPE Actors)
+
+Every free Apify account includes `$5.00/month` in free platform credits (covering 1,000 to 2,500 delivered records per month depending on the Actor).
+
+#### Claude Desktop (`claude_desktop_config.json`)
+```json
+{
+  "mcpServers": {
+    "rilafish-apify-data": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://mcp.apify.com/?actors=rilafish/us-federal-contracts-grants-mcp,rilafish/apple-podcasts-leads-mcp,rilafish/uk-companies-house-leads-mcp,rilafish/shopify-app-store-leads-mcp,rilafish/academic-research-papers-mcp,rilafish/google-patents-prior-art-mcp,rilafish/sec-form-d-funding-leads-mcp",
+        "--header",
+        "Authorization: Bearer YOUR_APIFY_TOKEN"
+      ]
+    }
+  }
+}
+```
+
+#### Cursor (`.cursor/mcp.json`)
+```json
+{
+  "mcpServers": {
+    "rilafish-apify-data": {
+      "url": "https://mcp.apify.com/?actors=rilafish/us-federal-contracts-grants-mcp,rilafish/apple-podcasts-leads-mcp,rilafish/uk-companies-house-leads-mcp,rilafish/shopify-app-store-leads-mcp,rilafish/academic-research-papers-mcp,rilafish/google-patents-prior-art-mcp,rilafish/sec-form-d-funding-leads-mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_TOKEN"
+      }
+    }
+  }
+}
+```
+
+#### Windsurf (`~/.codeium/windsurf/mcp_config.json`)
+```json
+{
+  "mcpServers": {
+    "rilafish-apify-data": {
+      "serverUrl": "https://mcp.apify.com/?actors=rilafish/us-federal-contracts-grants-mcp,rilafish/apple-podcasts-leads-mcp,rilafish/uk-companies-house-leads-mcp,rilafish/shopify-app-store-leads-mcp,rilafish/academic-research-papers-mcp,rilafish/google-patents-prior-art-mcp,rilafish/sec-form-d-funding-leads-mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_TOKEN"
+      }
+    }
+  }
+}
+```
+
+---
+
+## 2. Live Zero-Auth REST API: Company ATS Checker & Hiring Intent
+
+Endpoint:
+`GET https://mcp.rilafish.dev/api/ats-check?company=stripe.com`
+
+Interactive Browser UI (Single + up to 5-company Batch, Sortable Table, CSV/JSON Export, Deep-Linkable):
+- Single lookup deep-link: `https://rilafish.dev/tools/ats-checker/?company=stripe.com`
+- Batch ABM lookup deep-link: `https://rilafish.dev/tools/ats-checker/?companies=stripe.com,openai.com,anthropic.com,figma.com,notion.so`
+
+### Supported Public ATS Career Board APIs (Zero Auth, Pure HTTP)
+1. **Greenhouse** (`boards-api.greenhouse.io/v1/boards/{slug}/jobs?content=true`)
+2. **Ashby** (`api.ashbyhq.com/posting-api/job-board/{slug}?includeCompensation=true`)
+3. **Lever** (`api.lever.co/v0/postings/{slug}?mode=json`)
+4. **SmartRecruiters** (`api.smartrecruiters.com/v1/companies/{slug}/postings?limit=50`)
+5. **Workable** (`apply.workable.com/api/v3/accounts/{slug}/jobs`)
+
+### Example Request
+```bash
+curl -s "https://mcp.rilafish.dev/api/ats-check?company=stripe.com"
+```
+
+### Example JSON Response Schema
+```json
+{
+  "companyInput": "stripe.com",
+  "matchedSlug": "stripe",
+  "atsProvider": "greenhouse",
+  "boardUrl": "https://job-boards.greenhouse.io/stripe",
+  "totalOpenRoles": 69,
+  "sampledRolesCount": 69,
+  "isSampled": true,
+  "departmentCounts": {
+    "Sales / GTM": 65,
+    "Data & AI": 3,
+    "Engineering": 1
+  },
+  "engToGtmRatio": 0.06,
+  "intentTriggers": [
+    "INTERNATIONAL_EXPANSION",
+    "ENTERPRISE_UPMARKET_EXPANSION",
+    "SECURITY_COMPLIANCE_PUSH",
+    "EXECUTIVE_HIRING"
+  ],
+  "techStack": [],
+  "salaryRangeUsd": null,
+  "remoteSharePct": 9,
+  "sampleRoles": [
+    {
+      "title": "Account Executive, AI Sales",
+      "department": "1654 Account Executives (AI)",
+      "location": "San Francisco, CA",
+      "remote": false,
+      "url": "https://stripe.com/jobs/search?gh_jid=8332467",
+      "publishedAt": "2026-12-15T17:31:50-05:00"
+    }
+  ],
+  "checkedAt": "2026-12-24T14:05:36.412Z"
+}
+```
+
+### Buying-Intent Scoring Tiers (0-100)
+- `A_TIER_HOT` (70-100): High hiring velocity, multiple active buying triggers (AI buildout, Enterprise upmarket, Security/SOC 2, RevOps scaling, Executive hiring), and strong multi-department momentum.
+- `B_TIER_WARM` (45-69): Active hiring with selective department expansion or moderate buying triggers.
+- `C_TIER_NURTURE` (1-44): Light open role count or minimal buying-intent triggers; suitable for automated nurture queues.
+
+---
+
+## 3. All 8 MCP Tools — Input & Output Field Summaries
+
+### 1. `enrich_company_hiring_intent` (Direct Edge ATS Engine — Free, Zero External Key)
+- Docs: https://rilafish.dev/ats-hiring-intent-enricher-mcp/
+- Live Web UI: https://rilafish.dev/tools/ats-checker/
+- Availability: Live on `https://mcp.rilafish.dev/mcp` (up to 5 companies per call, free). For 500+ company batch runs, contact `hello@rilafish.dev`.
+- Inputs: `company` (string, domain or ATS slug), `companies` (string[], up to 5 items), `maxCompanies` (integer, default 5).
+- Outputs: `companyInput`, `matchedSlug`, `atsProvider`, `boardUrl`, `totalOpenRoles`, `sampledRolesCount`, `departmentCounts`, `engToGtmRatio`, `intentTriggers`, `techStack`, `salaryRangeUsd` (`min`, `max`, `sampleCount`), `remoteSharePct`, `sampleRoles`, `checkedAt`.
+
+### 2. `search_us_federal_contracts_grants`
+- Apify Slug: `rilafish/us-federal-contracts-grants-mcp`
+- Official MCP Registry: `dev.rilafish/us-federal-contracts-grants-mcp` (also `io.github.RilaFish/us-federal-contracts-grants-mcp`)
+- Pricing: `$0.0025 / opportunity` (`$2.50 / 1,000`, event key `opportunity-delivered`; 2,000 covered by `$5` free Apify credit)
+- Docs: https://rilafish.dev/us-federal-contracts-grants-mcp/ | Apify: https://apify.com/rilafish/us-federal-contracts-grants-mcp | GitHub: https://github.com/RilaFish/us-federal-contracts-grants-mcp
+- Inputs: `sources` (`sam_gov`, `grants_gov`), `keywords`, `naicsCodes`, `setAsideCodes` (e.g. SBA, 8(a), WOSB, SDVOSB), `postedWithinDays`, `maxResults`, `deduplicateIncremental`.
+- Outputs: `opportunityId`, `source`, `title`, `agency`, `naicsCode`, `setAside`, `postedDate`, `responseDeadline`, `awardFloor`, `awardCeiling`, `contractingOfficerName`, `contractingOfficerEmail`, `attachmentUrls`, `opportunityUrl`, `markdownBrief`.
+
+### 3. `find_podcast_hosts_and_emails`
+- Apify Slug: `rilafish/apple-podcasts-leads-mcp`
+- Official MCP Registry: `dev.rilafish/apple-podcasts-leads-mcp` (also `io.github.RilaFish/apple-podcasts-leads-mcp`)
+- Pricing: `$0.0040 / lead` (`$4.00 / 1,000`, event key `podcast-lead-delivered`; 1,250 covered by `$5` free Apify credit)
+- Docs: https://rilafish.dev/apple-podcasts-leads-mcp/ | Apify: https://apify.com/rilafish/apple-podcasts-leads-mcp | GitHub: https://github.com/RilaFish/apple-podcasts-leads-mcp
+- Inputs: `query`, `country`, `genre`, `activeWithinDays`, `requireEmail`, `enrichWebsiteSocials`, `maxResults`.
+- Outputs: `podcastId`, `title`, `hostName`, `contactEmails`, `rssFeedUrl`, `websiteUrl`, `socialLinks`, `episodeCount`, `lastEpisodeDate`, `avgPublishCadenceDays`, `hasGuestSignal`, `hasSponsorSignal`, `rating`, `reviewCount`, `markdownBrief`.
+
+### 4. `search_uk_companies_and_directors`
+- Apify Slug: `rilafish/uk-companies-house-leads-mcp`
+- Official MCP Registry: `dev.rilafish/uk-companies-house-leads-mcp` (also `io.github.RilaFish/uk-companies-house-leads-mcp`)
+- Pricing: `$0.0030 / company` (`$3.00 / 1,000`, event key `company-delivered`; 1,666 covered by `$5` free Apify credit)
+- Docs: https://rilafish.dev/uk-companies-house-leads-mcp/ | Apify: https://apify.com/rilafish/uk-companies-house-leads-mcp | GitHub: https://github.com/RilaFish/uk-companies-house-leads-mcp
+- Inputs: `query`, `companyNumbers`, `sicCodes`, `companyStatus` (`active`, `dissolved`), `includeOfficers`, `includePsc`, `maxResults`.
+- Outputs: `companyNumber`, `companyName`, `companyStatus`, `incorporationDate`, `sicCodes`, `registeredAddress`, `activeDirectors`, `personsWithSignificantControl`, `accountsOverdue`, `confirmationStatementOverdue`, `companyUrl`, `markdownBrief`.
+
+### 5. `search_shopify_apps_and_churn_reviews`
+- Apify Slug: `rilafish/shopify-app-store-leads-mcp`
+- Official MCP Registry: `dev.rilafish/shopify-app-store-leads-mcp` (also `io.github.RilaFish/shopify-app-store-leads-mcp`)
+- Pricing: `$0.0035 / record` (`$3.50 / 1,000`, event key `shopify-record-delivered`; 1,428 covered by `$5` free Apify credit)
+- Docs: https://rilafish.dev/shopify-app-store-leads-mcp/ | Apify: https://apify.com/rilafish/shopify-app-store-leads-mcp | GitHub: https://github.com/RilaFish/shopify-app-store-leads-mcp
+- Inputs: `mode` (`apps`, `churn_reviews`), `query`, `appSlugs`, `maxRating` (1-3 for churn detection), `builtForShopifyOnly`, `maxResults`.
+- Outputs: `appSlug`, `appName`, `developerName`, `supportEmail`, `websiteUrl`, `builtForShopify`, `rating`, `reviewCount`, `pricingPlansUsd`, `reviewRating`, `merchantName`, `merchantCountry`, `reviewBody`, `painPointTags`, `markdownBrief`.
+
+### 6. `search_academic_papers_and_citations`
+- Apify Slug: `rilafish/academic-research-papers-mcp`
+- Official MCP Registry: `dev.rilafish/academic-research-papers-mcp` (also `io.github.RilaFish/academic-research-papers-mcp`)
+- Pricing: `$0.0020 / paper` (`$2.00 / 1,000`, event key `paper-delivered`; 2,500 covered by `$5` free Apify credit)
+- Docs: https://rilafish.dev/academic-research-papers-mcp/ | Apify: https://apify.com/rilafish/academic-research-papers-mcp | GitHub: https://github.com/RilaFish/academic-research-papers-mcp
+- Inputs: `query`, `sources` (`pubmed`, `arxiv`, `openalex`, `crossref`), `yearFrom`, `yearTo`, `openAccessOnly`, `minCitations`, `maxResults`.
+- Outputs: `doi`, `title`, `authors` (with ORCID), `publishedYear`, `venue`, `abstract`, `citationCount`, `openAccessPdfUrl`, `bibtex`, `sourcesMatched`, `ragBrief`.
+
+### 7. `search_google_patents_prior_art`
+- Apify Slug: `rilafish/google-patents-prior-art-mcp`
+- Official MCP Registry: `dev.rilafish/google-patents-prior-art-mcp` (also `io.github.RilaFish/google-patents-prior-art-mcp`)
+- Pricing: `$0.0050 / patent` (`$5.00 / 1,000`, event key `patent-delivered`; 1,000 covered by `$5` free Apify credit)
+- Docs: https://rilafish.dev/google-patents-prior-art-mcp/ | Apify: https://apify.com/rilafish/google-patents-prior-art-mcp | GitHub: https://github.com/RilaFish/google-patents-prior-art-mcp
+- Inputs: `query`, `assignees`, `cpcCodes`, `offices` (`US`, `EP`, `WO`, `CN`, `JP`, `KR`, `DE`, `GB`), `status`, `includeFullClaims`, `maxResults`.
+- Outputs: `publicationNumber`, `title`, `assignee`, `inventors`, `filingDate`, `publicationDate`, `estimatedExpirationDate`, `legalStatus`, `cpcCodes`, `independentClaims`, `allClaims`, `backwardCitations`, `forwardCitations`, `pdfUrl`, `ragBrief`.
+
+### 8. `search_sec_form_d_startup_funding`
+- Apify Slug: `rilafish/sec-form-d-funding-leads-mcp`
+- Official MCP Registry: `dev.rilafish/sec-form-d-funding-leads-mcp` (also `io.github.RilaFish/sec-form-d-funding-leads-mcp`)
+- Pricing: `$0.0040 / filing` (`$4.00 / 1,000`, event key `filing-delivered`; 1,250 covered by `$5` free Apify credit)
+- Docs: https://rilafish.dev/sec-form-d-funding-leads-mcp/ | Apify: https://apify.com/rilafish/sec-form-d-funding-leads-mcp | GitHub: https://github.com/RilaFish/sec-form-d-funding-leads-mcp
+- Inputs: `daysBack`, `minOfferingUsd`, `excludePooledFunds`, `industryGroups`, `states`, `rule506Exemptions`, `maxResults`.
+- Outputs: `accessionNumber`, `cik`, `issuerName`, `industryGroup`, `state`, `phoneNumber`, `filingDate`, `totalOfferingAmountUsd`, `totalAmountSoldUsd`, `federalExemptions`, `executiveOfficersAndDirectors`, `salesRecipients`, `edgarXmlUrl`, `dealBrief`.
+
+---
+
+## 4. n8n Verified Creator Templates & $29 Pro Production Bundle
+
+### 3 Official Free n8n Verified Creator Templates (`@rilafish`)
+- Profile: https://n8n.io/creators/rilafish/
+- `#25385` — [Enrich ABM hiring-intent signals with RilaFish, Google Sheets and Slack](https://n8n.io/workflows/25385)
+- `#25732` — [Score SEC Form D deal flow with Apify, OpenAI, Google Sheets and Slack](https://n8n.io/workflows/25732)
+- `#25816` — [Monitor and score competitor patents with Apify, Google Sheets, OpenAI and Slack](https://n8n.io/workflows/25816)
+- Open-source GitHub repo (7 workflows): https://github.com/RilaFish/n8n-mcp-data-workflows
+
+### Pro Production n8n Bundle — B2B Lead Research & AI Cold Email Engine ($29 One-Time)
+- Checkout URL: https://payhip.com/b/9IDJl
+- Storefront: https://payhip.com/RilaFish
+- Architecture: 34-node production n8n workflow JSON with Do-Not-Contact (DNC) suppression, 14-day cooldown deduplication, dual `$0/mo` live enrichment (live homepage fetch + zero-key `https://mcp.rilafish.dev/api/ats-check`), deterministic + LLM `0-100` ICP scoring, 3-way routing, safe human-in-the-loop 3-touch Gmail Draft generation, Executive HTML run digest, and error recovery logging.
+- Required Credentials (only 3): Google Sheets, OpenAI (`gpt-4o-mini`), Gmail.
+- Included Deliverables: 34-node n8n JSON, 6 ready-to-import Google Sheets CSV templates, 5-minute Quickstart PDF & Markdown guide, live-captured `SAMPLE_OUTPUT.md`, single-team commercial license (zero recurring fees).
+
+---
+
+## 5. Technical Guides, Legal & Verification
+
+- Guides Index: https://rilafish.dev/blog/
+- SEC Form D Startup Funding Guide: https://rilafish.dev/blog/sec-form-d-startup-funding-mcp-claude/
+- Google Patents Prior Art Guide: https://rilafish.dev/blog/google-patents-prior-art-ai-agent-mcp/
+- Shopify App Churn Leads n8n Guide: https://rilafish.dev/blog/shopify-app-churn-leads-n8n-workflow/
+- SAM.gov & Grants.gov Federal RFP Radar Guide: https://rilafish.dev/blog/sam-gov-federal-contracts-ai-radar/
+- Privacy Policy: https://rilafish.dev/privacy/
+- Terms of Service: https://rilafish.dev/terms/
+- MCP Registry Domain Auth: https://rilafish.dev/.well-known/mcp-registry-auth
+- Glama Verification: https://rilafish.dev/.well-known/glama.json
+- Support & High-Volume Batch Inquiries: hello@rilafish.dev
